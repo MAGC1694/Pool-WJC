@@ -8,6 +8,8 @@ on:
     # Heures en UTC. Le tournoi va du 26 décembre au 5 janvier (derniers matchs ~05:00 UTC le 6).
     - cron: "7 * 26-31 12 *"
     - cron: "7 * 1-6 1 *"
+    # TEST Division I A à Budapest (6 au 12 décembre) — à retirer après le test
+    - cron: "37 * 6-13 12 *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,6 +21,8 @@ on:
       - "site/style.css"
       - "site/app.js"
       - "pool_wjc.py"
+      - "data/test/**"
+      - "site/test/index.html"
 
 permissions:
   contents: write    # pour enregistrer le cache et l'historique dans le dépôt
@@ -52,11 +56,21 @@ jobs:
           TZ: America/Edmonton
         run: python pool_wjc.py
 
+      # TEST Budapest : page séparée (/test/). N'empêche jamais la mise à jour du vrai pool.
+      - name: Test Division I A (Budapest)
+        continue-on-error: true
+        run: |
+          if [ -f data/test/selections.xlsx ]; then
+            python pool_wjc.py --config config/config.test-budapest.json
+          else
+            echo "Pas encore de sélections de test (data/test/selections.xlsx)."
+          fi
+
       - name: Enregistrer le cache et l'historique dans le dépôt
         run: |
           git config user.name "pool-wjc-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/cache data/historique site/data/pool.json
+          git add data/cache data/historique site/data/pool.json data/test site/test/data
           if git diff --staged --quiet; then
             echo "Aucun changement."
           else

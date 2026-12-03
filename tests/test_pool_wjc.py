@@ -196,3 +196,27 @@ def test_historique_instantanes(tmp_path):
     assert h.a_la_fin_du(date(2026, 12, 28)) == {"a|CAN": [1, 1]}
     assert h.a_la_fin_du(date(2026, 12, 30)) == {"a|CAN": [3, 2]}
     assert h.a_la_fin_du(date(2026, 12, 26)) is None
+
+
+# ── Ajouts : feuille Google (CSV), délai des scores, demi-finales comme premier tour ──
+
+def test_stats_depuis_csv_point_virgule_et_lignes_vides():
+    texte = "Joueur;Buts;Passes;MJ\nNils Holm (DEN);2;1;3\nOskar Lie (DEN);;;\n"
+    stats = P.stats_depuis_csv(texte)
+    assert [(s.nom, s.pays, s.buts, s.passes) for s in stats] == [("Nils Holm", "DEN", 2, 1)]
+
+
+def test_debut_wiki():
+    assert P._debut_wiki({"date": "{{Start date|2026|12|06|df=y}}", "time": "12:30"}) == "2026-12-06T12:30"
+    assert P._debut_wiki({"date": "December 26, 2026", "time": "7:30 pm"}) == "2026-12-26T19:30"
+    assert P._debut_wiki({"date": "", "time": ""}) is None
+
+
+def test_statuts_sans_quarts():
+    cfg = {**CFG_BASE, "tournoi": {**CFG_BASE["tournoi"], "nb_matchs_preliminaires": 1, "nb_equipes_qualifiees": 4}}
+    matchs = [P.Match("preliminaire", "DEN", "UKR", 3, 1),
+              P.Match("demi", "DEN", "AUT", 2, 1), P.Match("demi", "HUN", "SLO", 1, 4),
+              P.Match("classement", "KAZ", "UKR", 3, 2)]
+    st = P.statuts_equipes(matchs, cfg)
+    assert st["KAZ"] == "elimine" and st["UKR"] == "elimine"    # hors des demies
+    assert st["AUT"] == "actif" and st["HUN"] == "actif"        # jouent encore le bronze

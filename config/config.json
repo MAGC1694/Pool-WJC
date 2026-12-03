@@ -5,35 +5,58 @@
     "date_fin": "2027-01-05",
     "fuseau": "America/Edmonton",
     "nb_matchs_preliminaires": 20,
-    "equipes": ["CAN", "CZE", "LAT", "NOR", "SUI", "FIN", "GER", "SVK", "SWE", "USA"]
+    "equipes": [
+      "CAN",
+      "CZE",
+      "LAT",
+      "NOR",
+      "SUI",
+      "FIN",
+      "GER",
+      "SVK",
+      "SWE",
+      "USA"
+    ],
+    "nb_equipes_qualifiees": 8
   },
-
   "fichier_selections": "data/selections.xlsx",
   "feuille_selections": null,
-  "colonnes_participant": ["Nom", "Name", "Nom complet", "Participant", "Adresse de messagerie", "Email"],
+  "colonnes_participant": [
+    "Nom",
+    "Name",
+    "Nom complet",
+    "Participant",
+    "Adresse de messagerie",
+    "Email"
+  ],
   "colonnes_rondes": [],
   "colonne_equipe": null,
-
   "fichier_remplacements": "config/remplacements.json",
   "dossier_manuel": "data/manuel",
   "dossier_cache": "data/cache",
   "dossier_historique": "data/historique",
   "sortie": "site/data/pool.json",
-
-  "points": { "but": 1, "passe": 1, "W": 3, "OTW": 2, "OTL": 1, "L": 0 },
-
+  "points": {
+    "but": 1,
+    "passe": 1,
+    "W": 3,
+    "OTW": 2,
+    "OTL": 1,
+    "L": 0
+  },
   "sources": {
     "joueurs_eliteprospects": "https://www.eliteprospects.com/league/wjc-20/stats/2026-2027",
     "matchs_wikipedia_page": "2027_World_Junior_Ice_Hockey_Championships",
     "contact": "admin-du-pool@example.com",
     "delai_secondes": 25,
     "tentatives": 4,
-    "min_joueurs_valides": 60
+    "min_joueurs_valides": 60,
+    "delai_resultat_heures": 3,
+    "feuille_stats_csv": "",
+    "feuille_resultats_csv": ""
   },
-
   "alias_joueurs": {
     "Matt Exemple (CAN)": "Matthew Exemple (CAN)"
   },
-
   "statut_equipes_force": {}
 }

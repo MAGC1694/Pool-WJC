@@ -120,6 +120,10 @@ Pour une fréquence plus élevée pendant les matchs, ajoutez par exemple `- cro
 - `data/manuel/stats_joueurs.csv` : `joueur,buts,passes,mj`, par exemple `Connor Bedard (CAN),3,4,4` ;
 - `data/manuel/resultats.csv` : `ronde,equipe1,equipe2,buts1,buts2,decision`, par exemple `quart,CAN,SWE,3,2,OT`. Les rondes possibles sont `preliminaire`, `quart`, `demi`, `bronze` et `finale` ; les décisions `REG`, `OT` et `SO`.
 
+**Feuille Google Sheets (stats saisies à la main, sans toucher à GitHub)** : créez une feuille avec les colonnes `joueur | buts | passes | mj` (et, au besoin, une deuxième feuille `ronde | equipe1 | equipe2 | buts1 | buts2 | decision`). Dans Google Sheets : **Fichier › Partager › Publier sur le Web**, choisissez l'onglet, puis le format **Valeurs séparées par des virgules (.csv)**, et copiez le lien dans `config.json` (`feuille_stats_csv` ou `feuille_resultats_csv`). Le site relit la feuille toutes les heures. Ordre de priorité : source automatique < feuille Google < fichiers `data/manuel`.
+
+**Scores partiels** : un score lu sur Wikipédia n'est compté que 3 heures après le début du match (`delai_resultat_heures`), pour éviter de compter un score saisi en direct.
+
 **Si EliteProspects bloque les robots** (une erreur 403 dans le journal de l'Action) : le site affiche « en cache ». Lancez le script depuis votre ordinateur, où une adresse résidentielle passe en général, puis poussez `data/cache` ; ou saisissez les stats de vos joueurs repêchés dans `stats_joueurs.csv`. Une requête par page et par heure reste une charge très légère, mais respectez les conditions d'utilisation du site.
 
 ## Barème et bris d'égalité

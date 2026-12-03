@@ -266,12 +266,13 @@ class StatJoueur:
 
 @dataclass
 class Match:
-    ronde: str            # preliminaire | quart | demi | bronze | finale | relegation | autre
+    ronde: str            # preliminaire | quart | demi | bronze | finale | classement | relegation | autre
     equipe1: str
     equipe2: str
     buts1: int | None = None
     buts2: int | None = None
     decision: str = "REG"  # REG (temps réglementaire) | OT (prolongation) | SO (tirs de barrage)
+    debut: str | None = None  # date et heure locales du début du match (AAAA-MM-JJTHH:MM), si connues
 
     @property
     def joue(self) -> bool:
@@ -449,6 +450,8 @@ def _ronde_depuis_titres(titres: list[str]) -> str:
             return "demi"
         if "relegation" in t:
             return "relegation"
+        if "placement" in t or "classification" in t:
+            return "classement"
         if "final" in t or "gold" in t:
             return "finale"
         if "preliminary" in t or "group" in t or "round robin" in t:
@@ -461,6 +464,41 @@ def _code_equipe_wiki(valeur: str) -> str | None:
         if normaliser_code(m.group(1)):
             return normaliser_code(m.group(1))
     return code_pays(re.sub(r"[\[\]{}'|]", " ", valeur))
+
+
+MOIS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                     "september", "october", "november", "december"], start=1)}
+
+
+def _debut_wiki(prm: dict) -> str | None:
+    """Date et heure locales du match, à partir de |date= ({{Start date|2026|12|06}} ou « 6 December 2026 »)
+    et de |time= (« 12:30 », « 7:30 pm »)."""
+    d = prm.get("date", "")
+    m = re.search(r"(\d{4})\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})", d)
+    if m:
+        a, mo, j = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    else:
+        t = normaliser(d)
+        m1 = re.search(r"(\d{1,2}) ([a-z]+) (\d{4})", t) or None
+        m2 = re.search(r"([a-z]+) (\d{1,2}) (\d{4})", t) or None
+        if m1 and m1.group(2) in MOIS:
+            a, mo, j = int(m1.group(3)), MOIS[m1.group(2)], int(m1.group(1))
+        elif m2 and m2.group(1) in MOIS:
+            a, mo, j = int(m2.group(3)), MOIS[m2.group(1)], int(m2.group(2))
+        else:
+            return None
+    h, mi = 0, 0
+    mt = re.search(r"(\d{1,2})[:.h](\d{2})\s*([ap]\.?m)?", prm.get("time", ""), re.I)
+    if mt:
+        h, mi = int(mt.group(1)), int(mt.group(2))
+        if mt.group(3) and mt.group(3).lower().startswith("p") and h < 12:
+            h += 12
+        if mt.group(3) and mt.group(3).lower().startswith("a") and h == 12:
+            h = 0
+    try:
+        return datetime(a, mo, j, h, mi).isoformat(timespec="minutes")
+    except ValueError:
+        return None
 
 
 def parser_wikitext_matchs(wikitext: str) -> list[Match]:
@@ -480,7 +518,7 @@ def parser_wikitext_matchs(wikitext: str) -> list[Match]:
         e1, e2 = _code_equipe_wiki(prm.get("team1", "")), _code_equipe_wiki(prm.get("team2", ""))
         if not e1 or not e2:
             continue  # affiche pas encore connue (ex. « A1 vs B4 »)
-        m = Match(_ronde_depuis_titres([t for _, t in pile]), e1, e2)
+        m = Match(_ronde_depuis_titres([t for _, t in pile]), e1, e2, debut=_debut_wiki(prm))
         score = re.sub(r"'''?", "", prm.get("score", ""))
         sm = re.search(r"(\d+)\s*[–—−-]\s*(\d+)", score)
         if sm:
@@ -514,37 +552,76 @@ def recuperer_matchs_wikipedia(session: requests.Session, cfg: dict) -> list[Mat
 
 # ── 4c. Fichiers manuels, cache et orchestration avec repli ──
 
-def lire_stats_manuelles(cfg: dict) -> list[StatJoueur]:
-    """data/manuel/stats_joueurs.csv : joueur,buts,passes,mj — remplace la valeur de la source."""
-    f = chemin_projet(cfg, cfg["dossier_manuel"]) / "stats_joueurs.csv"
-    if not f.exists():
+def _lignes_csv(texte: str) -> list[dict]:
+    """Lit un CSV (virgule ou point-virgule) ; les en-têtes sont normalisés (« Buts » -> « buts »)."""
+    texte = texte.lstrip("\ufeff")
+    if not texte.strip():
         return []
+    sep = ";" if texte.splitlines()[0].count(";") > texte.splitlines()[0].count(",") else ","
+    lecteur = csv.DictReader(texte.splitlines(), delimiter=sep)
+    return [{normaliser(k).replace(" ", "_"): (v or "").strip() for k, v in l.items() if k} for l in lecteur]
+
+
+def stats_depuis_csv(texte: str) -> list[StatJoueur]:
+    """Colonnes : joueur,buts,passes,mj — « joueur » au format « Prénom Nom (PAYS) ».
+    Une ligne dont buts ET passes sont vides est ignorée (joueur pas encore saisi)."""
     res = []
-    with open(f, encoding="utf-8-sig") as fh:
-        for ligne in csv.DictReader(fh):
-            p = parser_joueur(ligne.get("joueur"))
-            if p and p[1]:
-                res.append(StatJoueur(p[0], p[1], _entier(ligne.get("mj", "0")),
-                                      _entier(ligne.get("buts", "0")), _entier(ligne.get("passes", "0"))))
+    for l in _lignes_csv(texte):
+        p = parser_joueur(l.get("joueur"))
+        if not (p and p[1]) or (l.get("buts", "") == "" and l.get("passes", "") == ""):
+            continue
+        res.append(StatJoueur(p[0], p[1], _entier(l.get("mj", "0")), _entier(l.get("buts", "0")),
+                              _entier(l.get("passes", "0"))))
     return res
+
+
+def lire_stats_manuelles(cfg: dict) -> list[StatJoueur]:
+    """data/manuel/stats_joueurs.csv — remplace la valeur de toute autre source."""
+    f = chemin_projet(cfg, cfg["dossier_manuel"]) / "stats_joueurs.csv"
+    return stats_depuis_csv(f.read_text(encoding="utf-8-sig")) if f.exists() else []
 
 
 def lire_resultats_manuels(cfg: dict) -> list[Match]:
     """data/manuel/resultats.csv : ronde,equipe1,equipe2,buts1,buts2,decision (REG/OT/SO)."""
     f = chemin_projet(cfg, cfg["dossier_manuel"]) / "resultats.csv"
-    if not f.exists():
-        return []
+    return resultats_depuis_csv(f.read_text(encoding="utf-8-sig")) if f.exists() else []
+
+
+def resultats_depuis_csv(texte: str) -> list[Match]:
+    """Colonnes : ronde,equipe1,equipe2,buts1,buts2,decision (REG/OT/SO).
+    Ronde : preliminaire, quart, demi, bronze, finale ou classement."""
     res = []
-    with open(f, encoding="utf-8-sig") as fh:
-        for l in csv.DictReader(fh):
-            e1, e2 = code_pays(l.get("equipe1")), code_pays(l.get("equipe2"))
-            if not e1 or not e2:
-                continue
-            b1 = _entier(l["buts1"]) if (l.get("buts1") or "").strip() else None
-            b2 = _entier(l["buts2"]) if (l.get("buts2") or "").strip() else None
-            res.append(Match((l.get("ronde") or "preliminaire").strip().lower(), e1, e2, b1, b2,
-                             (l.get("decision") or "REG").strip().upper()))
+    for l in _lignes_csv(texte):
+        e1, e2 = code_pays(l.get("equipe1")), code_pays(l.get("equipe2"))
+        if not e1 or not e2:
+            continue
+        b1 = _entier(l["buts1"]) if l.get("buts1") else None
+        b2 = _entier(l["buts2"]) if l.get("buts2") else None
+        ronde = normaliser(l.get("ronde") or "preliminaire").replace(" ", "_") or "preliminaire"
+        res.append(Match(ronde, e1, e2, b1, b2, (l.get("decision") or "REG").strip().upper() or "REG"))
     return res
+
+
+def lire_feuille_google(cfg: dict, session, hors_ligne: bool, cle: str, avert: list) -> str:
+    """Télécharge une feuille Google Sheets publiée en CSV (Fichier › Partager › Publier sur le Web › CSV).
+    En cas d'échec, reprend la dernière copie téléchargée. Retourne '' si aucune feuille n'est configurée."""
+    url = (cfg["sources"].get(cle) or "").strip()
+    if not url:
+        return ""
+    copie = chemin_projet(cfg, cfg["dossier_cache"]) / f"{cle}.csv"
+    if not hors_ligne and session is not None:
+        try:
+            r = telecharger(session, url, cfg, headers={"User-Agent": "PoolWJC/1.0"})
+            r.encoding = "utf-8"
+            if "<html" in r.text[:500].lower():
+                raise SourceIndisponible("la feuille n'est pas publiée en CSV (page HTML reçue)")
+            copie.parent.mkdir(parents=True, exist_ok=True)
+            copie.write_text(r.text, encoding="utf-8")
+            return r.text
+        except SourceIndisponible as e:
+            log.warning("Feuille Google %s indisponible (%s)", cle, e)
+            avert.append(f"Feuille Google ({cle}) indisponible, dernière copie utilisée : {e}")
+    return copie.read_text(encoding="utf-8") if copie.exists() else ""
 
 
 def _cache(cfg: dict, nom: str) -> Path:
@@ -574,7 +651,7 @@ def tournoi_commence(cfg: dict) -> bool:
 def obtenir_joueurs(cfg: dict, session, hors_ligne: bool, etat: dict, avert: list) -> dict[str, StatJoueur]:
     joueurs, succes = [], False
     en_cache, meta = lire_cache(cfg, "joueurs", StatJoueur)
-    if not hors_ligne:
+    if not hors_ligne and cfg["sources"].get("joueurs_eliteprospects"):
         try:
             joueurs = recuperer_joueurs_eliteprospects(session, cfg)
             # Contrôles de vraisemblance avant d'accepter les données
@@ -593,6 +670,13 @@ def obtenir_joueurs(cfg: dict, session, hors_ligne: bool, etat: dict, avert: lis
         etat["joueurs"] = {"statut": "cache" if joueurs else "aucune", "source": meta.get("source", "—"),
                            "donnees_du": meta.get("recupere_le")}
     index = {cle_joueur(j.nom, j.pays): j for j in joueurs}
+    feuille = stats_depuis_csv(lire_feuille_google(cfg, session, hors_ligne, "feuille_stats_csv", avert))
+    for j in feuille:
+        index[cle_joueur(j.nom, j.pays)] = j
+    if feuille:
+        etat["joueurs"]["feuille_google"] = len(feuille)
+        if etat["joueurs"]["statut"] in ("aucune", "cache"):
+            etat["joueurs"].update(statut="manuel", source="Feuille Google", donnees_du=maintenant(cfg).isoformat())
     manuels = lire_stats_manuelles(cfg)
     for j in manuels:  # les corrections manuelles ont toujours le dernier mot
         index[cle_joueur(j.nom, j.pays)] = j
@@ -618,7 +702,23 @@ def obtenir_matchs(cfg: dict, session, hors_ligne: bool, etat: dict, avert: list
         matchs, meta = lire_cache(cfg, "matchs", Match)
         etat["matchs"] = {"statut": "cache" if matchs else "aucune", "source": meta.get("source", "—"),
                           "donnees_du": meta.get("recupere_le")}
+    # Ne garder que les équipes du tournoi (une page Wikipédia peut couvrir plusieurs groupes)
+    equipes = set(cfg["tournoi"].get("equipes") or [])
+    if equipes:
+        matchs = [m for m in matchs if m.equipe1 in equipes and m.equipe2 in equipes]
+    # Un score n'est compté que N heures après le début du match (évite les scores partiels saisis en direct)
+    delai = timedelta(hours=cfg["sources"].get("delai_resultat_heures", 3))
+    fuseau = ZoneInfo(cfg["tournoi"]["fuseau"])
+    for m in matchs:
+        if m.joue and m.debut and maintenant(cfg) < datetime.fromisoformat(m.debut).replace(tzinfo=fuseau) + delai:
+            log.info("Match %s-%s commencé à %s : score %s-%s pas encore compté", m.equipe1, m.equipe2, m.debut, m.buts1, m.buts2)
+            m.buts1 = m.buts2 = None
     par_cle = {m.cle(): m for m in matchs}
+    feuille = resultats_depuis_csv(lire_feuille_google(cfg, session, hors_ligne, "feuille_resultats_csv", avert))
+    for m in feuille:
+        par_cle[m.cle()] = m
+    if feuille:
+        etat["matchs"]["feuille_google"] = len(feuille)
     manuels = lire_resultats_manuels(cfg)
     for m in manuels:
         par_cle[m.cle()] = m
@@ -777,10 +877,11 @@ def statuts_equipes(matchs: list[Match], cfg: dict) -> dict[str, str]:
     equipes = {e for m in matchs for e in (m.equipe1, m.equipe2)} | set(cfg["tournoi"].get("equipes", []))
     statut = {e: "actif" for e in equipes}
     prelim = [m for m in matchs if m.ronde == "preliminaire"]
-    quarts = [m for m in matchs if m.ronde == "quart"]
+    # Premier tour éliminatoire : les quarts s'il y en a (Mondial junior), sinon les demies (Division I)
+    premier_tour = [m for m in matchs if m.ronde == "quart"] or [m for m in matchs if m.ronde == "demi"]
     prelim_fini = sum(m.joue for m in prelim) >= cfg["tournoi"]["nb_matchs_preliminaires"]
-    qualifies = {e for m in quarts for e in (m.equipe1, m.equipe2)}
-    if prelim_fini and len(qualifies) >= 8:
+    qualifies = {e for m in premier_tour for e in (m.equipe1, m.equipe2)}
+    if prelim_fini and len(qualifies) >= cfg["tournoi"].get("nb_equipes_qualifiees", 8):
         for e in equipes - qualifies:
             statut[e] = "elimine"
     for m in matchs:

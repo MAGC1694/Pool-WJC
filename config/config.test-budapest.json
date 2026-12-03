@@ -1,0 +1,56 @@
+{
+  "tournoi": {
+    "nom": "TEST — Mondial junior Division I A (Budapest)",
+    "date_debut": "2026-12-06",
+    "date_fin": "2026-12-12",
+    "fuseau": "Europe/Budapest",
+    "nb_matchs_preliminaires": 9,
+    "equipes": [
+      "AUT",
+      "DEN",
+      "HUN",
+      "KAZ",
+      "SLO",
+      "UKR"
+    ],
+    "nb_equipes_qualifiees": 4
+  },
+  "fichier_selections": "data/test/selections.xlsx",
+  "feuille_selections": null,
+  "colonnes_participant": [
+    "Nom",
+    "Name",
+    "Nom complet",
+    "Participant",
+    "Adresse de messagerie",
+    "Email"
+  ],
+  "colonnes_rondes": [],
+  "colonne_equipe": null,
+  "fichier_remplacements": "data/test/remplacements.json",
+  "dossier_manuel": "data/test/manuel",
+  "dossier_cache": "data/test/cache",
+  "dossier_historique": "data/test/historique",
+  "sortie": "site/test/data/pool.json",
+  "points": {
+    "but": 1,
+    "passe": 1,
+    "W": 3,
+    "OTW": 2,
+    "OTL": 1,
+    "L": 0
+  },
+  "sources": {
+    "joueurs_eliteprospects": "https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027",
+    "matchs_wikipedia_page": "2027 World Junior Ice Hockey Championships – Division I",
+    "contact": "admin-du-pool@example.com",
+    "delai_secondes": 25,
+    "tentatives": 4,
+    "min_joueurs_valides": 20,
+    "delai_resultat_heures": 3,
+    "feuille_stats_csv": "",
+    "feuille_resultats_csv": ""
+  },
+  "alias_joueurs": {},
+  "statut_equipes_force": {}
+}
