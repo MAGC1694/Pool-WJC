@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Assemble site/ en UN seul fichier HTML (CSS, JS et données intégrés) pour un aperçu hors ligne.
+Usage : python outils/construire_demo_autonome.py [sortie.html]"""
+import json, sys
+from pathlib import Path
+site = Path(__file__).resolve().parent.parent / "site"
+html = (site / "index.html").read_text(encoding="utf-8")
+css = (site / "style.css").read_text(encoding="utf-8")
+js = (site / "app.js").read_text(encoding="utf-8")
+data = (site / "data" / "pool.json").read_text(encoding="utf-8")
+html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>\n{css}\n</style>")
+html = html.replace('<script src="app.js"></script>',
+                    f"<script>window.POOL_DATA = {json.dumps(json.loads(data), ensure_ascii=False)};</script>\n<script>\n{js}\n</script>")
+sortie = Path(sys.argv[1] if len(sys.argv) > 1 else "apercu_pool.html")
+sortie.write_text(html, encoding="utf-8")
+print("Écrit", sortie)

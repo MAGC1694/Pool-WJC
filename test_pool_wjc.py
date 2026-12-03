@@ -1,0 +1,198 @@
+"""Tests unitaires : python -m pytest -q"""
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import pool_wjc as P  # noqa: E402
+
+
+# ── Normalisation et parsing ────────────────────────────────────────────────
+
+def test_normaliser_accents_tirets_casse():
+    assert P.normaliser("Juraj SLAFKOVSKÝ-Šimek") == "juraj slafkovsky simek"
+    assert P.normaliser("Mathis Lévesque-Côté") == P.normaliser("mathis levesque cote")
+    assert P.normaliser("Lasse Bjørnstad") == "lasse bjornstad"
+    assert P.normaliser("Ryan O'Reilly") == "ryan o reilly"
+
+
+def test_parser_joueur():
+    assert P.parser_joueur("Connor Bedard (CAN)") == ("Connor Bedard", "CAN")
+    assert P.parser_joueur("  Ivar  Stenberg ( swe ) ") == ("Ivar Stenberg", "SWE")
+    assert P.parser_joueur("Lian Bichsel (SWI)") == ("Lian Bichsel", "SUI")   # code alternatif
+    assert P.parser_joueur(float("nan")) is None
+
+
+@pytest.mark.parametrize("texte,code", [
+    ("Montréal Canadiens Canada U20", "CAN"), ("Czechia U20", "CZE"), ("Los Angeles Kings Czechia U20", "CZE"),
+    ("USA U20", "USA"), ("Tchéquie", "CZE"), ("Canada (CAN)", "CAN"), ("ger", "GER"), ("Suisse", "SUI"),
+])
+def test_code_pays(texte, code):
+    assert P.code_pays(texte) == code
+
+
+# ── Tableau de statistiques (structure EliteProspects / IIHF) ──────────────
+
+HTML_STATS = """
+<table><thead><tr><th>#</th><th>Player</th><th>Team</th><th>GP</th><th>G</th><th>A</th><th>TP</th><th>PIM</th></tr></thead>
+<tbody>
+<tr><td>1.</td><td><a href="/player/1">Michael Hage</a> (C)</td><td>Montréal Canadiens Canada U20</td><td>7</td><td>2</td><td>13</td><td>15</td><td>0</td></tr>
+<tr><td colspan="8">publicité</td></tr>
+<tr><td>2.</td><td>Viggo Björck (C)</td><td>Sweden U20</td><td>7</td><td>3</td><td>6</td><td>9</td><td>2</td></tr>
+<tr><td>3.</td><td>Vojtech CIHAR</td><td>CZE</td><td>7</td><td>4</td><td>8</td><td>12</td><td>2</td></tr>
+</tbody></table>"""
+
+
+def test_extraire_tableau_stats():
+    stats = P.extraire_tableau_stats(HTML_STATS)
+    assert [(s.nom, s.pays, s.buts, s.passes) for s in stats] == [
+        ("Michael Hage", "CAN", 2, 13), ("Viggo Björck", "SWE", 3, 6), ("Vojtech CIHAR", "CZE", 4, 8)]
+
+
+def test_correspondance():
+    stats = P.extraire_tableau_stats(HTML_STATS)
+    corr = P.Correspondance({P.cle_joueur(s.nom, s.pays): s for s in stats}, {"Mike Hage (CAN)": "Michael Hage (CAN)"})
+    assert corr.trouver("Viggo Bjorck", "SWE")[0].buts == 3          # accent manquant
+    assert corr.trouver("CIHAR Vojtech", "CZE")[1] == "ordre des mots"
+    assert corr.trouver("Vojtěch Cihář", "CZE")[0] is not None
+    assert corr.trouver("Mike Hage", "CAN")[0].passes == 13          # alias
+    assert corr.trouver("Michael Hage", "USA")[0] is None             # mauvais pays : jamais de faux positif
+
+
+# ── Wikitext Wikipédia ──────────────────────────────────────────────────────
+
+WIKITEXT = """
+==Preliminary round==
+===Group A===
+{{Ice hockey box
+|date = {{Start date|2026|12|26}}
+|team1 = {{ih-rt|SWE}}
+|team2 = '''{{ih|FIN}}'''
+|score = 2–3
+|periods = (1–0, 0–1, 1–1, 0–1)
+|reference = https://example.org
+}}
+{{Ice hockey box
+|team1 = '''{{ih-rt|USA}}'''
+|team2 = {{ih|GER}}
+|score = 3–2
+|periods = (1–0, 1–1, 0–1, 0–0)
+|soshots1 = 2/3
+|soshots2 = 0/3
+}}
+{{Ice hockey box
+|team1 = {{ih-rt|SVK}}
+|team2 = {{ih|SWE}}
+|score = <!-- à venir -->
+|periods =
+}}
+==Playoff round==
+===Quarterfinals===
+{{Ice hockey box|team1 = {{ih-rt|CAN}}|team2 = {{ih|LAT}}|score = 6–1|periods = (2–0, 2–1, 2–0)}}
+{{Ice hockey box|team1 = A1|team2 = B4|score = |periods = }}
+===Semifinals===
+{{Ice hockey box|team1 = {{ih-rt|CAN}}|team2 = {{ih|USA}}|score = 4–3 (OT)|periods = }}
+===Bronze medal game===
+{{Ice hockey box|team1 = {{ih-rt|USA}}|team2 = {{ih|FIN}}|score = |periods = }}
+===Final===
+{{Ice hockey box|team1 = {{ih-rt|CAN}}|team2 = {{ih|SWE}}|score = 5–2|periods = (1–0, 2–1, 2–1)}}
+"""
+
+
+def test_parser_wikitext():
+    m = P.parser_wikitext_matchs(WIKITEXT)
+    resume = [(x.ronde, x.equipe1, x.equipe2, x.buts1, x.buts2, x.decision) for x in m]
+    assert resume == [
+        ("preliminaire", "SWE", "FIN", 2, 3, "OT"),
+        ("preliminaire", "USA", "GER", 3, 2, "SO"),
+        ("preliminaire", "SVK", "SWE", None, None, "REG"),
+        ("quart", "CAN", "LAT", 6, 1, "REG"),          # « A1 vs B4 » ignoré
+        ("demi", "CAN", "USA", 4, 3, "OT"),
+        ("bronze", "USA", "FIN", None, None, "REG"),
+        ("finale", "CAN", "SWE", 5, 2, "REG"),
+    ]
+
+
+# ── Fiches, statuts, calcul ────────────────────────────────────────────────
+
+CFG_BASE = {"points": {"but": 1, "passe": 1, "W": 3, "OTW": 2, "OTL": 1, "L": 0},
+            "tournoi": {"nb_matchs_preliminaires": 1, "date_debut": "2026-12-26", "date_fin": "2027-01-05",
+                        "fuseau": "America/Edmonton", "nom": "test"},
+            "statut_equipes_force": {}}
+
+
+def test_fiches_bareme_iihf():
+    matchs = [P.Match("preliminaire", "SWE", "FIN", 2, 3, "OT"), P.Match("preliminaire", "SWE", "USA", 4, 1, "REG")]
+    f = P.fiches_equipes(matchs, CFG_BASE)
+    assert (f["FIN"]["OTW"], f["FIN"]["points"]) == (1, 2)
+    assert (f["SWE"]["OTL"], f["SWE"]["W"], f["SWE"]["points"]) == (1, 1, 4)
+    assert f["USA"]["points"] == 0
+
+
+def test_statuts():
+    matchs = P.parser_wikitext_matchs(WIKITEXT)
+    st = P.statuts_equipes(matchs, CFG_BASE)
+    assert st["LAT"] == "elimine"       # perdant de quart
+    assert st["USA"] == "actif"         # perdant de demi : joue encore le bronze
+    assert st["CAN"] == "or" and st["SWE"] == "argent"
+
+
+def _projet(tmp_path, lignes, remplacements=None, stats=None, resultats=None):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "data" / "manuel").mkdir(parents=True)
+    pd.DataFrame(lignes).to_excel(tmp_path / "data" / "sel.xlsx", index=False)
+    (tmp_path / "config" / "remp.json").write_text(json.dumps({"remplacements": remplacements or []}))
+    (tmp_path / "data" / "manuel" / "stats_joueurs.csv").write_text(
+        "joueur,buts,passes,mj\n" + "\n".join(stats or []), encoding="utf-8")
+    (tmp_path / "data" / "manuel" / "resultats.csv").write_text(
+        "ronde,equipe1,equipe2,buts1,buts2,decision\n" + "\n".join(resultats or []), encoding="utf-8")
+    cfg = {**CFG_BASE, "fichier_selections": "data/sel.xlsx", "feuille_selections": None,
+           "colonnes_participant": ["Nom"], "fichier_remplacements": "config/remp.json",
+           "dossier_manuel": "data/manuel", "dossier_cache": "data/cache", "dossier_historique": "data/hist",
+           "sortie": "site/pool.json", "sources": {"min_joueurs_valides": 1}, "alias_joueurs": {}}
+    (tmp_path / "config" / "c.json").write_text(json.dumps(cfg))
+    return tmp_path / "config" / "c.json"
+
+
+def test_bris_egalite_et_remplacement(tmp_path):
+    lignes = [
+        {"Nom": "Alice", "Ronde 1": "Ann Un (CAN)", "Ronde 2": "Bob Deux (SWE)", "Équipe": "Canada"},
+        {"Nom": "Bruno", "Ronde 1": "Cal Trois (CAN)", "Ronde 2": "Bob Deux (SWE)", "Équipe": "Suède"},
+        {"Nom": "Carl", "Ronde 1": "Ann Un (CAN)", "Ronde 2": "Bob Deux (SWE)", "Équipe": "CAN"},
+    ]
+    stats = ["Ann Un (CAN),3,0,2", "Cal Trois (CAN),1,2,2", "Bob Deux (SWE),0,0,2", "Dan Quatre (SWE),2,2,2"]
+    resultats = ["preliminaire,CAN,SWE,3,2,REG"]
+    remp = [{"participant": "Carl", "sortant": "Bob Deux (SWE)", "entrant": "Dan Quatre (SWE)", "date": "2026-12-29",
+             "stats_sortant_gelees": {"buts": 0, "passes": 0}, "stats_entrant_au_depart": {"buts": 1, "passes": 0}}]
+    cfg_path = _projet(tmp_path, lignes, remp, stats, resultats)
+    assert P.main(["--config", str(cfg_path), "--hors-ligne"]) == 0
+    d = json.loads((tmp_path / "site" / "pool.json").read_text())
+    c = {x["participant"]: x for x in d["classement"]}
+    # Carl : Ann 3 + Dan (4 − base 1 = 3) + CAN 3 = 9
+    assert c["Carl"]["points"] == 9 and c["Carl"]["rang"] == 1
+    assert c["Carl"]["choix"][1]["historique"][0]["joueur"] == "Bob Deux"
+    # Alice : 3 + 0 + 3 = 6 ; Bruno : 3 + 0 + 0 = 3
+    assert (c["Alice"]["points"], c["Bruno"]["points"]) == (6, 3)
+
+
+def test_egalite_departagee_par_les_buts(tmp_path):
+    lignes = [{"Nom": "A", "R1": "Ann Un (CAN)", "Éq": "LAT"}, {"Nom": "B", "R1": "Cal Trois (CAN)", "Éq": "LAT"}]
+    cfg_path = _projet(tmp_path, lignes, stats=["Ann Un (CAN),3,0,1", "Cal Trois (CAN),1,2,1"])
+    P.main(["--config", str(cfg_path), "--hors-ligne"])
+    d = json.loads((tmp_path / "site" / "pool.json").read_text())
+    assert [x["participant"] for x in d["classement"]] == ["A", "B"]
+    assert d["classement"][1]["departage"] == "buts" and d["classement"][1]["rang"] == 2
+
+
+def test_historique_instantanes(tmp_path):
+    h = P.Historique({"dossier_historique": str(tmp_path), "_racine": tmp_path,
+                      "tournoi": {"fuseau": "America/Edmonton"}})
+    (tmp_path / "2026-12-27.json").write_text(json.dumps({"a|CAN": [1, 1]}))
+    (tmp_path / "2026-12-29.json").write_text(json.dumps({"a|CAN": [3, 2]}))
+    assert h.a_la_fin_du(date(2026, 12, 28)) == {"a|CAN": [1, 1]}
+    assert h.a_la_fin_du(date(2026, 12, 30)) == {"a|CAN": [3, 2]}
+    assert h.a_la_fin_du(date(2026, 12, 26)) is None

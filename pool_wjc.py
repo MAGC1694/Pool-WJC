@@ -1,0 +1,1009 @@
+#!/usr/bin/env python3
+"""
+Pool du Championnat mondial junior de hockey (IIHF WJC)
+=======================================================
+
+Pipeline complet, en un seul fichier :
+
+    Excel MS Forms ──► sélections des participants
+    EliteProspects ──► buts / passes de tous les joueurs        ┐
+    Wikipedia      ──► résultats de tous les matchs (W/OTW/…)   ├─► calcul ─► site/data/pool.json
+    Fichiers manuels / cache ──► secours si une source tombe    ┘
+
+Utilisation :
+    python pool_wjc.py                  # mise à jour complète (réseau + calcul + JSON)
+    python pool_wjc.py --hors-ligne     # aucun appel réseau : cache + fichiers manuels
+    python pool_wjc.py --diagnostic     # teste les sources et affiche ce qui est reçu
+    python pool_wjc.py --config config/config.demo.json --hors-ligne   # démo
+
+Tout ce qui est propre à une année (URL, fichiers, barème) est dans config/config.json.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import difflib
+import json
+import logging
+import re
+import sys
+import unicodedata
+from dataclasses import dataclass, field
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import requests
+from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+RACINE = Path(__file__).resolve().parent
+log = logging.getLogger("pool_wjc")
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 1. RÉFÉRENTIEL DES PAYS ET NORMALISATION DES NOMS
+# ════════════════════════════════════════════════════════════════════════════
+
+# Code IIHF -> (nom affiché en français, variantes connues en anglais/français)
+PAYS: dict[str, tuple[str, list[str]]] = {
+    "CAN": ("Canada", ["canada"]),
+    "USA": ("États-Unis", ["usa", "united states", "etats unis", "team usa", "u s a"]),
+    "SWE": ("Suède", ["sweden", "suede", "sverige"]),
+    "FIN": ("Finlande", ["finland", "finlande", "suomi"]),
+    "CZE": ("Tchéquie", ["czechia", "czech republic", "tchequie", "republique tcheque", "czech"]),
+    "SVK": ("Slovaquie", ["slovakia", "slovaquie"]),
+    "SUI": ("Suisse", ["switzerland", "suisse"]),
+    "GER": ("Allemagne", ["germany", "allemagne", "deutschland"]),
+    "LAT": ("Lettonie", ["latvia", "lettonie"]),
+    "NOR": ("Norvège", ["norway", "norvege"]),
+    "DEN": ("Danemark", ["denmark", "danemark"]),
+    "KAZ": ("Kazakhstan", ["kazakhstan"]),
+    "AUT": ("Autriche", ["austria", "autriche"]),
+    "SLO": ("Slovénie", ["slovenia", "slovenie"]),
+    "FRA": ("France", ["france"]),
+    "HUN": ("Hongrie", ["hungary", "hongrie"]),
+    "POL": ("Pologne", ["poland", "pologne"]),
+    "RUS": ("Russie", ["russia", "russie"]),
+    "BLR": ("Bélarus", ["belarus", "belarus"]),
+    "UKR": ("Ukraine", ["ukraine"]),
+    "ITA": ("Italie", ["italy", "italie"]),
+    "JPN": ("Japon", ["japan", "japon"]),
+}
+# Codes alternatifs (ISO, CIO…) que l'on peut rencontrer dans une source ou un formulaire
+ALIAS_CODES = {"SWI": "SUI", "CHE": "SUI", "DEU": "GER", "LVA": "LAT", "DNK": "DEN",
+               "SVN": "SLO", "CZR": "CZE", "US": "USA", "CDN": "CAN"}
+
+# Lettres que la décomposition Unicode ne simplifie pas
+_SPECIAUX = str.maketrans({"ø": "o", "Ø": "O", "æ": "ae", "Æ": "AE", "ß": "ss", "ł": "l",
+                           "Ł": "L", "đ": "d", "Đ": "D", "œ": "oe", "Œ": "OE", "ı": "i"})
+
+
+def normaliser(texte: object) -> str:
+    """'Juraj Slafkovský-Šimek' -> 'juraj slafkovsky simek'.
+    Supprime accents, casse, tirets, apostrophes et ponctuation ; compacte les espaces."""
+    t = unicodedata.normalize("NFKD", str(texte or "")).translate(_SPECIAUX)
+    t = "".join(c for c in t if not unicodedata.combining(c)).lower()
+    t = re.sub(r"[^a-z0-9]+", " ", t)
+    return " ".join(t.split())
+
+
+def normaliser_code(code: str | None) -> str | None:
+    """'cze' -> 'CZE', 'SWI' -> 'SUI'. None si le code est inconnu."""
+    if not code:
+        return None
+    c = code.strip().upper()
+    c = ALIAS_CODES.get(c, c)
+    return c if c in PAYS else None
+
+
+def code_pays(texte: object) -> str | None:
+    """Trouve le code pays dans un texte libre : 'Canada (CAN)', 'CZE',
+    'Montréal Canadiens Canada U20' (EliteProspects), 'Tchéquie'…"""
+    if texte is None or (isinstance(texte, float) and pd.isna(texte)):
+        return None
+    brut = str(texte).strip()
+    m = re.search(r"\(\s*([A-Za-z]{2,3})\s*\)", brut)
+    if m and normaliser_code(m.group(1)):
+        return normaliser_code(m.group(1))
+    if re.fullmatch(r"[A-Za-z]{2,3}", brut) and normaliser_code(brut):
+        return normaliser_code(brut)
+    # Recherche par nom de pays ; on garde l'occurrence la plus à droite
+    # (EliteProspects écrit « club LNH + pays U20 »).
+    n = f" {normaliser(brut)} "
+    meilleur, position = None, -1
+    for code, (nom, variantes) in PAYS.items():
+        for v in {normaliser(nom), *variantes}:
+            for occ in re.finditer(rf" {re.escape(v)} ", n):
+                if occ.start() > position:
+                    meilleur, position = code, occ.start()
+    if meilleur:
+        return meilleur
+    for jeton in re.findall(r"\b[A-Z]{3}\b", brut):
+        if normaliser_code(jeton):
+            return normaliser_code(jeton)
+    return None
+
+
+def nom_pays(code: str | None) -> str:
+    return PAYS[code][0] if code in PAYS else (code or "?")
+
+
+MOTIF_JOUEUR = re.compile(r"^\s*(?P<nom>.+?)\s*\(\s*(?P<pays>[A-Za-z]{2,3})\s*\)\s*$")
+
+
+def parser_joueur(valeur: object) -> tuple[str, str | None] | None:
+    """'Connor Bedard (CAN)' -> ('Connor Bedard', 'CAN'). None si cellule vide."""
+    if valeur is None or (isinstance(valeur, float) and pd.isna(valeur)):
+        return None
+    texte = " ".join(str(valeur).split())
+    if not texte:
+        return None
+    m = MOTIF_JOUEUR.match(texte)
+    if not m:
+        return texte, None
+    return m.group("nom").strip(), normaliser_code(m.group("pays"))
+
+
+def cle_joueur(nom: str, pays: str | None) -> str:
+    return f"{normaliser(nom)}|{pays or '???'}"
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 2. CONFIGURATION
+# ════════════════════════════════════════════════════════════════════════════
+
+def charger_config(chemin: Path) -> dict:
+    with open(chemin, encoding="utf-8") as f:
+        cfg = json.load(f)
+    cfg["_racine"] = chemin.resolve().parent.parent  # config/ est un sous-dossier du projet
+    return cfg
+
+
+def chemin_projet(cfg: dict, relatif: str) -> Path:
+    p = Path(relatif)
+    return p if p.is_absolute() else cfg["_racine"] / p
+
+
+def maintenant(cfg: dict) -> datetime:
+    return datetime.now(ZoneInfo(cfg["tournoi"]["fuseau"]))
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 3. LECTURE DES SÉLECTIONS (EXCEL MICROSOFT FORMS)
+# ════════════════════════════════════════════════════════════════════════════
+
+@dataclass
+class Participant:
+    nom: str
+    choix: list[tuple[str, str | None]]          # [(nom joueur, code pays)] dans l'ordre des rondes
+    equipe: str | None                           # code pays de l'équipe choisie
+    choix_bruts: list[str] = field(default_factory=list)
+
+
+def _part_valeurs(serie: pd.Series, test) -> float:
+    valeurs = [v for v in serie.dropna().astype(str) if v.strip()]
+    return sum(1 for v in valeurs if test(v)) / len(valeurs) if valeurs else 0.0
+
+
+def _est_equipe(v: str) -> bool:
+    """Une valeur 'équipe' est un pays seul : 'CAN', 'Canada', 'Canada (CAN)'."""
+    p = parser_joueur(v)
+    if p and p[1] and code_pays(p[0]) == p[1]:
+        return True
+    return re.fullmatch(r"\s*[A-Za-z]{2,3}\s*", v) is not None and normaliser_code(v) is not None \
+        or (code_pays(v) is not None and len(normaliser(v).split()) <= 3 and "(" not in v)
+
+
+def _est_joueur(v: str) -> bool:
+    p = parser_joueur(v)
+    return bool(p and p[1]) and not _est_equipe(v)
+
+
+def lire_selections(cfg: dict, avertissements: list[str]) -> list[Participant]:
+    fichier = chemin_projet(cfg, cfg["fichier_selections"])
+    df = pd.read_excel(fichier, sheet_name=cfg.get("feuille_selections") or 0, dtype=object)
+    df.columns = [str(c).strip() for c in df.columns]
+
+    # Colonne du participant : la première trouvée parmi les candidates
+    col_nom = next((c for c in cfg["colonnes_participant"] if c in df.columns), None)
+    if not col_nom:
+        raise SystemExit(f"Aucune colonne participant trouvée parmi {cfg['colonnes_participant']}. "
+                         f"Colonnes du fichier : {list(df.columns)}")
+
+    # Colonnes des rondes et de l'équipe : explicites dans la config, sinon détection par le contenu
+    cols_rondes = cfg.get("colonnes_rondes") or [
+        c for c in df.columns if c != col_nom and _part_valeurs(df[c], _est_joueur) >= 0.6]
+    col_equipe = cfg.get("colonne_equipe") or next(
+        (c for c in df.columns if c not in cols_rondes and c != col_nom
+         and _part_valeurs(df[c], _est_equipe) >= 0.6), None)
+    log.info("Excel : participant=%r, %d rondes, équipe=%r", col_nom, len(cols_rondes), col_equipe)
+    if not cols_rondes:
+        raise SystemExit("Aucune colonne de ronde détectée : renseignez 'colonnes_rondes' dans la config.")
+
+    participants: dict[str, Participant] = {}
+    for _, ligne in df.iterrows():
+        nom = str(ligne[col_nom]).strip() if pd.notna(ligne[col_nom]) else ""
+        if not nom:
+            continue
+        choix, bruts = [], []
+        for c in cols_rondes:
+            p = parser_joueur(ligne[c])
+            if p is None:
+                continue
+            if p[1] is None:
+                avertissements.append(f"{nom} : format invalide « {ligne[c]} » (attendu « Prénom Nom (PAYS) »)")
+            choix.append(p)
+            bruts.append(str(ligne[c]).strip())
+        equipe = code_pays(ligne[col_equipe]) if col_equipe else None
+        if col_equipe and equipe is None and pd.notna(ligne[col_equipe]):
+            avertissements.append(f"{nom} : équipe non reconnue « {ligne[col_equipe]} »")
+        if nom in participants:  # soumission en double : la dernière ligne l'emporte
+            avertissements.append(f"{nom} : plusieurs soumissions, la dernière est conservée")
+        participants[nom] = Participant(nom, choix, equipe, bruts)
+    log.info("%d participants lus", len(participants))
+    return list(participants.values())
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 4. RÉCUPÉRATION DES STATISTIQUES
+# ════════════════════════════════════════════════════════════════════════════
+
+@dataclass
+class StatJoueur:
+    nom: str
+    pays: str
+    mj: int = 0
+    buts: int = 0
+    passes: int = 0
+
+    @property
+    def points(self) -> int:
+        return self.buts + self.passes
+
+
+@dataclass
+class Match:
+    ronde: str            # preliminaire | quart | demi | bronze | finale | relegation | autre
+    equipe1: str
+    equipe2: str
+    buts1: int | None = None
+    buts2: int | None = None
+    decision: str = "REG"  # REG (temps réglementaire) | OT (prolongation) | SO (tirs de barrage)
+
+    @property
+    def joue(self) -> bool:
+        return self.buts1 is not None and self.buts2 is not None and self.buts1 != self.buts2
+
+    @property
+    def gagnant(self) -> str | None:
+        return None if not self.joue else (self.equipe1 if self.buts1 > self.buts2 else self.equipe2)
+
+    @property
+    def perdant(self) -> str | None:
+        return None if not self.joue else (self.equipe2 if self.buts1 > self.buts2 else self.equipe1)
+
+    def cle(self) -> str:
+        return f"{self.ronde}|{'-'.join(sorted((self.equipe1, self.equipe2)))}"
+
+
+class SourceIndisponible(Exception):
+    """Levée quand une source ne répond pas ou renvoie des données invalides."""
+
+
+UA_NAVIGATEUR = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                 "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+
+
+def creer_session(cfg: dict) -> requests.Session:
+    """Session HTTP avec reprises automatiques (backoff exponentiel) sur 429/5xx."""
+    s = requests.Session()
+    reprises = Retry(total=cfg["sources"]["tentatives"], backoff_factor=2,
+                     status_forcelist=(429, 500, 502, 503, 504), allowed_methods=("GET",),
+                     respect_retry_after_header=True)
+    s.mount("https://", HTTPAdapter(max_retries=reprises))
+    s.headers.update({"Accept-Language": "en-US,en;q=0.9,fr;q=0.8"})
+    return s
+
+
+def telecharger(session: requests.Session, url: str, cfg: dict, **kwargs) -> requests.Response:
+    try:
+        r = session.get(url, timeout=cfg["sources"]["delai_secondes"], **kwargs)
+        r.raise_for_status()
+        return r
+    except requests.RequestException as e:
+        raise SourceIndisponible(f"{url} : {e}") from e
+
+
+# ── 4a. Joueurs : tableaux HTML de statistiques (EliteProspects ou équivalent) ──
+
+ENTETES = {
+    "joueur": {"player", "joueur", "name", "nom"},
+    "equipe": {"team", "equipe", "nat", "country", "pays", "nation"},
+    "mj": {"gp", "mj", "pj", "games"},
+    "buts": {"g", "b", "goals", "buts"},
+    "passes": {"a", "assists", "passes"},
+}
+
+
+def _entier(texte: str) -> int:
+    m = re.search(r"-?\d+", texte or "")
+    return int(m.group()) if m else 0
+
+
+def extraire_tableau_stats(html: str) -> list[StatJoueur]:
+    """Lit tout tableau HTML dont les en-têtes contiennent Player / Team / G / A.
+    La correspondance se fait par le NOM des colonnes, pas leur position : un
+    ajout de colonne sur le site ne casse pas l'extraction."""
+    soup = BeautifulSoup(html, "html.parser")
+    resultat: list[StatJoueur] = []
+    for table in soup.find_all("table"):
+        ligne_entete = table.find("thead") or table.find("tr")
+        if not ligne_entete:
+            continue
+        entetes = [normaliser(th.get_text(" ", strip=True)) for th in ligne_entete.find_all(["th", "td"])]
+        idx = {}
+        for champ, variantes in ENTETES.items():
+            for i, e in enumerate(entetes):
+                if e in variantes and champ not in idx:
+                    idx[champ] = i
+        if not {"joueur", "buts", "passes"} <= idx.keys():
+            continue
+        corps = table.find("tbody") or table
+        for tr in corps.find_all("tr"):
+            cellules = tr.find_all(["td", "th"])
+            if len(cellules) != len(entetes):  # lignes séparatrices, publicités…
+                continue
+            txt = [c.get_text(" ", strip=True) for c in cellules]
+            nom = re.sub(r"\s*\([^)]*\)\s*$", "", txt[idx["joueur"]]).strip()  # retire « (C) », « (LW/RW) »
+            if not nom or normaliser(nom) in ENTETES["joueur"]:
+                continue
+            pays = code_pays(txt[idx["equipe"]]) if "equipe" in idx else None
+            if not pays:
+                continue
+            resultat.append(StatJoueur(nom=nom, pays=pays,
+                                       mj=_entier(txt[idx["mj"]]) if "mj" in idx else 0,
+                                       buts=_entier(txt[idx["buts"]]),
+                                       passes=_entier(txt[idx["passes"]])))
+    return resultat
+
+
+def recuperer_joueurs_eliteprospects(session: requests.Session, cfg: dict) -> list[StatJoueur]:
+    """Parcourt les pages de statistiques (100 joueurs/page) jusqu'à ne plus rien trouver de neuf."""
+    url = cfg["sources"]["joueurs_eliteprospects"]
+    vus: dict[str, StatJoueur] = {}
+    for page in range(1, 16):
+        r = telecharger(session, url, cfg, params={"page": page} if page > 1 else None,
+                        headers={"User-Agent": UA_NAVIGATEUR,
+                                 "Accept": "text/html,application/xhtml+xml"})
+        nouveaux = 0
+        for s in extraire_tableau_stats(r.text):
+            k = cle_joueur(s.nom, s.pays)
+            if k not in vus:
+                vus[k] = s
+                nouveaux += 1
+        log.info("EliteProspects page %d : %d nouveaux joueurs", page, nouveaux)
+        if nouveaux == 0:
+            break
+    return list(vus.values())
+
+
+# ── 4b. Matchs : wikitext de la page Wikipédia du tournoi (API MediaWiki) ──
+
+def _extraire_modeles(wikitext: str, motif: re.Pattern) -> list[tuple[int, str]]:
+    """Retourne (position, contenu) de chaque modèle {{…}} dont le nom correspond au motif,
+    en respectant les accolades imbriquées."""
+    trouves = []
+    for m in motif.finditer(wikitext):
+        prof, i = 0, m.start()
+        while i < len(wikitext) - 1:
+            duo = wikitext[i:i + 2]
+            if duo == "{{":
+                prof += 1
+                i += 2
+                continue
+            if duo == "}}":
+                prof -= 1
+                i += 2
+                if prof == 0:
+                    break
+                continue
+            i += 1
+        trouves.append((m.start(), wikitext[m.start() + 2:i - 2]))
+    return trouves
+
+
+def _parametres(modele: str) -> dict[str, str]:
+    """Découpe 'Ice hockey box | team1 = … | score = …' sur les | de premier niveau."""
+    morceaux, courant, prof = [], [], 0
+    i = 0
+    while i < len(modele):
+        duo = modele[i:i + 2]
+        if duo in ("{{", "[["):
+            prof += 1; courant.append(duo); i += 2; continue
+        if duo in ("}}", "]]"):
+            prof -= 1; courant.append(duo); i += 2; continue
+        if modele[i] == "|" and prof == 0:
+            morceaux.append("".join(courant)); courant = []; i += 1; continue
+        courant.append(modele[i]); i += 1
+    morceaux.append("".join(courant))
+    params = {}
+    for m in morceaux[1:]:
+        if "=" in m:
+            k, v = m.split("=", 1)
+            params[k.strip().lower()] = v.strip()
+    return params
+
+
+def _ronde_depuis_titres(titres: list[str]) -> str:
+    """Déduit la ronde à partir des intertitres courants (du plus précis au plus général)."""
+    for t in reversed(titres):
+        t = normaliser(t)
+        if "bronze" in t or "third" in t:
+            return "bronze"
+        if "quarter" in t:
+            return "quart"
+        if "semi" in t:
+            return "demi"
+        if "relegation" in t:
+            return "relegation"
+        if "final" in t or "gold" in t:
+            return "finale"
+        if "preliminary" in t or "group" in t or "round robin" in t:
+            return "preliminaire"
+    return "autre"
+
+
+def _code_equipe_wiki(valeur: str) -> str | None:
+    for m in re.finditer(r"\{\{[^{}|]*\|\s*([A-Za-z]{3})\s*[|}]", valeur + "}"):
+        if normaliser_code(m.group(1)):
+            return normaliser_code(m.group(1))
+    return code_pays(re.sub(r"[\[\]{}'|]", " ", valeur))
+
+
+def parser_wikitext_matchs(wikitext: str) -> list[Match]:
+    wikitext = re.sub(r"<!--.*?-->", "", wikitext, flags=re.S)       # commentaires
+    wikitext = re.sub(r"<ref[^>]*/>|<ref.*?</ref>", "", wikitext, flags=re.S)  # références
+    titres_pos = [(m.start(), len(m.group(1)), m.group(2))
+                  for m in re.finditer(r"^(={2,6})\s*(.*?)\s*\1\s*$", wikitext, flags=re.M)]
+    motif = re.compile(r"\{\{\s*(?:ice\s*hockey\s*box|icehockeybox)\b", re.I)
+    matchs = []
+    for pos, modele in _extraire_modeles(wikitext, motif):
+        pile: list[tuple[int, str]] = []  # (niveau, titre) des intertitres englobants
+        for p, niveau, titre in titres_pos:
+            if p > pos:
+                break
+            pile = [x for x in pile if x[0] < niveau] + [(niveau, titre)]
+        prm = _parametres(modele)
+        e1, e2 = _code_equipe_wiki(prm.get("team1", "")), _code_equipe_wiki(prm.get("team2", ""))
+        if not e1 or not e2:
+            continue  # affiche pas encore connue (ex. « A1 vs B4 »)
+        m = Match(_ronde_depuis_titres([t for _, t in pile]), e1, e2)
+        score = re.sub(r"'''?", "", prm.get("score", ""))
+        sm = re.search(r"(\d+)\s*[–—−-]\s*(\d+)", score)
+        if sm:
+            m.buts1, m.buts2 = int(sm.group(1)), int(sm.group(2))
+            periodes = re.findall(r"\d+\s*[–—−-]\s*\d+", prm.get("periods", ""))
+            texte_score = score.upper()
+            if any(prm.get(k) for k in ("soshots1", "soshots2", "sonote", "so", "shootout")) \
+                    or re.search(r"\b(SO|GWS|SHOOTOUT)\b", texte_score):
+                m.decision = "SO"
+            elif len(periodes) > 3 or any(prm.get(k) for k in ("ot", "overtime")) \
+                    or re.search(r"\bOT\b", texte_score):
+                m.decision = "OT"
+        matchs.append(m)
+    return matchs
+
+
+def recuperer_matchs_wikipedia(session: requests.Session, cfg: dict) -> list[Match]:
+    params = {"action": "parse", "page": cfg["sources"]["matchs_wikipedia_page"], "prop": "wikitext",
+              "format": "json", "formatversion": 2, "redirects": 1}
+    ua = f"PoolWJC/1.0 (pool amical; {cfg['sources'].get('contact', 'contact non fourni')})"
+    r = telecharger(session, "https://en.wikipedia.org/w/api.php", cfg, params=params,
+                    headers={"User-Agent": ua})
+    donnees = r.json()
+    if "error" in donnees:
+        raise SourceIndisponible(f"Wikipedia : {donnees['error'].get('info')}")
+    matchs = parser_wikitext_matchs(donnees["parse"]["wikitext"])
+    if not matchs:
+        raise SourceIndisponible("Wikipedia : aucun match trouvé (format de page modifié ?)")
+    return matchs
+
+
+# ── 4c. Fichiers manuels, cache et orchestration avec repli ──
+
+def lire_stats_manuelles(cfg: dict) -> list[StatJoueur]:
+    """data/manuel/stats_joueurs.csv : joueur,buts,passes,mj — remplace la valeur de la source."""
+    f = chemin_projet(cfg, cfg["dossier_manuel"]) / "stats_joueurs.csv"
+    if not f.exists():
+        return []
+    res = []
+    with open(f, encoding="utf-8-sig") as fh:
+        for ligne in csv.DictReader(fh):
+            p = parser_joueur(ligne.get("joueur"))
+            if p and p[1]:
+                res.append(StatJoueur(p[0], p[1], _entier(ligne.get("mj", "0")),
+                                      _entier(ligne.get("buts", "0")), _entier(ligne.get("passes", "0"))))
+    return res
+
+
+def lire_resultats_manuels(cfg: dict) -> list[Match]:
+    """data/manuel/resultats.csv : ronde,equipe1,equipe2,buts1,buts2,decision (REG/OT/SO)."""
+    f = chemin_projet(cfg, cfg["dossier_manuel"]) / "resultats.csv"
+    if not f.exists():
+        return []
+    res = []
+    with open(f, encoding="utf-8-sig") as fh:
+        for l in csv.DictReader(fh):
+            e1, e2 = code_pays(l.get("equipe1")), code_pays(l.get("equipe2"))
+            if not e1 or not e2:
+                continue
+            b1 = _entier(l["buts1"]) if (l.get("buts1") or "").strip() else None
+            b2 = _entier(l["buts2"]) if (l.get("buts2") or "").strip() else None
+            res.append(Match((l.get("ronde") or "preliminaire").strip().lower(), e1, e2, b1, b2,
+                             (l.get("decision") or "REG").strip().upper()))
+    return res
+
+
+def _cache(cfg: dict, nom: str) -> Path:
+    return chemin_projet(cfg, cfg["dossier_cache"]) / f"{nom}.json"
+
+
+def ecrire_cache(cfg: dict, nom: str, elements: list, source: str) -> None:
+    f = _cache(cfg, nom)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"source": source, "recupere_le": maintenant(cfg).isoformat(),
+                             "elements": [e.__dict__ for e in elements]},
+                            ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def lire_cache(cfg: dict, nom: str, classe) -> tuple[list, dict]:
+    f = _cache(cfg, nom)
+    if not f.exists():
+        return [], {}
+    d = json.loads(f.read_text(encoding="utf-8"))
+    return [classe(**e) for e in d["elements"]], {"source": d["source"], "recupere_le": d["recupere_le"]}
+
+
+def tournoi_commence(cfg: dict) -> bool:
+    return maintenant(cfg).date() > date.fromisoformat(cfg["tournoi"]["date_debut"])
+
+
+def obtenir_joueurs(cfg: dict, session, hors_ligne: bool, etat: dict, avert: list) -> dict[str, StatJoueur]:
+    joueurs, succes = [], False
+    en_cache, meta = lire_cache(cfg, "joueurs", StatJoueur)
+    if not hors_ligne:
+        try:
+            joueurs = recuperer_joueurs_eliteprospects(session, cfg)
+            # Contrôles de vraisemblance avant d'accepter les données
+            if tournoi_commence(cfg) and len(joueurs) < cfg["sources"]["min_joueurs_valides"]:
+                raise SourceIndisponible(f"seulement {len(joueurs)} joueurs reçus")
+            if en_cache and len(joueurs) < 0.5 * len(en_cache):
+                raise SourceIndisponible(f"{len(joueurs)} joueurs reçus contre {len(en_cache)} en cache")
+            ecrire_cache(cfg, "joueurs", joueurs, "EliteProspects")
+            etat["joueurs"] = {"statut": "ok", "source": "EliteProspects", "donnees_du": maintenant(cfg).isoformat()}
+            succes = True
+        except SourceIndisponible as e:
+            log.warning("Joueurs : source indisponible (%s) — repli sur le cache", e)
+            avert.append(f"Statistiques des joueurs : source indisponible, données du cache utilisées ({e})")
+    if not succes:
+        joueurs = en_cache
+        etat["joueurs"] = {"statut": "cache" if joueurs else "aucune", "source": meta.get("source", "—"),
+                           "donnees_du": meta.get("recupere_le")}
+    index = {cle_joueur(j.nom, j.pays): j for j in joueurs}
+    manuels = lire_stats_manuelles(cfg)
+    for j in manuels:  # les corrections manuelles ont toujours le dernier mot
+        index[cle_joueur(j.nom, j.pays)] = j
+    if manuels:
+        etat["joueurs"]["corrections_manuelles"] = len(manuels)
+        if etat["joueurs"]["statut"] == "aucune":
+            etat["joueurs"].update(statut="manuel", source="Fichier manuel")
+    return index
+
+
+def obtenir_matchs(cfg: dict, session, hors_ligne: bool, etat: dict, avert: list) -> list[Match]:
+    matchs = []
+    if not hors_ligne:
+        try:
+            matchs = recuperer_matchs_wikipedia(session, cfg)
+            ecrire_cache(cfg, "matchs", matchs, "Wikipedia")
+            etat["matchs"] = {"statut": "ok", "source": "Wikipedia", "donnees_du": maintenant(cfg).isoformat()}
+        except (SourceIndisponible, KeyError, ValueError) as e:
+            log.warning("Matchs : source indisponible (%s) — repli sur le cache", e)
+            avert.append(f"Résultats des matchs : source indisponible, données du cache utilisées ({e})")
+            matchs = []
+    if not matchs:
+        matchs, meta = lire_cache(cfg, "matchs", Match)
+        etat["matchs"] = {"statut": "cache" if matchs else "aucune", "source": meta.get("source", "—"),
+                          "donnees_du": meta.get("recupere_le")}
+    par_cle = {m.cle(): m for m in matchs}
+    manuels = lire_resultats_manuels(cfg)
+    for m in manuels:
+        par_cle[m.cle()] = m
+    if manuels:
+        etat["matchs"]["corrections_manuelles"] = len(manuels)
+        if etat["matchs"]["statut"] == "aucune":
+            etat["matchs"].update(statut="manuel", source="Fichier manuel")
+    return list(par_cle.values())
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 5. CORRESPONDANCE DES NOMS (Excel ↔ statistiques officielles)
+# ════════════════════════════════════════════════════════════════════════════
+
+class Correspondance:
+    """Associe 'Prénom Nom (PAYS)' saisi dans le formulaire à une ligne de statistiques.
+    Ordre des essais (toujours limité au même pays) :
+      1. alias déclaré dans la config      2. nom normalisé identique
+      3. mêmes mots dans un autre ordre     4. même nom de famille + même initiale (si unique)
+      5. similarité ≥ 0,85 (si sans ambiguïté)"""
+
+    def __init__(self, index: dict[str, StatJoueur], alias: dict[str, str]):
+        self.index = index
+        self.par_pays: dict[str, list[tuple[str, StatJoueur]]] = {}
+        for k, s in index.items():
+            self.par_pays.setdefault(s.pays, []).append((k.split("|")[0], s))
+        self.alias = {}
+        for source, cible in (alias or {}).items():
+            ps, pc = parser_joueur(source), parser_joueur(cible)
+            if ps and pc:
+                self.alias[cle_joueur(*ps)] = pc
+
+    def trouver(self, nom: str, pays: str | None) -> tuple[StatJoueur | None, str]:
+        if not pays:
+            return None, "pays manquant"
+        if cle_joueur(nom, pays) in self.alias:
+            nom, pays = self.alias[cle_joueur(nom, pays)]
+        n = normaliser(nom)
+        if f"{n}|{pays}" in self.index:
+            return self.index[f"{n}|{pays}"], "exact"
+        candidats = self.par_pays.get(pays, [])
+        jetons = sorted(n.split())
+        meme_mots = [s for cn, s in candidats if sorted(cn.split()) == jetons]
+        if len(meme_mots) == 1:
+            return meme_mots[0], "ordre des mots"
+        mots = n.split()
+        if len(mots) >= 2:
+            prenom, famille = mots[0], " ".join(mots[1:])
+            proches = [s for cn, s in candidats
+                       if cn.endswith(" " + famille) and cn[:1] == prenom[:1]]
+            if len(proches) == 1:
+                return proches[0], "nom de famille + initiale"
+        scores = sorted(((difflib.SequenceMatcher(None, n, cn).ratio(), s) for cn, s in candidats),
+                        key=lambda x: -x[0])
+        if scores and scores[0][0] >= 0.85 and (len(scores) == 1 or scores[1][0] < scores[0][0] - 0.05):
+            return scores[0][1], f"similarité {scores[0][0]:.2f}"
+        return None, "introuvable"
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 6. HISTORIQUE QUOTIDIEN (pour des remplacements qui ne réécrivent pas le passé)
+# ════════════════════════════════════════════════════════════════════════════
+
+class Historique:
+    """Chaque exécution enregistre data/historique/AAAA-MM-JJ.json (cumul en fin de journée,
+    heure locale du tournoi). On peut ainsi connaître les stats d'un joueur à une date donnée."""
+
+    def __init__(self, cfg: dict):
+        self.dossier = chemin_projet(cfg, cfg["dossier_historique"])
+        self.cfg = cfg
+
+    def enregistrer(self, index: dict[str, StatJoueur]) -> None:
+        self.dossier.mkdir(parents=True, exist_ok=True)
+        jour = maintenant(self.cfg).date().isoformat()
+        donnees = {k: [s.buts, s.passes] for k, s in index.items()}
+        (self.dossier / f"{jour}.json").write_text(json.dumps(donnees, ensure_ascii=False), encoding="utf-8")
+
+    def a_la_fin_du(self, jour: date) -> dict[str, list[int]] | None:
+        """Cumul à la fin de 'jour' (dernier instantané ≤ jour). None si aucun instantané."""
+        fichiers = sorted(f for f in self.dossier.glob("*.json") if f.stem <= jour.isoformat())
+        if not fichiers:
+            return None
+        return json.loads(fichiers[-1].read_text(encoding="utf-8"))
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 7. REMPLACEMENTS (blessure / retranchement)
+# ════════════════════════════════════════════════════════════════════════════
+
+def lire_remplacements(cfg: dict, avert: list) -> list[dict]:
+    """Sources : config/remplacements.json ET, si présent, l'onglet « Remplacements » de l'Excel
+    (colonnes : Participant, Sortant, Entrant, Date, Note). Participant « * » = tous."""
+    liste = []
+    f = chemin_projet(cfg, cfg["fichier_remplacements"])
+    if f.exists():
+        liste += json.loads(f.read_text(encoding="utf-8")).get("remplacements", [])
+    try:
+        df = pd.read_excel(chemin_projet(cfg, cfg["fichier_selections"]), sheet_name="Remplacements", dtype=object)
+        for _, l in df.iterrows():
+            if pd.notna(l.get("Sortant")) and pd.notna(l.get("Entrant")):
+                d = l.get("Date")
+                liste.append({"participant": str(l.get("Participant") or "*").strip() or "*",
+                              "sortant": str(l["Sortant"]).strip(), "entrant": str(l["Entrant"]).strip(),
+                              "date": pd.Timestamp(d).date().isoformat() if pd.notna(d) else None,
+                              "note": "" if pd.isna(l.get("Note")) else str(l.get("Note"))})
+    except (ValueError, KeyError):
+        pass  # pas d'onglet Remplacements : normal
+    for r in liste:
+        if not r.get("date"):
+            avert.append(f"Remplacement {r.get('sortant')} → {r.get('entrant')} sans date : ignoré")
+    return sorted((r for r in liste if r.get("date")), key=lambda r: r["date"])
+
+
+@dataclass
+class Segment:
+    """Période pendant laquelle un joueur occupe une case de l'alignement."""
+    nom: str
+    pays: str | None
+    debut: str | None = None   # date (incluse) à partir de laquelle ses points comptent
+    fin: str | None = None     # date (exclue) à partir de laquelle ils ne comptent plus
+    note: str = ""
+    base_forcee: dict | None = None   # stats de départ imposées (si aucun historique)
+    gel_force: dict | None = None     # stats finales imposées pour le sortant
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 8. FICHES ET STATUTS DES ÉQUIPES
+# ════════════════════════════════════════════════════════════════════════════
+
+def fiches_equipes(matchs: list[Match], cfg: dict) -> dict[str, dict]:
+    bareme = cfg["points"]
+    fiches: dict[str, dict] = {}
+
+    def fiche(code):
+        return fiches.setdefault(code, {"code": code, "nom": nom_pays(code), "mj": 0, "W": 0, "OTW": 0,
+                                        "OTL": 0, "L": 0, "bp": 0, "bc": 0, "points": 0})
+    for m in matchs:
+        fiche(m.equipe1), fiche(m.equipe2)
+        if not m.joue:
+            continue
+        g, p = fiche(m.gagnant), fiche(m.perdant)
+        g["mj"] += 1; p["mj"] += 1
+        bg, bp = max(m.buts1, m.buts2), min(m.buts1, m.buts2)
+        g["bp"] += bg; g["bc"] += bp; p["bp"] += bp; p["bc"] += bg
+        if m.decision == "REG":
+            g["W"] += 1; p["L"] += 1
+        else:
+            g["OTW"] += 1; p["OTL"] += 1
+    for f in fiches.values():
+        f["points"] = sum(f[k] * bareme[k] for k in ("W", "OTW", "OTL", "L"))
+    return fiches
+
+
+def statuts_equipes(matchs: list[Match], cfg: dict) -> dict[str, str]:
+    """actif | elimine | or | argent | bronze — déduit du parcours, puis forçages de la config."""
+    equipes = {e for m in matchs for e in (m.equipe1, m.equipe2)} | set(cfg["tournoi"].get("equipes", []))
+    statut = {e: "actif" for e in equipes}
+    prelim = [m for m in matchs if m.ronde == "preliminaire"]
+    quarts = [m for m in matchs if m.ronde == "quart"]
+    prelim_fini = sum(m.joue for m in prelim) >= cfg["tournoi"]["nb_matchs_preliminaires"]
+    qualifies = {e for m in quarts for e in (m.equipe1, m.equipe2)}
+    if prelim_fini and len(qualifies) >= 8:
+        for e in equipes - qualifies:
+            statut[e] = "elimine"
+    for m in matchs:
+        if not m.joue:
+            continue
+        if m.ronde in ("quart", "relegation"):
+            statut[m.perdant] = "elimine"
+        elif m.ronde == "bronze":
+            statut[m.gagnant], statut[m.perdant] = "bronze", "elimine"
+        elif m.ronde == "finale":
+            statut[m.gagnant], statut[m.perdant] = "or", "argent"
+        # perdant d'une demi-finale : reste « actif » (il joue encore le match de bronze)
+    statut.update({normaliser_code(k) or k: v for k, v in cfg.get("statut_equipes_force", {}).items()})
+    return statut
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 9. MOTEUR DE CALCUL DU POOL
+# ════════════════════════════════════════════════════════════════════════════
+
+def calculer(cfg: dict, participants: list[Participant], index: dict[str, StatJoueur],
+             matchs: list[Match], historique: Historique, avert: list) -> dict:
+    bareme = cfg["points"]
+    corr = Correspondance(index, cfg.get("alias_joueurs", {}))
+    fiches = fiches_equipes(matchs, cfg)
+    statuts = statuts_equipes(matchs, cfg)
+    remplacements = lire_remplacements(cfg, avert)
+    debut_tournoi = date.fromisoformat(cfg["tournoi"]["date_debut"])
+    introuvables: set[str] = set()
+
+    def stats_courantes(nom, pays) -> tuple[StatJoueur | None, list[int]]:
+        s, methode = corr.trouver(nom, pays)
+        if s is None:
+            if tournoi_commence(cfg):
+                introuvables.add(f"{nom} ({pays or '?'})")
+            return None, [0, 0]
+        return s, [s.buts, s.passes]
+
+    def stats_au(nom, pays, jour_exclu: str) -> list[int] | None:
+        """Cumul juste avant 'jour_exclu' (= fin de la veille)."""
+        veille = date.fromisoformat(jour_exclu) - timedelta(days=1)
+        if veille < debut_tournoi:
+            return [0, 0]
+        instantane = historique.a_la_fin_du(veille)
+        if instantane is None:
+            return None
+        s, _ = corr.trouver(nom, pays)
+        return instantane.get(cle_joueur(s.nom, s.pays), [0, 0]) if s else [0, 0]
+
+    def meme_joueur(a: tuple, b: tuple) -> bool:
+        """Même personne si les noms normalisés concordent, ou s'ils renvoient à la même ligne de stats."""
+        if cle_joueur(*a) == cle_joueur(*b):
+            return True
+        sa, sb = corr.trouver(*a)[0], corr.trouver(*b)[0]
+        return sa is not None and sa is sb
+
+    repeches: dict[str, dict] = {}   # joueur -> fiche + nombre de participants qui l'ont choisi
+
+    def noter_repeche(nom, pays, participant):
+        stat, _ = corr.trouver(nom, pays)
+        k = cle_joueur(stat.nom, stat.pays) if stat else cle_joueur(nom, pays)
+        f = repeches.setdefault(k, {"joueur": stat.nom if stat else nom, "pays": pays, "trouve": stat is not None,
+                                    "mj": stat.mj if stat else 0, "buts": stat.buts if stat else 0,
+                                    "passes": stat.passes if stat else 0,
+                                    "points": (stat.buts * bareme["but"] + stat.passes * bareme["passe"]) if stat else 0,
+                                    "statut": statuts.get(pays, "inconnu"), "choisi_par": []})
+        if participant not in f["choisi_par"]:
+            f["choisi_par"].append(participant)
+
+    classement = []
+    for p in participants:
+        # Construction des segments de chaque case, en appliquant les remplacements dans l'ordre chronologique
+        cases = [[Segment(nom, pays)] for nom, pays in p.choix]
+        for r in remplacements:
+            if r.get("participant", "*") not in ("*", p.nom):
+                continue
+            sortant, entrant = parser_joueur(r["sortant"]), parser_joueur(r["entrant"])
+            for case in cases:
+                actuel = case[-1]
+                if meme_joueur((actuel.nom, actuel.pays), sortant):
+                    actuel.fin = r["date"]
+                    actuel.gel_force = r.get("stats_sortant_gelees")
+                    case.append(Segment(entrant[0], entrant[1], debut=r["date"], note=r.get("note", ""),
+                                        base_forcee=r.get("stats_entrant_au_depart")))
+        lignes, buts_total, passes_total, meilleur = [], 0, 0, None
+        for ronde, case in enumerate(cases, start=1):
+            details = []
+            for seg in case:
+                noter_repeche(seg.nom, seg.pays, p.nom)
+                stat, courant = stats_courantes(seg.nom, seg.pays)
+                fin = courant
+                if seg.fin:
+                    fin = [seg.gel_force["buts"], seg.gel_force["passes"]] if seg.gel_force else stats_au(seg.nom, seg.pays, seg.fin)
+                    if fin is None:
+                        avert.append(f"{p.nom} : aucun historique avant le {seg.fin} pour {seg.nom} — "
+                                     f"ses points actuels sont conservés (préciser 'stats_sortant_gelees' au besoin)")
+                        fin = courant
+                base = [0, 0]
+                if seg.debut:
+                    base = [seg.base_forcee["buts"], seg.base_forcee["passes"]] if seg.base_forcee else stats_au(seg.nom, seg.pays, seg.debut)
+                    if base is None:
+                        avert.append(f"{p.nom} : aucun historique avant le {seg.debut} pour {seg.nom} — "
+                                     f"tous ses points comptent (préciser 'stats_entrant_au_depart' au besoin)")
+                        base = [0, 0]
+                b, a = max(fin[0] - base[0], 0), max(fin[1] - base[1], 0)
+                pts = b * bareme["but"] + a * bareme["passe"]
+                details.append({"joueur": stat.nom if stat else seg.nom, "pays": seg.pays, "debut": seg.debut,
+                                "fin": seg.fin, "buts": b, "passes": a, "points": pts,
+                                "mj": stat.mj if stat else 0, "trouve": stat is not None,
+                                "statut": statuts.get(seg.pays, "inconnu"), "note": seg.note})
+                buts_total += b
+                passes_total += a
+                if meilleur is None or pts > meilleur["points"]:
+                    meilleur = {"joueur": details[-1]["joueur"], "pays": seg.pays, "points": pts}
+            actif = details[-1]
+            lignes.append({"ronde": ronde, **actif,
+                           "buts": sum(d["buts"] for d in details), "passes": sum(d["passes"] for d in details),
+                           "points": sum(d["points"] for d in details),
+                           "historique": details[:-1]})   # segments précédents (joueurs remplacés)
+        fiche = fiches.get(p.equipe) or {"code": p.equipe, "nom": nom_pays(p.equipe), "mj": 0, "W": 0,
+                                         "OTW": 0, "OTL": 0, "L": 0, "points": 0}
+        equipe = {**{k: fiche[k] for k in ("code", "nom", "mj", "W", "OTW", "OTL", "L", "points")},
+                  "statut": statuts.get(p.equipe, "inconnu")} if p.equipe else None
+        pts_joueurs = buts_total * bareme["but"] + passes_total * bareme["passe"]
+        pts_equipe = equipe["points"] if equipe else 0
+        classement.append({
+            "participant": p.nom, "points": pts_joueurs + pts_equipe, "pts_joueurs": pts_joueurs,
+            "buts": buts_total, "passes": passes_total, "pts_equipe": pts_equipe,
+            "meilleur": meilleur or {"joueur": "—", "pays": None, "points": 0},
+            "actifs": sum(1 for l in lignes if l["statut"] == "actif") + (1 if equipe and equipe["statut"] == "actif" else 0),
+            "choix": lignes, "equipe": equipe,
+        })
+
+    # Tri + bris d'égalité : points ▸ buts des joueurs ▸ points de l'équipe ▸ meilleur pointeur
+    def cle_tri(c):
+        return (c["points"], c["buts"], c["pts_equipe"], c["meilleur"]["points"])
+    classement.sort(key=lambda c: (tuple(-x for x in cle_tri(c)), c["participant"].lower()))
+    for i, c in enumerate(classement):
+        if i and cle_tri(c) == cle_tri(classement[i - 1]):
+            c["rang"] = classement[i - 1]["rang"]
+            c["egalite"] = classement[i - 1]["egalite"] = True
+        else:
+            c["rang"], c["egalite"] = i + 1, False
+        # Indique quel critère a départagé ce participant du précédent (affiché dans l'interface)
+        c["departage"] = None
+        if i and c["points"] == classement[i - 1]["points"] and not c["egalite"]:
+            prec = classement[i - 1]
+            c["departage"] = ("buts" if c["buts"] != prec["buts"] else
+                              "équipe" if c["pts_equipe"] != prec["pts_equipe"] else "meilleur pointeur")
+
+    for nom in sorted(introuvables):
+        avert.append(f"Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : {nom}")
+
+    equipes = sorted(({**f, "statut": statuts.get(f["code"], "inconnu")} for f in fiches.values()),
+                     key=lambda f: (-f["points"], -(f["bp"] - f["bc"]), f["nom"]))
+    joueurs_repeches = sorted(repeches.values(), key=lambda j: (-j["points"], -j["buts"], j["joueur"]))
+    return {"classement": classement, "equipes": equipes, "joueurs_repeches": joueurs_repeches,
+            "matchs_joues": sum(m.joue for m in matchs), "matchs_total": len(matchs)}
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 10. PROGRAMME PRINCIPAL
+# ════════════════════════════════════════════════════════════════════════════
+
+def diagnostic(cfg: dict) -> None:
+    """Affiche ce que chaque source renvoie, sans rien écrire."""
+    session = creer_session(cfg)
+    for nom, fn in (("Joueurs (EliteProspects)", recuperer_joueurs_eliteprospects),
+                    ("Matchs (Wikipedia)", recuperer_matchs_wikipedia)):
+        print(f"\n=== {nom} ===")
+        try:
+            res = fn(session, cfg)
+            print(f"{len(res)} éléments reçus. Exemples :")
+            for e in res[:8]:
+                print("  ", e)
+        except SourceIndisponible as e:
+            print("  ÉCHEC :", e)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Mise à jour du pool WJC")
+    ap.add_argument("--config", default=str(RACINE / "config" / "config.json"))
+    ap.add_argument("--hors-ligne", action="store_true", help="n'interroge aucun site (cache + manuel)")
+    ap.add_argument("--diagnostic", action="store_true", help="teste les sources et quitte")
+    ap.add_argument("-v", "--verbeux", action="store_true")
+    args = ap.parse_args(argv)
+    logging.basicConfig(level=logging.DEBUG if args.verbeux else logging.INFO,
+                        format="%(asctime)s %(levelname)-7s %(message)s", datefmt="%H:%M:%S")
+
+    cfg = charger_config(Path(args.config))
+    if args.diagnostic:
+        diagnostic(cfg)
+        return 0
+
+    avert: list[str] = []
+    etat: dict = {}
+    session = None if args.hors_ligne else creer_session(cfg)
+    participants = lire_selections(cfg, avert)
+    index = obtenir_joueurs(cfg, session, args.hors_ligne, etat, avert)
+    matchs = obtenir_matchs(cfg, session, args.hors_ligne, etat, avert)
+
+    historique = Historique(cfg)
+    if index and maintenant(cfg).date() >= date.fromisoformat(cfg["tournoi"]["date_debut"]):
+        historique.enregistrer(index)
+
+    resultat = calculer(cfg, participants, index, matchs, historique, avert)
+    sortie = {
+        "tournoi": {k: cfg["tournoi"][k] for k in ("nom", "date_debut", "date_fin")},
+        "mis_a_jour": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "sources": etat,
+        "bareme": cfg["points"],
+        **resultat,
+        "avertissements": list(dict.fromkeys(avert)),   # dédoublonnés, ordre conservé
+    }
+    f = chemin_projet(cfg, cfg["sortie"])
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(sortie, ensure_ascii=False, indent=1), encoding="utf-8")
+    log.info("Écrit %s : %d participants, %d avertissements", f, len(resultat["classement"]), len(sortie["avertissements"]))
+    for a in sortie["avertissements"]:
+        log.warning(a)
+    # Code de sortie 0 même en mode dégradé : le site reste publié avec les dernières données valides.
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

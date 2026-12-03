@@ -1,0 +1,234 @@
+/* Pool WJC — interface. Lit data/pool.json (produit par pool_wjc.py) et se rafraîchit toutes les 5 min. */
+(() => {
+  "use strict";
+
+  const URL_DONNEES = "data/pool.json";
+  const RAFRAICHIR_MS = 5 * 60 * 1000;
+  const STATUTS = { actif: "En lice", elimine: "Éliminé", or: "Or", argent: "Argent", bronze: "Bronze", inconnu: "—" };
+
+  const etat = { donnees: null, tri: { cle: "rang", sens: 1 }, ouverts: new Set(), filtre: "" };
+  const $ = (s, el = document) => el.querySelector(s);
+
+  // Échappement HTML : les noms viennent d'un formulaire, on ne leur fait pas confiance
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const badge = (s) => `<span class="badge badge--${esc(s || "inconnu")}">${STATUTS[s] || STATUTS.inconnu}</span>`;
+  const code = (c) => (c ? `<span class="code">${esc(c)}</span>` : "");
+  const dateCourte = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("fr-CA", { day: "numeric", month: "short" });
+
+  function tempsEcoule(iso) {
+    const min = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (min < 1) return "à l'instant";
+    if (min < 60) return `il y a ${min} min`;
+    const h = Math.round(min / 60);
+    return h < 48 ? `il y a ${h} h` : `il y a ${Math.round(h / 24)} j`;
+  }
+
+  // ─── Chargement ───
+  async function charger() {
+    try {
+      const donnees = window.POOL_DATA || (await (await fetch(`${URL_DONNEES}?t=${Date.now()}`, { cache: "no-store" })).json());
+      etat.donnees = donnees;
+      rendreTout();
+    } catch (e) {
+      console.error(e);
+      if (!etat.donnees) $("#table-classement tbody").innerHTML = `<tr><td colspan="9" class="vide">Données indisponibles pour le moment. Réessayez dans quelques minutes.</td></tr>`;
+    }
+  }
+
+  function rendreTout() {
+    const d = etat.donnees;
+    $("#titre-tournoi").textContent = d.tournoi.nom;
+    document.title = `Pool — ${d.tournoi.nom}`;
+    rendreEtat(d);
+    rendreTuiles(d);
+    rendreAvertissements(d);
+    rendreClassement();
+    rendreEquipes(d);
+    rendreJoueurs(d);
+    rendrePied(d);
+  }
+
+  function rendreEtat(d) {
+    const maj = $("#maj");
+    maj.textContent = `Mis à jour ${tempsEcoule(d.mis_a_jour)}`;
+    maj.title = new Date(d.mis_a_jour).toLocaleString("fr-CA", { dateStyle: "full", timeStyle: "short" });
+    maj.classList.toggle("vieille", Date.now() - new Date(d.mis_a_jour) > 3 * 3600 * 1000);
+    const libelle = { ok: "à jour", cache: "en cache", manuel: "saisie manuelle", aucune: "aucune donnée" };
+    $("#sources").innerHTML = Object.entries(d.sources || {}).map(([nom, s]) => {
+      const quand = s.donnees_du ? ` — données ${tempsEcoule(s.donnees_du)}` : "";
+      return `<span class="puce-source ${esc(s.statut)}" title="${esc(s.source)}${esc(quand)}">${nom === "joueurs" ? "Stats joueurs" : "Résultats"} : ${libelle[s.statut] || esc(s.statut)}</span>`;
+    }).join(" ");
+  }
+
+  function rendreTuiles(d) {
+    const c = d.classement;
+    const meneur = c[0];
+    const coMeneurs = c.filter((x) => x.rang === 1).length;
+    const enLice = d.equipes.filter((e) => e.statut === "actif").length;
+    const top = (d.joueurs_repeches || [])[0];
+    $("#tuiles").innerHTML = [
+      ["tuile--meneur", "Meneur", meneur ? esc(meneur.participant) : "—",
+        meneur ? `${meneur.points} pts${coMeneurs > 1 ? ` · égalité à ${coMeneurs}` : ""}` : ""],
+      ["", "Participants", c.length, `${d.matchs_joues} matchs joués sur ${d.matchs_total || "—"}`],
+      ["", "Équipes en lice", `${enLice}<small style="font-size:18px;color:var(--doux)"> / ${d.equipes.length || 10}</small>`, "pour une médaille"],
+      ["", "Meilleur repêché", top ? esc(top.joueur) : "—", top ? `${top.points} pts · ${esc(top.pays)} · choisi ${top.choisi_par.length}×` : ""],
+    ].map(([cl, lib, val, sous]) => `
+      <div class="tuile ${cl}"><div class="tuile__libelle">${lib}</div>
+      <div class="tuile__valeur">${val}</div><div class="tuile__sous">${sous}</div></div>`).join("");
+  }
+
+  function rendreAvertissements(d) {
+    const el = $("#avertissements");
+    const liste = d.avertissements || [];
+    el.hidden = liste.length === 0;
+    $("summary", el).textContent = `${liste.length} avertissement${liste.length > 1 ? "s" : ""} pour l'administrateur`;
+    $("ul", el).innerHTML = liste.map((a) => `<li>${esc(a)}</li>`).join("");
+  }
+
+  // ─── Classement ───
+  function valeurTri(p, cle) {
+    if (cle === "participant") return norm(p.participant);
+    if (cle === "meilleur") return p.meilleur.points;
+    return p[cle];
+  }
+
+  function rendreClassement() {
+    const d = etat.donnees;
+    const { cle, sens } = etat.tri;
+    const f = norm(etat.filtre);
+    let lignes = d.classement.filter((p) => !f || norm(p.participant).includes(f)
+      || p.choix.some((c) => norm(c.joueur).includes(f) || c.historique.some((h) => norm(h.joueur).includes(f))));
+    lignes = [...lignes].sort((a, b) => {
+      const va = valeurTri(a, cle), vb = valeurTri(b, cle);
+      // Par défaut, les colonnes numériques se lisent du plus grand au plus petit
+      const s = (cle === "rang" || cle === "participant") ? sens : -sens;
+      return (va < vb ? -1 : va > vb ? 1 : 0) * s || a.rang - b.rang;
+    });
+
+    document.querySelectorAll("#table-classement th[data-tri]").forEach((th) => {
+      th.classList.remove("trie-asc", "trie-desc");
+      if (th.dataset.tri === cle) th.classList.add(sens === 1 ? "trie-asc" : "trie-desc");
+    });
+
+    const nbChoix = Math.max(...d.classement.map((p) => p.choix.length + (p.equipe ? 1 : 0)), 0);
+    $("#table-classement tbody").innerHTML = lignes.length ? lignes.map((p) => {
+      const ouvert = etat.ouverts.has(p.participant);
+      const dep = p.departage ? `<span class="departage">devant au bris d'égalité (${esc(p.departage)})</span>` : "";
+      return `
+      <tr class="ligne-participant${ouvert ? " ouverte" : ""}" data-p="${esc(p.participant)}" tabindex="0" aria-expanded="${ouvert}">
+        <td class="rang rang--${p.rang}">${p.rang}${p.egalite ? '<span class="egal" title="Égalité parfaite">É</span>' : ""}</td>
+        <td><span class="nom">${esc(p.participant)}</span>${dep}</td>
+        <td class="num points">${p.points}</td>
+        <td class="num chiffre opt">${p.pts_joueurs}</td>
+        <td class="num chiffre opt">${p.buts}</td>
+        <td class="num chiffre">${p.pts_equipe}${p.equipe ? code(p.equipe.code) : ""}</td>
+        <td class="meilleur opt">${esc(p.meilleur.joueur)} <small>${p.meilleur.points} pts</small></td>
+        <td class="num chiffre opt">${p.actifs}<span style="color:var(--doux)">/${nbChoix}</span></td>
+        <td><span class="chevron">›</span></td>
+      </tr>
+      ${ouvert ? `<tr class="ligne-detail"><td colspan="9">${detail(p)}</td></tr>` : ""}`;
+    }).join("") : `<tr><td colspan="9" class="vide">Aucun résultat pour « ${esc(etat.filtre)} ».</td></tr>`;
+  }
+
+  function detail(p) {
+    const lignesJoueurs = p.choix.map((c) => {
+      const hist = c.historique.map((h) =>
+        `<span class="choix__hist">↳ remplace ${esc(h.joueur)} : ${h.points} pt${h.points > 1 ? "s" : ""} conservé${h.points > 1 ? "s" : ""} (avant le ${dateCourte(h.fin)})${c.note ? ` · ${esc(c.note)}` : ""}</span>`).join("");
+      const absent = c.trouve ? "" : `<span class="introuvable" title="Aucune statistique trouvée pour ce nom">sans stats</span>`;
+      return `
+        <div class="choix">
+          <span class="choix__ronde">R${c.ronde}</span>
+          <span class="choix__nom ${c.statut === "elimine" ? "elimine-texte" : ""}"><strong>${esc(c.joueur)}</strong>${code(c.pays)}${absent}<span class="choix__mini">${c.buts} B · ${c.passes} A · ${c.mj} MJ</span>${hist}</span>
+          <span class="choix__stat choix__stat--mj">${c.mj} <small>MJ</small></span>
+          <span class="choix__stat choix__stat--b"><b>${c.buts}</b> B</span>
+          <span class="choix__stat choix__stat--a"><b>${c.passes}</b> A</span>
+          <span class="choix__pts">${c.points}</span>
+          ${badge(c.statut)}
+        </div>`;
+    }).join("");
+    const e = p.equipe;
+    const ligneEquipe = e ? `
+        <div class="choix choix--equipe">
+          <span class="choix__ronde">ÉQ</span>
+          <span class="choix__nom"><strong>${esc(e.nom)}</strong>${code(e.code)}<span class="choix__mini">${e.W} W · ${e.OTW} OTW · ${e.OTL} OTL · ${e.L} L</span></span>
+          <span class="choix__stat choix__stat--mj">${e.mj} <small>MJ</small></span>
+          <span class="choix__stat choix__stat--b" title="Victoires en temps réglementaire / en prolongation ou tirs de barrage"><b>${e.W}</b> W · <b>${e.OTW}</b> OTW</span>
+          <span class="choix__stat choix__stat--a" title="Défaites en prolongation ou tirs de barrage / en temps réglementaire"><b>${e.OTL}</b> OTL · <b>${e.L}</b> L</span>
+          <span class="choix__pts">${e.points}</span>
+          ${badge(e.statut)}
+        </div>` : "";
+    return `<div class="detail">${lignesJoueurs}${ligneEquipe}</div>`;
+  }
+
+  // ─── Équipes et joueurs ───
+  function rendreEquipes(d) {
+    $("#table-equipes tbody").innerHTML = d.equipes.length ? d.equipes.map((e) => `
+      <tr>
+        <td><strong>${esc(e.nom)}</strong>${code(e.code)}</td>
+        <td class="num chiffre">${e.mj}</td><td class="num chiffre">${e.W}</td><td class="num chiffre">${e.OTW}</td>
+        <td class="num chiffre">${e.OTL}</td><td class="num chiffre">${e.L}</td>
+        <td class="num chiffre opt">${e.bp}</td><td class="num chiffre opt">${e.bc}</td>
+        <td class="num points">${e.points}</td><td>${badge(e.statut)}</td>
+      </tr>`).join("") : `<tr><td colspan="10" class="vide">Le tournoi n'a pas encore commencé.</td></tr>`;
+  }
+
+  function rendreJoueurs(d) {
+    const j = d.joueurs_repeches || [];
+    $("#table-joueurs tbody").innerHTML = j.length ? j.map((x) => `
+      <tr>
+        <td class="${x.statut === "elimine" ? "elimine-texte" : ""}"><strong>${esc(x.joueur)}</strong>${x.trouve ? "" : ' <span class="introuvable" style="color:var(--ambre);font-size:12px">sans stats</span>'}</td>
+        <td>${code(x.pays)}</td>
+        <td class="num chiffre">${x.mj}</td><td class="num chiffre">${x.buts}</td><td class="num chiffre">${x.passes}</td>
+        <td class="num points">${x.points}</td>
+        <td class="num chiffre" title="${esc(x.choisi_par.join(", "))}">${x.choisi_par.length}</td>
+        <td>${badge(x.statut)}</td>
+      </tr>`).join("") : `<tr><td colspan="8" class="vide">Aucun joueur.</td></tr>`;
+  }
+
+  function rendrePied(d) {
+    const b = d.bareme;
+    $("#pied").innerHTML = `
+      <strong>Barème</strong> — But ${b.but} pt · Passe ${b.passe} pt · Équipe : victoire ${b.W} pts, victoire en prol./TB ${b.OTW} pts,
+      défaite en prol./TB ${b.OTL} pt, défaite ${b.L} pt (ronde préliminaire et éliminatoire).<br>
+      <strong>Bris d'égalité</strong> — 1) buts des joueurs choisis · 2) points de l'équipe nationale · 3) meilleur pointeur de l'alignement.<br>
+      Un joueur remplacé (blessure, retranchement) conserve les points obtenus avant la date du remplacement.`;
+  }
+
+  // ─── Interactions ───
+  document.addEventListener("click", (ev) => {
+    const th = ev.target.closest("#table-classement th[data-tri]");
+    if (th) {
+      const cle = th.dataset.tri;
+      etat.tri = { cle, sens: etat.tri.cle === cle ? -etat.tri.sens : 1 };
+      return rendreClassement();
+    }
+    const tr = ev.target.closest(".ligne-participant");
+    if (tr) basculer(tr.dataset.p);
+    const onglet = ev.target.closest("[data-onglet]");
+    if (onglet) {
+      document.querySelectorAll("[data-onglet]").forEach((b) => b.setAttribute("aria-selected", b === onglet));
+      document.querySelectorAll(".panneau").forEach((p) => (p.hidden = p.id !== `panneau-${onglet.dataset.onglet}`));
+    }
+  });
+  document.addEventListener("keydown", (ev) => {
+    const tr = ev.target.closest?.(".ligne-participant");
+    if (tr && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); basculer(tr.dataset.p); }
+  });
+  function basculer(nom) {
+    etat.ouverts.has(nom) ? etat.ouverts.delete(nom) : etat.ouverts.add(nom);
+    rendreClassement();
+  }
+  $("#recherche").addEventListener("input", (ev) => { etat.filtre = ev.target.value; rendreClassement(); });
+  $("#tout-deplier").addEventListener("click", (ev) => {
+    const tous = etat.donnees.classement.map((p) => p.participant);
+    const toutOuvert = tous.every((n) => etat.ouverts.has(n));
+    etat.ouverts = toutOuvert ? new Set() : new Set(tous);
+    ev.target.textContent = toutOuvert ? "Tout déplier" : "Tout replier";
+    rendreClassement();
+  });
+
+  charger();
+  setInterval(charger, RAFRAICHIR_MS);
+  setInterval(() => etat.donnees && rendreEtat(etat.donnees), 60 * 1000);
+})();

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pool du Mondial junior</title>
+  <meta name="description" content="Classement en direct du pool du Championnat mondial junior de hockey">
+  <meta name="theme-color" content="#0a1020">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete__titre">
+      <span class="surtitre">Pool</span>
+      <h1 id="titre-tournoi">Championnat mondial junior</h1>
+    </div>
+    <div class="entete__etat">
+      <span class="puce-maj" id="maj" title="">Chargement…</span>
+      <span id="sources"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="tuiles" id="tuiles" aria-label="Résumé"></section>
+
+    <details class="avertissements" id="avertissements" hidden>
+      <summary></summary>
+      <ul></ul>
+    </details>
+
+    <nav class="onglets" role="tablist">
+      <button role="tab" aria-selected="true" data-onglet="classement">Classement</button>
+      <button role="tab" aria-selected="false" data-onglet="equipes">Équipes</button>
+      <button role="tab" aria-selected="false" data-onglet="joueurs">Joueurs repêchés</button>
+    </nav>
+
+    <section class="panneau" id="panneau-classement">
+      <div class="barre-outils">
+        <input type="search" id="recherche" placeholder="Rechercher un participant ou un joueur…" aria-label="Rechercher">
+        <button class="bouton-texte" id="tout-deplier">Tout déplier</button>
+      </div>
+      <div class="table-cadre">
+        <table class="table" id="table-classement">
+          <thead>
+            <tr>
+              <th data-tri="rang" class="num">#</th>
+              <th data-tri="participant">Participant</th>
+              <th data-tri="points" class="num">Pts</th>
+              <th data-tri="pts_joueurs" class="num opt">Joueurs</th>
+              <th data-tri="buts" class="num opt">Buts</th>
+              <th data-tri="pts_equipe" class="num">Équipe</th>
+              <th data-tri="meilleur" class="opt">Meilleur pointeur</th>
+              <th data-tri="actifs" class="num opt" title="Joueurs et équipe encore en lice">En lice</th>
+              <th aria-hidden="true"></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panneau" id="panneau-equipes" hidden>
+      <div class="table-cadre">
+        <table class="table" id="table-equipes">
+          <thead>
+            <tr>
+              <th>Équipe</th><th class="num">MJ</th><th class="num">W</th><th class="num">OTW</th>
+              <th class="num">OTL</th><th class="num">L</th><th class="num opt">BP</th><th class="num opt">BC</th>
+              <th class="num">Pts</th><th>Statut</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panneau" id="panneau-joueurs" hidden>
+      <div class="table-cadre">
+        <table class="table" id="table-joueurs">
+          <thead>
+            <tr>
+              <th>Joueur</th><th>Pays</th><th class="num">MJ</th><th class="num">B</th><th class="num">A</th>
+              <th class="num">Pts</th><th class="num" title="Nombre de participants qui l'ont choisi">Choisi</th><th>Statut</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied" id="pied"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

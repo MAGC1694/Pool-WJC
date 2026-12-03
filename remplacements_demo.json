@@ -1,0 +1,19 @@
+{
+  "remplacements": [
+    {
+      "participant": "Sophie Bergeron",
+      "sortant": "Emil Walker (USA)",
+      "entrant": "Tomas Sullivan (USA)",
+      "date": "2026-12-30",
+      "note": "Blessure (démo)",
+      "stats_sortant_gelees": {
+        "buts": 1,
+        "passes": 1
+      },
+      "stats_entrant_au_depart": {
+        "buts": 0,
+        "passes": 1
+      }
+    }
+  ]
+}

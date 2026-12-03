@@ -1,0 +1,1900 @@
+{
+ "tournoi": {
+  "nom": "DÉMO — Championnat mondial junior 2027 (joueurs fictifs)",
+  "date_debut": "2026-12-26",
+  "date_fin": "2027-01-05"
+ },
+ "mis_a_jour": "2026-12-03T16:01:13+00:00",
+ "sources": {
+  "joueurs": {
+   "statut": "manuel",
+   "source": "Fichier manuel",
+   "donnees_du": null,
+   "corrections_manuelles": 80
+  },
+  "matchs": {
+   "statut": "manuel",
+   "source": "Fichier manuel",
+   "donnees_du": null,
+   "corrections_manuelles": 28
+  }
+ },
+ "bareme": {
+  "but": 1,
+  "passe": 1,
+  "W": 3,
+  "OTW": 2,
+  "OTL": 1,
+  "L": 0
+ },
+ "classement": [
+  {
+   "participant": "Kevin Nguyen",
+   "points": 56,
+   "pts_joueurs": 40,
+   "buts": 16,
+   "passes": 24,
+   "pts_equipe": 16,
+   "meilleur": {
+    "joueur": "Leo Fraser",
+    "pays": "CAN",
+    "points": 10
+   },
+   "actifs": 5,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Leo Fraser",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 6,
+     "passes": 4,
+     "points": 10,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Jakob Kowalski",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 2,
+     "passes": 5,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Jakob Ahola",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 6,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Kaspars Krämer",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 5,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Jakob Brennan",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 2,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Leo Horák",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 2,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CAN",
+    "nom": "Canada",
+    "mj": 6,
+    "W": 4,
+    "OTW": 2,
+    "OTL": 0,
+    "L": 0,
+    "points": 16,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": false,
+   "departage": null
+  },
+  {
+   "participant": "Sophie Bergeron",
+   "points": 51,
+   "pts_joueurs": 41,
+   "buts": 17,
+   "passes": 24,
+   "pts_equipe": 10,
+   "meilleur": {
+    "joueur": "Jonas Hayes",
+    "pays": "USA",
+    "points": 10
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Jonas Hayes",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 5,
+     "passes": 5,
+     "points": 10,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Tomas Sullivan",
+     "pays": "USA",
+     "debut": "2026-12-30",
+     "fin": null,
+     "buts": 2,
+     "passes": 6,
+     "points": 8,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "Blessure (démo)",
+     "historique": [
+      {
+       "joueur": "Emil Walker",
+       "pays": "USA",
+       "debut": null,
+       "fin": "2026-12-30",
+       "buts": 1,
+       "passes": 1,
+       "points": 2,
+       "mj": 6,
+       "trouve": true,
+       "statut": "actif",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "ronde": 3,
+     "joueur": "Mathis Weiß",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 2,
+     "passes": 5,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Kaspars Krämer",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 5,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Nils Holm",
+     "pays": "SWE",
+     "debut": null,
+     "fin": null,
+     "buts": 4,
+     "passes": 1,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Elias Müller",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 2,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "USA",
+    "nom": "États-Unis",
+    "mj": 6,
+    "W": 3,
+    "OTW": 0,
+    "OTL": 1,
+    "L": 2,
+    "points": 10,
+    "statut": "actif"
+   },
+   "rang": 2,
+   "egalite": false,
+   "departage": null
+  },
+  {
+   "participant": "Nadia Ouellet",
+   "points": 50,
+   "pts_joueurs": 40,
+   "buts": 13,
+   "passes": 27,
+   "pts_equipe": 10,
+   "meilleur": {
+    "joueur": "Leo Veselý",
+    "pays": "CZE",
+    "points": 11
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Leo Veselý",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 5,
+     "passes": 6,
+     "points": 11,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Jakob Niemi",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 7,
+     "points": 8,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Lukas Mackenzie",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 5,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Oliver Balcers",
+     "pays": "LAT",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 5,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Felix Černý",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 2,
+     "passes": 3,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oskar Tremblay",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 1,
+     "points": 4,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "FIN",
+    "nom": "Finlande",
+    "mj": 6,
+    "W": 2,
+    "OTW": 2,
+    "OTL": 0,
+    "L": 2,
+    "points": 10,
+    "statut": "actif"
+   },
+   "rang": 3,
+   "egalite": false,
+   "departage": null
+  },
+  {
+   "participant": "Chloé Fortin",
+   "points": 49,
+   "pts_joueurs": 40,
+   "buts": 18,
+   "passes": 22,
+   "pts_equipe": 9,
+   "meilleur": {
+    "joueur": "Mathis Laine",
+    "pays": "FIN",
+    "points": 10
+   },
+   "actifs": 3,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Mathis Laine",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 7,
+     "points": 10,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Jakob Kowalski",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 2,
+     "passes": 5,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Mathis Weiß",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 2,
+     "passes": 5,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Cole Dvořák",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 4,
+     "passes": 2,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Nils Holm",
+     "pays": "SWE",
+     "debut": null,
+     "fin": null,
+     "buts": 4,
+     "passes": 1,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kučera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 2,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "SVK",
+    "nom": "Slovaquie",
+    "mj": 5,
+    "W": 3,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 2,
+    "points": 9,
+    "statut": "elimine"
+   },
+   "rang": 4,
+   "egalite": false,
+   "departage": null
+  },
+  {
+   "participant": "Étienne Roy",
+   "points": 49,
+   "pts_joueurs": 39,
+   "buts": 12,
+   "passes": 27,
+   "pts_equipe": 10,
+   "meilleur": {
+    "joueur": "Tomas Heiskanen",
+    "pays": "FIN",
+    "points": 8
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Tomas Heiskanen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 4,
+     "passes": 4,
+     "points": 8,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Tomas Sullivan",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 6,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Aleksi Lund",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 4,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Aleksi Becker",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 3,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Elias Johansen",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 5,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Mathis Baláž",
+     "pays": "SVK",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 5,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "FIN",
+    "nom": "Finlande",
+    "mj": 6,
+    "W": 2,
+    "OTW": 2,
+    "OTL": 0,
+    "L": 2,
+    "points": 10,
+    "statut": "actif"
+   },
+   "rang": 5,
+   "egalite": false,
+   "departage": "buts"
+  },
+  {
+   "participant": "Julie Tremblay",
+   "points": 48,
+   "pts_joueurs": 38,
+   "buts": 16,
+   "passes": 22,
+   "pts_equipe": 10,
+   "meilleur": {
+    "joueur": "Tomas Heiskanen",
+    "pays": "FIN",
+    "points": 8
+   },
+   "actifs": 6,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Tomas Heiskanen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 4,
+     "passes": 4,
+     "points": 8,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Kaspars Doyle",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 6,
+     "passes": 1,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Jakob Ahola",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 6,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Kaspars Mäkinen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 5,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Kaspars Bouchard",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 4,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kučera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 2,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "USA",
+    "nom": "États-Unis",
+    "mj": 6,
+    "W": 3,
+    "OTW": 0,
+    "OTL": 1,
+    "L": 2,
+    "points": 10,
+    "statut": "actif"
+   },
+   "rang": 6,
+   "egalite": false,
+   "departage": null
+  },
+  {
+   "participant": "Marc-André Gagnon",
+   "points": 46,
+   "pts_joueurs": 41,
+   "buts": 21,
+   "passes": 20,
+   "pts_equipe": 5,
+   "meilleur": {
+    "joueur": "Leo Fraser",
+    "pays": "CAN",
+    "points": 10
+   },
+   "actifs": 2,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Leo Fraser",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 6,
+     "passes": 4,
+     "points": 10,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Jonas Søreng",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 5,
+     "points": 8,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Felix Mercer",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 6,
+     "passes": 0,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Cole Moser",
+     "pays": "SUI",
+     "debut": null,
+     "fin": null,
+     "buts": 2,
+     "passes": 4,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Oliver Bjørnstad",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 5,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Elias Müller",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 2,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CZE",
+    "nom": "Tchéquie",
+    "mj": 5,
+    "W": 1,
+    "OTW": 0,
+    "OTL": 2,
+    "L": 2,
+    "points": 5,
+    "statut": "elimine"
+   },
+   "rang": 7,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Maxime Pelletier",
+   "points": 46,
+   "pts_joueurs": 41,
+   "buts": 21,
+   "passes": 20,
+   "pts_equipe": 5,
+   "meilleur": {
+    "joueur": "Leo Fraser",
+    "pays": "CAN",
+    "points": 10
+   },
+   "actifs": 2,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Leo Fraser",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 6,
+     "passes": 4,
+     "points": 10,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Jonas Søreng",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 5,
+     "points": 8,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Felix Mercer",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 6,
+     "passes": 0,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Cole Moser",
+     "pays": "SUI",
+     "debut": null,
+     "fin": null,
+     "buts": 2,
+     "passes": 4,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Oliver Bjørnstad",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 5,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Elias Müller",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 2,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CZE",
+    "nom": "Tchéquie",
+    "mj": 5,
+    "W": 1,
+    "OTW": 0,
+    "OTL": 2,
+    "L": 2,
+    "points": 5,
+    "statut": "elimine"
+   },
+   "rang": 7,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Patrick Lavoie",
+   "points": 46,
+   "pts_joueurs": 41,
+   "buts": 19,
+   "passes": 22,
+   "pts_equipe": 5,
+   "meilleur": {
+    "joueur": "Leo Veselý",
+    "pays": "CZE",
+    "points": 11
+   },
+   "actifs": 2,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Leo Veselý",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 5,
+     "passes": 6,
+     "points": 11,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Kaspars Doyle",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 6,
+     "passes": 1,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Lukas Ďurica",
+     "pays": "SVK",
+     "debut": null,
+     "fin": null,
+     "buts": 2,
+     "passes": 5,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Aleksi Becker",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 3,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Liam Kärkkäinen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 5,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kučera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 2,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CZE",
+    "nom": "Tchéquie",
+    "mj": 5,
+    "W": 1,
+    "OTW": 0,
+    "OTL": 2,
+    "L": 2,
+    "points": 5,
+    "statut": "elimine"
+   },
+   "rang": 9,
+   "egalite": false,
+   "departage": "buts"
+  },
+  {
+   "participant": "Isabelle Côté",
+   "points": 44,
+   "pts_joueurs": 39,
+   "buts": 20,
+   "passes": 19,
+   "pts_equipe": 5,
+   "meilleur": {
+    "joueur": "Oliver Novák",
+    "pays": "CZE",
+    "points": 9
+   },
+   "actifs": 2,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Oliver Novák",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 5,
+     "passes": 4,
+     "points": 9,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Lukas Gagnon",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 5,
+     "passes": 2,
+     "points": 7,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Nils O'Reilly",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 5,
+     "passes": 1,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Oliver Balcers",
+     "pays": "LAT",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 5,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Elias Johansen",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 5,
+     "points": 6,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kučera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 2,
+     "points": 5,
+     "mj": 6,
+     "trouve": true,
+     "statut": "elimine",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CZE",
+    "nom": "Tchéquie",
+    "mj": 5,
+    "W": 1,
+    "OTW": 0,
+    "OTL": 2,
+    "L": 2,
+    "points": 5,
+    "statut": "elimine"
+   },
+   "rang": 10,
+   "egalite": false,
+   "departage": null
+  }
+ ],
+ "equipes": [
+  {
+   "code": "CAN",
+   "nom": "Canada",
+   "mj": 6,
+   "W": 4,
+   "OTW": 2,
+   "OTL": 0,
+   "L": 0,
+   "bp": 25,
+   "bc": 11,
+   "points": 16,
+   "statut": "actif"
+  },
+  {
+   "code": "FIN",
+   "nom": "Finlande",
+   "mj": 6,
+   "W": 2,
+   "OTW": 2,
+   "OTL": 0,
+   "L": 2,
+   "bp": 22,
+   "bc": 14,
+   "points": 10,
+   "statut": "actif"
+  },
+  {
+   "code": "USA",
+   "nom": "États-Unis",
+   "mj": 6,
+   "W": 3,
+   "OTW": 0,
+   "OTL": 1,
+   "L": 2,
+   "bp": 20,
+   "bc": 17,
+   "points": 10,
+   "statut": "actif"
+  },
+  {
+   "code": "SVK",
+   "nom": "Slovaquie",
+   "mj": 5,
+   "W": 3,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 2,
+   "bp": 11,
+   "bc": 14,
+   "points": 9,
+   "statut": "elimine"
+  },
+  {
+   "code": "GER",
+   "nom": "Allemagne",
+   "mj": 4,
+   "W": 2,
+   "OTW": 0,
+   "OTL": 1,
+   "L": 1,
+   "bp": 11,
+   "bc": 10,
+   "points": 7,
+   "statut": "elimine"
+  },
+  {
+   "code": "NOR",
+   "nom": "Norvège",
+   "mj": 4,
+   "W": 2,
+   "OTW": 0,
+   "OTL": 1,
+   "L": 1,
+   "bp": 12,
+   "bc": 13,
+   "points": 7,
+   "statut": "elimine"
+  },
+  {
+   "code": "CZE",
+   "nom": "Tchéquie",
+   "mj": 5,
+   "W": 1,
+   "OTW": 0,
+   "OTL": 2,
+   "L": 2,
+   "bp": 18,
+   "bc": 18,
+   "points": 5,
+   "statut": "elimine"
+  },
+  {
+   "code": "LAT",
+   "nom": "Lettonie",
+   "mj": 5,
+   "W": 1,
+   "OTW": 1,
+   "OTL": 0,
+   "L": 3,
+   "bp": 12,
+   "bc": 19,
+   "points": 5,
+   "statut": "elimine"
+  },
+  {
+   "code": "SWE",
+   "nom": "Suède",
+   "mj": 6,
+   "W": 0,
+   "OTW": 2,
+   "OTL": 1,
+   "L": 3,
+   "bp": 15,
+   "bc": 23,
+   "points": 5,
+   "statut": "actif"
+  },
+  {
+   "code": "SUI",
+   "nom": "Suisse",
+   "mj": 5,
+   "W": 1,
+   "OTW": 0,
+   "OTL": 1,
+   "L": 3,
+   "bp": 11,
+   "bc": 18,
+   "points": 4,
+   "statut": "elimine"
+  }
+ ],
+ "joueurs_repeches": [
+  {
+   "joueur": "Leo Veselý",
+   "pays": "CZE",
+   "trouve": true,
+   "mj": 6,
+   "buts": 5,
+   "passes": 6,
+   "points": 11,
+   "statut": "elimine",
+   "choisi_par": [
+    "Nadia Ouellet",
+    "Patrick Lavoie"
+   ]
+  },
+  {
+   "joueur": "Leo Fraser",
+   "pays": "CAN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 6,
+   "passes": 4,
+   "points": 10,
+   "statut": "actif",
+   "choisi_par": [
+    "Marc-André Gagnon",
+    "Kevin Nguyen",
+    "Maxime Pelletier"
+   ]
+  },
+  {
+   "joueur": "Jonas Hayes",
+   "pays": "USA",
+   "trouve": true,
+   "mj": 6,
+   "buts": 5,
+   "passes": 5,
+   "points": 10,
+   "statut": "actif",
+   "choisi_par": [
+    "Sophie Bergeron"
+   ]
+  },
+  {
+   "joueur": "Mathis Laine",
+   "pays": "FIN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 3,
+   "passes": 7,
+   "points": 10,
+   "statut": "actif",
+   "choisi_par": [
+    "Chloé Fortin"
+   ]
+  },
+  {
+   "joueur": "Oliver Novák",
+   "pays": "CZE",
+   "trouve": true,
+   "mj": 6,
+   "buts": 5,
+   "passes": 4,
+   "points": 9,
+   "statut": "elimine",
+   "choisi_par": [
+    "Isabelle Côté"
+   ]
+  },
+  {
+   "joueur": "Tomas Heiskanen",
+   "pays": "FIN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 4,
+   "passes": 4,
+   "points": 8,
+   "statut": "actif",
+   "choisi_par": [
+    "Julie Tremblay",
+    "Étienne Roy"
+   ]
+  },
+  {
+   "joueur": "Jonas Søreng",
+   "pays": "NOR",
+   "trouve": true,
+   "mj": 6,
+   "buts": 3,
+   "passes": 5,
+   "points": 8,
+   "statut": "elimine",
+   "choisi_par": [
+    "Marc-André Gagnon",
+    "Maxime Pelletier"
+   ]
+  },
+  {
+   "joueur": "Jakob Niemi",
+   "pays": "FIN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 1,
+   "passes": 7,
+   "points": 8,
+   "statut": "actif",
+   "choisi_par": [
+    "Nadia Ouellet"
+   ]
+  },
+  {
+   "joueur": "Kaspars Doyle",
+   "pays": "USA",
+   "trouve": true,
+   "mj": 6,
+   "buts": 6,
+   "passes": 1,
+   "points": 7,
+   "statut": "actif",
+   "choisi_par": [
+    "Julie Tremblay",
+    "Patrick Lavoie"
+   ]
+  },
+  {
+   "joueur": "Lukas Gagnon",
+   "pays": "CAN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 5,
+   "passes": 2,
+   "points": 7,
+   "statut": "actif",
+   "choisi_par": [
+    "Isabelle Côté"
+   ]
+  },
+  {
+   "joueur": "Emil Walker",
+   "pays": "USA",
+   "trouve": true,
+   "mj": 6,
+   "buts": 4,
+   "passes": 3,
+   "points": 7,
+   "statut": "actif",
+   "choisi_par": [
+    "Sophie Bergeron"
+   ]
+  },
+  {
+   "joueur": "Aleksi Lund",
+   "pays": "USA",
+   "trouve": true,
+   "mj": 6,
+   "buts": 3,
+   "passes": 4,
+   "points": 7,
+   "statut": "actif",
+   "choisi_par": [
+    "Étienne Roy"
+   ]
+  },
+  {
+   "joueur": "Jakob Kowalski",
+   "pays": "USA",
+   "trouve": true,
+   "mj": 6,
+   "buts": 2,
+   "passes": 5,
+   "points": 7,
+   "statut": "actif",
+   "choisi_par": [
+    "Kevin Nguyen",
+    "Chloé Fortin"
+   ]
+  },
+  {
+   "joueur": "Lukas Ďurica",
+   "pays": "SVK",
+   "trouve": true,
+   "mj": 6,
+   "buts": 2,
+   "passes": 5,
+   "points": 7,
+   "statut": "elimine",
+   "choisi_par": [
+    "Patrick Lavoie"
+   ]
+  },
+  {
+   "joueur": "Mathis Weiß",
+   "pays": "GER",
+   "trouve": true,
+   "mj": 6,
+   "buts": 2,
+   "passes": 5,
+   "points": 7,
+   "statut": "elimine",
+   "choisi_par": [
+    "Sophie Bergeron",
+    "Chloé Fortin"
+   ]
+  },
+  {
+   "joueur": "Jakob Ahola",
+   "pays": "FIN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 1,
+   "passes": 6,
+   "points": 7,
+   "statut": "actif",
+   "choisi_par": [
+    "Julie Tremblay",
+    "Kevin Nguyen"
+   ]
+  },
+  {
+   "joueur": "Tomas Sullivan",
+   "pays": "USA",
+   "trouve": true,
+   "mj": 6,
+   "buts": 1,
+   "passes": 6,
+   "points": 7,
+   "statut": "actif",
+   "choisi_par": [
+    "Sophie Bergeron",
+    "Étienne Roy"
+   ]
+  },
+  {
+   "joueur": "Felix Mercer",
+   "pays": "USA",
+   "trouve": true,
+   "mj": 6,
+   "buts": 6,
+   "passes": 0,
+   "points": 6,
+   "statut": "actif",
+   "choisi_par": [
+    "Marc-André Gagnon",
+    "Maxime Pelletier"
+   ]
+  },
+  {
+   "joueur": "Nils O'Reilly",
+   "pays": "CAN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 5,
+   "passes": 1,
+   "points": 6,
+   "statut": "actif",
+   "choisi_par": [
+    "Isabelle Côté"
+   ]
+  },
+  {
+   "joueur": "Cole Dvořák",
+   "pays": "CZE",
+   "trouve": true,
+   "mj": 6,
+   "buts": 4,
+   "passes": 2,
+   "points": 6,
+   "statut": "elimine",
+   "choisi_par": [
+    "Chloé Fortin"
+   ]
+  },
+  {
+   "joueur": "Aleksi Becker",
+   "pays": "GER",
+   "trouve": true,
+   "mj": 6,
+   "buts": 3,
+   "passes": 3,
+   "points": 6,
+   "statut": "elimine",
+   "choisi_par": [
+    "Étienne Roy",
+    "Patrick Lavoie"
+   ]
+  },
+  {
+   "joueur": "Cole Moser",
+   "pays": "SUI",
+   "trouve": true,
+   "mj": 6,
+   "buts": 2,
+   "passes": 4,
+   "points": 6,
+   "statut": "elimine",
+   "choisi_par": [
+    "Marc-André Gagnon",
+    "Maxime Pelletier"
+   ]
+  },
+  {
+   "joueur": "Elias Johansen",
+   "pays": "NOR",
+   "trouve": true,
+   "mj": 6,
+   "buts": 1,
+   "passes": 5,
+   "points": 6,
+   "statut": "elimine",
+   "choisi_par": [
+    "Étienne Roy",
+    "Isabelle Côté"
+   ]
+  },
+  {
+   "joueur": "Kaspars Krämer",
+   "pays": "GER",
+   "trouve": true,
+   "mj": 6,
+   "buts": 1,
+   "passes": 5,
+   "points": 6,
+   "statut": "elimine",
+   "choisi_par": [
+    "Sophie Bergeron",
+    "Kevin Nguyen"
+   ]
+  },
+  {
+   "joueur": "Kaspars Mäkinen",
+   "pays": "FIN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 1,
+   "passes": 5,
+   "points": 6,
+   "statut": "actif",
+   "choisi_par": [
+    "Julie Tremblay"
+   ]
+  },
+  {
+   "joueur": "Lukas Mackenzie",
+   "pays": "CAN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 1,
+   "passes": 5,
+   "points": 6,
+   "statut": "actif",
+   "choisi_par": [
+    "Nadia Ouellet"
+   ]
+  },
+  {
+   "joueur": "Oliver Balcers",
+   "pays": "LAT",
+   "trouve": true,
+   "mj": 6,
+   "buts": 1,
+   "passes": 5,
+   "points": 6,
+   "statut": "elimine",
+   "choisi_par": [
+    "Nadia Ouellet",
+    "Isabelle Côté"
+   ]
+  },
+  {
+   "joueur": "Oliver Bjørnstad",
+   "pays": "NOR",
+   "trouve": true,
+   "mj": 6,
+   "buts": 1,
+   "passes": 5,
+   "points": 6,
+   "statut": "elimine",
+   "choisi_par": [
+    "Marc-André Gagnon",
+    "Maxime Pelletier"
+   ]
+  },
+  {
+   "joueur": "Nils Holm",
+   "pays": "SWE",
+   "trouve": true,
+   "mj": 6,
+   "buts": 4,
+   "passes": 1,
+   "points": 5,
+   "statut": "actif",
+   "choisi_par": [
+    "Sophie Bergeron",
+    "Chloé Fortin"
+   ]
+  },
+  {
+   "joueur": "Elias Müller",
+   "pays": "GER",
+   "trouve": true,
+   "mj": 6,
+   "buts": 3,
+   "passes": 2,
+   "points": 5,
+   "statut": "elimine",
+   "choisi_par": [
+    "Marc-André Gagnon",
+    "Sophie Bergeron",
+    "Maxime Pelletier"
+   ]
+  },
+  {
+   "joueur": "Jakob Brennan",
+   "pays": "USA",
+   "trouve": true,
+   "mj": 6,
+   "buts": 3,
+   "passes": 2,
+   "points": 5,
+   "statut": "actif",
+   "choisi_par": [
+    "Kevin Nguyen"
+   ]
+  },
+  {
+   "joueur": "Leo Horák",
+   "pays": "CZE",
+   "trouve": true,
+   "mj": 6,
+   "buts": 3,
+   "passes": 2,
+   "points": 5,
+   "statut": "elimine",
+   "choisi_par": [
+    "Kevin Nguyen"
+   ]
+  },
+  {
+   "joueur": "Oliver Kučera",
+   "pays": "CZE",
+   "trouve": true,
+   "mj": 6,
+   "buts": 3,
+   "passes": 2,
+   "points": 5,
+   "statut": "elimine",
+   "choisi_par": [
+    "Julie Tremblay",
+    "Patrick Lavoie",
+    "Isabelle Côté",
+    "Chloé Fortin"
+   ]
+  },
+  {
+   "joueur": "Felix Černý",
+   "pays": "CZE",
+   "trouve": true,
+   "mj": 6,
+   "buts": 2,
+   "passes": 3,
+   "points": 5,
+   "statut": "elimine",
+   "choisi_par": [
+    "Nadia Ouellet"
+   ]
+  },
+  {
+   "joueur": "Kaspars Bouchard",
+   "pays": "CAN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 1,
+   "passes": 4,
+   "points": 5,
+   "statut": "actif",
+   "choisi_par": [
+    "Julie Tremblay"
+   ]
+  },
+  {
+   "joueur": "Liam Kärkkäinen",
+   "pays": "FIN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 0,
+   "passes": 5,
+   "points": 5,
+   "statut": "actif",
+   "choisi_par": [
+    "Patrick Lavoie"
+   ]
+  },
+  {
+   "joueur": "Mathis Baláž",
+   "pays": "SVK",
+   "trouve": true,
+   "mj": 6,
+   "buts": 0,
+   "passes": 5,
+   "points": 5,
+   "statut": "elimine",
+   "choisi_par": [
+    "Étienne Roy"
+   ]
+  },
+  {
+   "joueur": "Oskar Tremblay",
+   "pays": "CAN",
+   "trouve": true,
+   "mj": 6,
+   "buts": 3,
+   "passes": 1,
+   "points": 4,
+   "statut": "actif",
+   "choisi_par": [
+    "Nadia Ouellet"
+   ]
+  }
+ ],
+ "matchs_joues": 26,
+ "matchs_total": 28,
+ "avertissements": []
+}

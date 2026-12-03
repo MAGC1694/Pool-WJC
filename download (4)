@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+apercu_pool.html
+data/demo/cache/
+data/demo/historique/
+~$*.xlsx
