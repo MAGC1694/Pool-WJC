@@ -1,0 +1,166 @@
+{
+ "source": "Wikipedia",
+ "recupere_le": "2026-12-03T14:11:01.923126-06:00",
+ "elements": [
+  {
+   "ronde": "preliminaire",
+   "equipe1": "SWE",
+   "equipe2": "FIN",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "USA",
+   "equipe2": "GER",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "SVK",
+   "equipe2": "SWE",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "GER",
+   "equipe2": "FIN",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "SVK",
+   "equipe2": "USA",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "FIN",
+   "equipe2": "USA",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "SWE",
+   "equipe2": "GER",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "GER",
+   "equipe2": "SVK",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "FIN",
+   "equipe2": "SVK",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "USA",
+   "equipe2": "SWE",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "CZE",
+   "equipe2": "NOR",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "CAN",
+   "equipe2": "SUI",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "LAT",
+   "equipe2": "CZE",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "SUI",
+   "equipe2": "NOR",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "CAN",
+   "equipe2": "LAT",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "SUI",
+   "equipe2": "CZE",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "NOR",
+   "equipe2": "CAN",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "NOR",
+   "equipe2": "LAT",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "LAT",
+   "equipe2": "SUI",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "CZE",
+   "equipe2": "CAN",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG"
+  }
+ ]
+}
