@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pool du Mondial junior</title>
   <meta name="description" content="Classement en direct du pool du Championnat mondial junior de hockey">
-  <meta name="theme-color" content="#0a1020">
+  <meta name="theme-color" content="#0b0c0d">
+  <link rel="icon" href="img/logo-wjc-2027.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,15 +14,19 @@
 </head>
 <body>
   <header class="entete">
-    <div class="entete__titre">
-      <span class="surtitre">Pool</span>
-      <h1 id="titre-tournoi">Championnat mondial junior</h1>
+    <div class="entete__marque">
+      <img class="entete__logo" src="img/logo-wjc-2027.png" alt="Logo du Championnat mondial junior 2027 de l'IIHF" width="269" height="369">
+      <div class="entete__titre">
+        <span class="surtitre">Pool</span>
+        <h1 id="titre-tournoi">Championnat mondial junior</h1>
+      </div>
     </div>
     <div class="entete__etat">
       <span class="puce-maj" id="maj" title="">Chargement…</span>
       <span id="sources"></span>
     </div>
   </header>
+  <div class="bande" aria-hidden="true"></div>
 
   <main>
     <section class="tuiles" id="tuiles" aria-label="Résumé"></section>
@@ -49,11 +54,10 @@
               <th data-tri="rang" class="num">#</th>
               <th data-tri="participant">Participant</th>
               <th data-tri="points" class="num">Pts</th>
-              <th data-tri="pts_joueurs" class="num opt">Joueurs</th>
               <th data-tri="buts" class="num opt">Buts</th>
-              <th data-tri="pts_equipe" class="num">Équipe</th>
-              <th data-tri="meilleur" class="opt">Meilleur pointeur</th>
-              <th data-tri="actifs" class="num opt" title="Joueurs et équipe encore en lice">En lice</th>
+              <th data-tri="passes" class="num opt">Passes</th>
+              <th data-tri="pts_equipe" class="opt">Équipe</th>
+              <th data-tri="meilleur">Meilleur pointeur</th>
               <th aria-hidden="true"></th>
             </tr>
           </thead>

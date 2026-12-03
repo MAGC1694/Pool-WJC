@@ -11,6 +11,11 @@ data = (site / "data" / "pool.json").read_text(encoding="utf-8")
 html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>\n{css}\n</style>")
 html = html.replace('<script src="app.js"></script>',
                     f"<script>window.POOL_DATA = {json.dumps(json.loads(data), ensure_ascii=False)};</script>\n<script>\n{js}\n</script>")
+import base64
+for img in sorted((site / "img").glob("*.png")) if (site / "img").exists() else []:
+    b64 = base64.b64encode(img.read_bytes()).decode()
+    html = html.replace(f'src="img/{img.name}"', f'src="data:image/png;base64,{b64}"')
+    html = html.replace(f'href="img/{img.name}"', f'href="data:image/png;base64,{b64}"')
 sortie = Path(sys.argv[1] if len(sys.argv) > 1 else "apercu_pool.html")
 sortie.write_text(html, encoding="utf-8")
 print("Écrit", sortie)

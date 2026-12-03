@@ -32,7 +32,7 @@
       rendreTout();
     } catch (e) {
       console.error(e);
-      if (!etat.donnees) $("#table-classement tbody").innerHTML = `<tr><td colspan="9" class="vide">Données indisponibles pour le moment. Réessayez dans quelques minutes.</td></tr>`;
+      if (!etat.donnees) $("#table-classement tbody").innerHTML = `<tr><td colspan="8" class="vide">Données indisponibles pour le moment. Réessayez dans quelques minutes.</td></tr>`;
     }
   }
 
@@ -71,7 +71,7 @@
       ["tuile--meneur", "Meneur", meneur ? esc(meneur.participant) : "—",
         meneur ? `${meneur.points} pts${coMeneurs > 1 ? ` · égalité à ${coMeneurs}` : ""}` : ""],
       ["", "Participants", c.length, `${d.matchs_joues} matchs joués sur ${d.matchs_total || "—"}`],
-      ["", "Équipes en lice", `${enLice}<small style="font-size:18px;color:var(--doux)"> / ${d.equipes.length || 10}</small>`, "pour une médaille"],
+      ["", "Équipes en lice", `${enLice}<small style="font-size:18px;color:var(--doux);font-weight:600"> / ${d.equipes.length || 10}</small>`, "pour une médaille"],
       ["", "Meilleur repêché", top ? esc(top.joueur) : "—", top ? `${top.points} pts · ${esc(top.pays)} · choisi ${top.choisi_par.length}×` : ""],
     ].map(([cl, lib, val, sous]) => `
       <div class="tuile ${cl}"><div class="tuile__libelle">${lib}</div>
@@ -111,24 +111,24 @@
       if (th.dataset.tri === cle) th.classList.add(sens === 1 ? "trie-asc" : "trie-desc");
     });
 
-    const nbChoix = Math.max(...d.classement.map((p) => p.choix.length + (p.equipe ? 1 : 0)), 0);
     $("#table-classement tbody").innerHTML = lignes.length ? lignes.map((p) => {
       const ouvert = etat.ouverts.has(p.participant);
       const dep = p.departage ? `<span class="departage">devant au bris d'égalité (${esc(p.departage)})</span>` : "";
+      const podium = p.rang <= 3 ? ` podium-${p.rang}` : "";
+      const equipe = p.equipe ? `${esc(p.equipe.nom)} <span class="pts-equipe">· ${p.pts_equipe} pts</span>` : "—";
       return `
-      <tr class="ligne-participant${ouvert ? " ouverte" : ""}" data-p="${esc(p.participant)}" tabindex="0" aria-expanded="${ouvert}">
+      <tr class="ligne-participant${podium}${ouvert ? " ouverte" : ""}" data-p="${esc(p.participant)}" tabindex="0" aria-expanded="${ouvert}">
         <td class="rang rang--${p.rang}">${p.rang}${p.egalite ? '<span class="egal" title="Égalité parfaite">É</span>' : ""}</td>
         <td><span class="nom">${esc(p.participant)}</span>${dep}</td>
         <td class="num points">${p.points}</td>
-        <td class="num chiffre opt">${p.pts_joueurs}</td>
         <td class="num chiffre opt">${p.buts}</td>
-        <td class="num chiffre">${p.pts_equipe}${p.equipe ? code(p.equipe.code) : ""}</td>
-        <td class="meilleur opt">${esc(p.meilleur.joueur)} <small>${p.meilleur.points} pts</small></td>
-        <td class="num chiffre opt">${p.actifs}<span style="color:var(--doux)">/${nbChoix}</span></td>
+        <td class="num chiffre opt">${p.passes}</td>
+        <td class="equipe opt">${equipe}</td>
+        <td class="meilleur">${esc(p.meilleur.joueur)} <small>${p.meilleur.points} pts</small></td>
         <td><span class="chevron">›</span></td>
       </tr>
-      ${ouvert ? `<tr class="ligne-detail"><td colspan="9">${detail(p)}</td></tr>` : ""}`;
-    }).join("") : `<tr><td colspan="9" class="vide">Aucun résultat pour « ${esc(etat.filtre)} ».</td></tr>`;
+      ${ouvert ? `<tr class="ligne-detail"><td colspan="8">${detail(p)}</td></tr>` : ""}`;
+    }).join("") : `<tr><td colspan="8" class="vide">Aucun résultat pour « ${esc(etat.filtre)} ».</td></tr>`;
   }
 
   function detail(p) {
@@ -192,7 +192,8 @@
       <strong>Barème</strong> — But ${b.but} pt · Passe ${b.passe} pt · Équipe : victoire ${b.W} pts, victoire en prol./TB ${b.OTW} pts,
       défaite en prol./TB ${b.OTL} pt, défaite ${b.L} pt (ronde préliminaire et éliminatoire).<br>
       <strong>Bris d'égalité</strong> — 1) buts des joueurs choisis · 2) points de l'équipe nationale · 3) meilleur pointeur de l'alignement.<br>
-      Un joueur remplacé (blessure, retranchement) conserve les points obtenus avant la date du remplacement.`;
+      Un joueur remplacé (blessure, retranchement) conserve les points obtenus avant la date du remplacement.<br>
+      <span class="mention">Pool amical, non affilié à l'IIHF. Logo © IIHF.</span>`;
   }
 
   // ─── Interactions ───
