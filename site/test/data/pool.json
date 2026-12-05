@@ -5,7 +5,7 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-05T20:37:26+00:00",
+ "mis_a_jour": "2026-12-05T20:53:23+00:00",
  "sources": {
   "joueurs": {
    "statut": "aucune",
@@ -15,7 +15,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-05T21:37:26.408747+01:00"
+   "donnees_du": "2026-12-05T21:53:23.507728+01:00"
   }
  },
  "bareme": {
@@ -53,6 +53,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     },
@@ -68,6 +69,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     },
@@ -83,6 +85,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     }
@@ -128,6 +131,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     },
@@ -143,6 +147,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     },
@@ -158,6 +163,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     }
@@ -203,6 +209,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     },
@@ -218,6 +225,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     },
@@ -233,6 +241,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     }
@@ -278,6 +287,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     },
@@ -293,6 +303,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     },
@@ -308,6 +319,7 @@
      "mj": 0,
      "trouve": false,
      "statut": "actif",
+     "blesse": false,
      "note": "",
      "historique": []
     }
@@ -418,6 +430,7 @@
    "passes": 0,
    "points": 0,
    "statut": "actif",
+   "blesse": false,
    "choisi_par": [
     "Testeur Alpha"
    ]
@@ -431,6 +444,7 @@
    "passes": 0,
    "points": 0,
    "statut": "actif",
+   "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
    ]
@@ -444,6 +458,7 @@
    "passes": 0,
    "points": 0,
    "statut": "actif",
+   "blesse": false,
    "choisi_par": [
     "Testeur Alpha",
     "Testeur Delta"
@@ -458,6 +473,7 @@
    "passes": 0,
    "points": 0,
    "statut": "actif",
+   "blesse": false,
    "choisi_par": [
     "Testeur Alpha",
     "Testeur Charlie"
@@ -472,6 +488,7 @@
    "passes": 0,
    "points": 0,
    "statut": "actif",
+   "blesse": false,
    "choisi_par": [
     "Testeur Delta"
    ]
@@ -485,6 +502,7 @@
    "passes": 0,
    "points": 0,
    "statut": "actif",
+   "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
    ]
@@ -498,6 +516,7 @@
    "passes": 0,
    "points": 0,
    "statut": "actif",
+   "blesse": false,
    "choisi_par": [
     "Testeur Delta"
    ]
@@ -511,6 +530,7 @@
    "passes": 0,
    "points": 0,
    "statut": "actif",
+   "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
    ]
@@ -524,6 +544,7 @@
    "passes": 0,
    "points": 0,
    "statut": "actif",
+   "blesse": false,
    "choisi_par": [
     "Testeur Charlie"
    ]
@@ -537,6 +558,7 @@
    "passes": 0,
    "points": 0,
    "statut": "actif",
+   "blesse": false,
    "choisi_par": [
     "Testeur Charlie"
    ]
@@ -544,6 +566,125 @@
  ],
  "matchs_joues": 0,
  "matchs_total": 9,
+ "horaire": [
+  {
+   "ronde": "preliminaire",
+   "ronde_nom": "Ronde préliminaire",
+   "debut": "2026-12-06T11:30+00:00",
+   "equipe1": "UKR",
+   "equipe2": "AUT",
+   "nom1": "Ukraine",
+   "nom2": "Autriche",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false
+  },
+  {
+   "ronde": "preliminaire",
+   "ronde_nom": "Ronde préliminaire",
+   "debut": "2026-12-06T15:00+00:00",
+   "equipe1": "HUN",
+   "equipe2": "DEN",
+   "nom1": "Hongrie",
+   "nom2": "Danemark",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false
+  },
+  {
+   "ronde": "preliminaire",
+   "ronde_nom": "Ronde préliminaire",
+   "debut": "2026-12-06T18:30+00:00",
+   "equipe1": "SLO",
+   "equipe2": "KAZ",
+   "nom1": "Slovénie",
+   "nom2": "Kazakhstan",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false
+  },
+  {
+   "ronde": "preliminaire",
+   "ronde_nom": "Ronde préliminaire",
+   "debut": "2026-12-07T11:30+00:00",
+   "equipe1": "KAZ",
+   "equipe2": "UKR",
+   "nom1": "Kazakhstan",
+   "nom2": "Ukraine",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false
+  },
+  {
+   "ronde": "preliminaire",
+   "ronde_nom": "Ronde préliminaire",
+   "debut": "2026-12-07T15:00+00:00",
+   "equipe1": "DEN",
+   "equipe2": "AUT",
+   "nom1": "Danemark",
+   "nom2": "Autriche",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false
+  },
+  {
+   "ronde": "preliminaire",
+   "ronde_nom": "Ronde préliminaire",
+   "debut": "2026-12-07T18:30+00:00",
+   "equipe1": "SLO",
+   "equipe2": "HUN",
+   "nom1": "Slovénie",
+   "nom2": "Hongrie",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false
+  },
+  {
+   "ronde": "preliminaire",
+   "ronde_nom": "Ronde préliminaire",
+   "debut": "2026-12-09T11:30+00:00",
+   "equipe1": "AUT",
+   "equipe2": "SLO",
+   "nom1": "Autriche",
+   "nom2": "Slovénie",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false
+  },
+  {
+   "ronde": "preliminaire",
+   "ronde_nom": "Ronde préliminaire",
+   "debut": "2026-12-09T15:00+00:00",
+   "equipe1": "DEN",
+   "equipe2": "KAZ",
+   "nom1": "Danemark",
+   "nom2": "Kazakhstan",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false
+  },
+  {
+   "ronde": "preliminaire",
+   "ronde_nom": "Ronde préliminaire",
+   "debut": "2026-12-09T18:30+00:00",
+   "equipe1": "UKR",
+   "equipe2": "HUN",
+   "nom1": "Ukraine",
+   "nom2": "Hongrie",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false
+  }
+ ],
  "avertissements": [
   "Statistiques des joueurs : source indisponible, données du cache utilisées (https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027 : 403 Client Error: Forbidden for url: https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027)"
  ]
