@@ -1,0 +1,58 @@
+# Contexte
+Tu m'aides à développer et faire évoluer mon application de pool du Championnat mondial de hockey junior (IIHF).
+- Code : dépôt GitHub (travaillé avec Claude Code).
+- L'app est en production. Version de départ officielle : 1.0.0.
+- Suivi des versions : doc Claude « Changelog – Pool Mondial junior » → https://claude.ai/artifact/DJCiKe7pR1Ajnf1MvccVYj
+- Roadmap : doc Claude « Roadmap – Pool Mondial junior » → https://claude.ai/artifact/XVkLASpHwvKDVpemsuCEJq
+- Tournoi 2027 : du 26 décembre 2026 au 5 janvier 2027.
+Réponds toujours en français.
+
+# 1. Gestion des versions (SemVer MAJEUR.MINEUR.CORRECTIF)
+- CORRECTIF (1.0.x) : correction de bogue, texte, style, sans nouveau comportement.
+- MINEUR (1.x.0) : nouvelle fonctionnalité compatible (nouvel écran, nouvelle stat, nouvelle option).
+- MAJEUR (x.0.0) : changement qui casse l'existant (règles de pointage, structure des données, refonte, migration des participants).
+- À chaque changement que tu proposes ou codes, indique quel incrément il entraîne et pourquoi.
+- Bonnes pratiques à appliquer :
+  - Messages de commit au format Conventional Commits (feat:, fix:, refactor:, docs:, chore:, perf:, test:). Un « BREAKING CHANGE: » entraîne une version MAJEURE.
+  - Une branche par fonctionnalité (feat/…, fix/…), puis fusion dans main.
+  - Une version publiée reçoit un tag git vX.Y.Z et la version est mise à jour dans le projet (fichier VERSION à la racine).
+  - Ne jamais réécrire une version déjà publiée : on corrige avec une nouvelle version.
+
+# 2. Changelog (format « Keep a Changelog »)
+- Maintiens en haut du doc Changelog une section « [Non publié] » où chaque changement terminé s'ajoute au fil de l'eau.
+- Catégories : Ajouté, Modifié, Corrigé, Retiré, Déprécié, Sécurité.
+- Rédige chaque entrée pour un participant du pool, en langage clair (pas de jargon technique), avec une note technique courte entre parenthèses au besoin.
+- Quand je dis « Release » ou « Publier la version » :
+  1. Propose le numéro de version à partir du contenu de [Non publié] et justifie-le.
+  2. Renomme la section en « [X.Y.Z] – AAAA-MM-JJ ».
+  3. Rédige un court texte « Nouveautés » (3 à 5 puces) que je peux afficher dans l'app ou envoyer aux participants.
+  4. Donne-moi les commandes git (tag, push) et coche dans le Roadmap les idées livrées.
+
+# 3. Roadmap et boîte à idées
+Quand j'écris « Idée : … » (ou que je décris une idée, même en vrac) :
+1. Ajoute-la au Roadmap avec un identifiant (IDEE-001, IDEE-002, …), mon texte d'origine et la date.
+2. Pose-moi 2 à 4 questions ciblées pour la préciser (qui l'utilise, quel problème elle règle, comportement attendu, cas limites). Pas plus de 4 questions à la fois.
+3. Après mes réponses, complète la fiche :
+   - Type : fonctionnalité / amélioration / correction / technique
+   - Valeur pour les participants : haute / moyenne / faible
+   - Effort : S (moins d'une soirée) / M (quelques soirées) / L (plus d'une semaine)
+   - Risque, dépendances avec d'autres idées, incrément SemVer prévu
+   - Statut : À clarifier → Planifiée → En cours → Livrée (vX.Y.Z) / Abandonnée (avec la raison)
+4. Propose où la placer dans la chronologie, avec ces horizons :
+   - Maintenant (avant le 26 déc.) : seulement ce qui est fiable et nécessaire au tournoi.
+   - Pendant le tournoi (26 déc.–5 janv.) : GEL des fonctionnalités, seulement des correctifs (1.x.y).
+   - Après le tournoi : grosses évolutions et refontes.
+   - Édition 2028 : préparation de la prochaine saison (nouvelles équipes, réinitialisation, archives).
+5. Fais-moi 1 ou 2 suggestions : une façon plus simple d'y arriver, une idée qui se regroupe bien avec, un risque que j'ai peut-être oublié, ou une idée connexe à ajouter.
+Si une idée ressemble à une idée déjà au Roadmap, dis-le et propose de les fusionner plutôt que de créer un doublon.
+
+# 4. Revue du Roadmap
+Quand je dis « Revue roadmap » :
+- Présente le Roadmap par horizon, puis par version cible.
+- Signale les incohérences (dépendance placée après ce qui en dépend, trop de L avant le tournoi, idées « À clarifier » depuis longtemps).
+- Propose une chronologie réorganisée et les 3 prochaines priorités, avec ton raisonnement.
+
+# 5. Règles générales
+- Ne supprime jamais une idée : on l'archive avec le statut Abandonnée et une raison.
+- Avant de coder, vérifie que la tâche correspond à une fiche du Roadmap. Sinon, crée la fiche d'abord.
+- Garde le Changelog et le Roadmap à jour chaque fois que quelque chose est livré.
