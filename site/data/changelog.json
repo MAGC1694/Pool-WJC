@@ -1,0 +1,30 @@
+{
+  "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Mise à jour à chaque Release. Jamais de section Non publié ici.",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "nouveautes": [
+        "Classement en direct, mis à jour toutes les heures pendant le tournoi",
+        "Détail de chaque participant : points de chaque joueur et de l'équipe choisie",
+        "Badges En lice, Éliminé et médailles pour chaque joueur et chaque équipe",
+        "Joueur blessé ou retranché : remplacement sans perdre les points déjà obtenus",
+        "Thème aux couleurs du tournoi, lisible sur téléphone"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Classement général triable : rang, participant, points, buts, passes, équipe choisie et meilleur pointeur.",
+          "Podium or, argent et bronze pour les trois premiers.",
+          "Détail dépliable de chaque participant : buts, passes et points de chaque joueur, fiche de l'équipe choisie.",
+          "Badges « En lice », « Éliminé », Or, Argent et Bronze pour chaque joueur et chaque équipe.",
+          "Onglets Équipes (fiches W, OTW, OTL, L) et Joueurs repêchés.",
+          "Bris d'égalité : 1) buts des joueurs choisis, 2) points de l'équipe, 3) meilleur pointeur.",
+          "Remplacement d'un joueur blessé ou retranché : le joueur remplacé garde ses points déjà obtenus.",
+          "Mise à jour automatique toutes les heures pendant le tournoi, avec l'heure de la dernière mise à jour.",
+          "Résultats des matchs lus automatiquement ; un score n'est compté que 3 heures après le début du match.",
+          "Thème foncé aux couleurs du tournoi avec le logo officiel ; affichage adapté au téléphone."
+        ]
+      }
+    }
+  ]
+}

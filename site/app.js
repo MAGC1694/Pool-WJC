@@ -3,6 +3,9 @@
   "use strict";
 
   const URL_DONNEES = "data/pool.json";
+  // Le changelog est toujours lu à la racine du site, même depuis la page /test/
+  const URL_CHANGELOG = document.currentScript && document.currentScript.src
+    ? new URL("data/changelog.json", document.currentScript.src).href : "data/changelog.json";
   const RAFRAICHIR_MS = 5 * 60 * 1000;
   const STATUTS = { actif: "En lice", elimine: "Éliminé", or: "Or", argent: "Argent", bronze: "Bronze", inconnu: "—" };
 
@@ -193,7 +196,8 @@
       défaite en prol./TB ${b.OTL} pt, défaite ${b.L} pt (ronde préliminaire et éliminatoire).<br>
       <strong>Bris d'égalité</strong> — 1) buts des joueurs choisis · 2) points de l'équipe nationale · 3) meilleur pointeur de l'alignement.<br>
       Un joueur remplacé (blessure, retranchement) conserve les points obtenus avant la date du remplacement.<br>
-      <span class="mention">Pool amical, non affilié à l'IIHF. Logo © IIHF.</span>`;
+      <span class="mention">Pool amical, non affilié à l'IIHF. Logo © IIHF.</span>
+      ${d.version ? ` · <button type="button" class="lien-version" id="ouvrir-nouveautes" title="Voir les nouveautés">v${esc(d.version)}</button>` : ""}`;
   }
 
   // ─── Interactions ───
@@ -227,6 +231,32 @@
     etat.ouverts = toutOuvert ? new Set() : new Set(tous);
     ev.target.textContent = toutOuvert ? "Tout déplier" : "Tout replier";
     rendreClassement();
+  });
+
+  // ─── Nouveautés (changelog public) ───
+  async function ouvrirNouveautes() {
+    const fenetre = $("#nouveautes");
+    try {
+      const { versions } = window.POOL_CHANGELOG || await (await fetch(`${URL_CHANGELOG}?t=${Date.now()}`, { cache: "no-store" })).json();
+      const [derniere, ...anciennes] = versions;
+      const sections = (v) => Object.entries(v.sections || {}).map(([cat, items]) =>
+        `<h4>${esc(cat)}</h4><ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`).join("");
+      $(".nouveautes__corps", fenetre).innerHTML = derniere ? `
+        <p class="nouveautes__version">Version ${esc(derniere.version)} · ${dateCourte(derniere.date)} ${derniere.date.slice(0, 4)}</p>
+        <ul class="nouveautes__liste">${derniere.nouveautes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
+        <details><summary>Détail de la version ${esc(derniere.version)}</summary>${sections(derniere)}</details>
+        ${anciennes.length ? `<h3>Versions précédentes</h3>` : ""}
+        ${anciennes.map((v) => `<details><summary>Version ${esc(v.version)} · ${dateCourte(v.date)} ${v.date.slice(0, 4)}</summary>
+          <ul class="nouveautes__liste">${v.nouveautes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>${sections(v)}</details>`).join("")}`
+        : "<p>Aucune version publiée.</p>";
+    } catch (e) {
+      $(".nouveautes__corps", fenetre).innerHTML = "<p>Les nouveautés sont indisponibles pour le moment.</p>";
+    }
+    fenetre.showModal();
+  }
+  document.addEventListener("click", (ev) => {
+    if (ev.target.closest("#ouvrir-nouveautes")) ouvrirNouveautes();
+    if (ev.target.closest("#fermer-nouveautes") || ev.target.id === "nouveautes") $("#nouveautes").close();
   });
 
   charger();
