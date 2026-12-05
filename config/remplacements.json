@@ -1,5 +1,6 @@
 {
   "_aide": "participant: nom exact du participant, ou * pour tous ceux qui ont choisi le sortant. date: premier jour (heure d'Edmonton) où l'entrant compte. Les points du sortant avant cette date sont conservés. Facultatif si aucun historique n'existe pour cette date : stats_sortant_gelees {buts, passes} et stats_entrant_au_depart {buts, passes}.",
-  "remplacements": [
-  ]
+  "remplacements": [],
+  "_aide_blesses": "blesses : liste des joueurs blessés au format « Prénom Nom (PAYS) ». Ils reçoivent l'étiquette « Blessé » sur le site. Retirez le nom quand le joueur revient au jeu.",
+  "blesses": []
 }

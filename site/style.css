@@ -280,3 +280,8 @@ h1 {
 .nouveautes details { border-top: 1px solid var(--ligne); padding: 8px 0; }
 .nouveautes summary { cursor: pointer; color: var(--doux); }
 .nouveautes details ul { padding-left: 20px; color: var(--doux); }
+
+/* ── IDEE-008 : étiquette Blessé ── */
+.badge--blesse { color: #fff; background: var(--rouge); }
+.badges { display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.badges:empty { display: none; }

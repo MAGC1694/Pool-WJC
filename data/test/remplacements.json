@@ -1,1 +1,5 @@
-{"remplacements": []}
+{
+  "remplacements": [],
+  "_aide_blesses": "blesses : liste des joueurs blessés au format « Prénom Nom (PAYS) ». Ils reçoivent l'étiquette « Blessé » sur le site. Retirez le nom quand le joueur revient au jeu.",
+  "blesses": []
+}
