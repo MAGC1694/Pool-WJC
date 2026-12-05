@@ -1,0 +1,549 @@
+{
+ "tournoi": {
+  "nom": "TEST — Mondial junior Division I A (Budapest)",
+  "date_debut": "2026-12-06",
+  "date_fin": "2026-12-12"
+ },
+ "mis_a_jour": "2026-12-05T20:17:56+00:00",
+ "sources": {
+  "joueurs": {
+   "statut": "aucune",
+   "source": "—",
+   "donnees_du": null
+  },
+  "matchs": {
+   "statut": "ok",
+   "source": "Wikipedia",
+   "donnees_du": "2026-12-05T21:17:56.669695+01:00"
+  }
+ },
+ "bareme": {
+  "but": 1,
+  "passe": 1,
+  "W": 3,
+  "OTW": 2,
+  "OTL": 1,
+  "L": 0
+ },
+ "classement": [
+  {
+   "participant": "Testeur Alpha",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Alisher Sarkenov",
+    "pays": "KAZ",
+    "points": 0
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Alisher Sarkenov",
+     "pays": "KAZ",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "David Waschnig",
+     "pays": "AUT",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Domán Szongoth",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "DEN",
+    "nom": "Danemark",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Testeur Bravo",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Mads Kongsbak Klyvø",
+    "pays": "DEN",
+    "points": 0
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Mads Kongsbak Klyvø",
+     "pays": "DEN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Leon Kolarik",
+     "pays": "AUT",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Artem Chaika",
+     "pays": "UKR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "KAZ",
+    "nom": "Kazakhstan",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Testeur Charlie",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Domán Szongoth",
+    "pays": "HUN",
+    "points": 0
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Domán Szongoth",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Svit Habjanič",
+     "pays": "SLO",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Mykola Kosarev",
+     "pays": "UKR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "AUT",
+    "nom": "Autriche",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Testeur Delta",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "David Waschnig",
+    "pays": "AUT",
+    "points": 0
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "David Waschnig",
+     "pays": "AUT",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Linus Rörth",
+     "pays": "DEN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Kamill Drexler",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "HUN",
+    "nom": "Hongrie",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  }
+ ],
+ "equipes": [
+  {
+   "code": "AUT",
+   "nom": "Autriche",
+   "mj": 0,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 0,
+   "bc": 0,
+   "points": 0,
+   "statut": "actif"
+  },
+  {
+   "code": "DEN",
+   "nom": "Danemark",
+   "mj": 0,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 0,
+   "bc": 0,
+   "points": 0,
+   "statut": "actif"
+  },
+  {
+   "code": "HUN",
+   "nom": "Hongrie",
+   "mj": 0,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 0,
+   "bc": 0,
+   "points": 0,
+   "statut": "actif"
+  },
+  {
+   "code": "KAZ",
+   "nom": "Kazakhstan",
+   "mj": 0,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 0,
+   "bc": 0,
+   "points": 0,
+   "statut": "actif"
+  },
+  {
+   "code": "SLO",
+   "nom": "Slovénie",
+   "mj": 0,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 0,
+   "bc": 0,
+   "points": 0,
+   "statut": "actif"
+  },
+  {
+   "code": "UKR",
+   "nom": "Ukraine",
+   "mj": 0,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 0,
+   "bc": 0,
+   "points": 0,
+   "statut": "actif"
+  }
+ ],
+ "joueurs_repeches": [
+  {
+   "joueur": "Alisher Sarkenov",
+   "pays": "KAZ",
+   "trouve": false,
+   "mj": 0,
+   "buts": 0,
+   "passes": 0,
+   "points": 0,
+   "statut": "actif",
+   "choisi_par": [
+    "Testeur Alpha"
+   ]
+  },
+  {
+   "joueur": "Artem Chaika",
+   "pays": "UKR",
+   "trouve": false,
+   "mj": 0,
+   "buts": 0,
+   "passes": 0,
+   "points": 0,
+   "statut": "actif",
+   "choisi_par": [
+    "Testeur Bravo"
+   ]
+  },
+  {
+   "joueur": "David Waschnig",
+   "pays": "AUT",
+   "trouve": false,
+   "mj": 0,
+   "buts": 0,
+   "passes": 0,
+   "points": 0,
+   "statut": "actif",
+   "choisi_par": [
+    "Testeur Alpha",
+    "Testeur Delta"
+   ]
+  },
+  {
+   "joueur": "Domán Szongoth",
+   "pays": "HUN",
+   "trouve": false,
+   "mj": 0,
+   "buts": 0,
+   "passes": 0,
+   "points": 0,
+   "statut": "actif",
+   "choisi_par": [
+    "Testeur Alpha",
+    "Testeur Charlie"
+   ]
+  },
+  {
+   "joueur": "Kamill Drexler",
+   "pays": "HUN",
+   "trouve": false,
+   "mj": 0,
+   "buts": 0,
+   "passes": 0,
+   "points": 0,
+   "statut": "actif",
+   "choisi_par": [
+    "Testeur Delta"
+   ]
+  },
+  {
+   "joueur": "Leon Kolarik",
+   "pays": "AUT",
+   "trouve": false,
+   "mj": 0,
+   "buts": 0,
+   "passes": 0,
+   "points": 0,
+   "statut": "actif",
+   "choisi_par": [
+    "Testeur Bravo"
+   ]
+  },
+  {
+   "joueur": "Linus Rörth",
+   "pays": "DEN",
+   "trouve": false,
+   "mj": 0,
+   "buts": 0,
+   "passes": 0,
+   "points": 0,
+   "statut": "actif",
+   "choisi_par": [
+    "Testeur Delta"
+   ]
+  },
+  {
+   "joueur": "Mads Kongsbak Klyvø",
+   "pays": "DEN",
+   "trouve": false,
+   "mj": 0,
+   "buts": 0,
+   "passes": 0,
+   "points": 0,
+   "statut": "actif",
+   "choisi_par": [
+    "Testeur Bravo"
+   ]
+  },
+  {
+   "joueur": "Mykola Kosarev",
+   "pays": "UKR",
+   "trouve": false,
+   "mj": 0,
+   "buts": 0,
+   "passes": 0,
+   "points": 0,
+   "statut": "actif",
+   "choisi_par": [
+    "Testeur Charlie"
+   ]
+  },
+  {
+   "joueur": "Svit Habjanič",
+   "pays": "SLO",
+   "trouve": false,
+   "mj": 0,
+   "buts": 0,
+   "passes": 0,
+   "points": 0,
+   "statut": "actif",
+   "choisi_par": [
+    "Testeur Charlie"
+   ]
+  }
+ ],
+ "matchs_joues": 0,
+ "matchs_total": 9,
+ "avertissements": [
+  "Statistiques des joueurs : source indisponible, données du cache utilisées (https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027 : 403 Client Error: Forbidden for url: https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027)"
+ ]
+}

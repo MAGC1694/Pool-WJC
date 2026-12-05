@@ -1,0 +1,87 @@
+{
+ "source": "Wikipedia",
+ "recupere_le": "2026-12-05T21:17:56.669508+01:00",
+ "elements": [
+  {
+   "ronde": "preliminaire",
+   "equipe1": "UKR",
+   "equipe2": "AUT",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-06T12:30"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "HUN",
+   "equipe2": "DEN",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-06T16:00"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "SLO",
+   "equipe2": "KAZ",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-06T19:30"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "KAZ",
+   "equipe2": "UKR",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-07T12:30"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "DEN",
+   "equipe2": "AUT",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-07T16:00"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "SLO",
+   "equipe2": "HUN",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-07T19:30"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "AUT",
+   "equipe2": "SLO",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-09T12:30"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "DEN",
+   "equipe2": "KAZ",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-09T16:00"
+  },
+  {
+   "ronde": "preliminaire",
+   "equipe1": "UKR",
+   "equipe2": "HUN",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-09T19:30"
+  }
+ ]
+}
