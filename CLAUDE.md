@@ -57,3 +57,30 @@ Quand je dis « Revue roadmap » :
 - Ne supprime jamais une idée : on l'archive avec le statut Abandonnée et une raison.
 - Avant de coder, vérifie que la tâche correspond à une fiche du Roadmap. Sinon, crée la fiche d'abord.
 - Garde le Changelog et le Roadmap à jour chaque fois que quelque chose est livré.
+# 6. Procédure de travail (adoptée le 2026-12-05)
+1. Idée → fiche au Roadmap (section 3) avant tout code.
+2. Aperçu : coder sur une branche (feat/…, fix/…), puis envoyer un aperçu du site dans la conversation
+   (python outils/construire_demo_autonome.py apercu.html, avec des données de démo ou de test).
+   RIEN n'est fusionné dans main sans le « OK » explicite de l'administrateur : main = site en ligne.
+3. Validation : « OK » de l'administrateur, ou ajustements.
+4. Publication : fusion --no-ff dans main, mise à jour de VERSION, de site/data/changelog.json
+   et du doc Changelog le jour même (pas de longue section « Non publié »).
+   Les tags git ne peuvent pas être poussés depuis Claude : donner à l'administrateur les étapes
+   GitHub › Releases › Create a new release (tag vX.Y.Z).
+5. Une nouvelle conversation par session de travail ; elle commence par la lecture de ce fichier.
+
+# 7. Calendrier 2027
+- 6 au 12 déc. : test sur le tournoi Division I A de Budapest (page /test/, config/config.test-budapest.json).
+- 13 déc. : bilan du test, retrait de la page de test (IDEE-002).
+- 20 déc. : date limite des nouvelles fonctionnalités.
+- 21 au 24 déc. : répétition générale avec le vrai Excel ; correctifs seulement.
+- 26 déc. au 5 janv. : tournoi, gel des fonctionnalités, correctifs seulement (1.x.y).
+
+# 8. Repères techniques
+- pool_wjc.py : tout le pipeline. config/config.json : réglages. Tests : python -m pytest -q.
+- Sources : résultats des matchs via l'API Wikipédia (fonctionne depuis GitHub) ; EliteProspects et
+  l'IIHF bloquent les serveurs de GitHub (403 / 429) : stats des joueurs saisies dans une feuille Google
+  publiée en CSV (sources.feuille_stats_csv).
+- Données de l'administrateur pendant le tournoi : une seule feuille Google (IDEE-001), sans GitHub.
+- Site : site/ (index.html, style.css, app.js) publié par .github/workflows/mise-a-jour.yml toutes les
+  heures pendant le tournoi ; ?admin dans l'adresse affiche les avertissements.
