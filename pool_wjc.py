@@ -1062,6 +1062,26 @@ def calculer(cfg: dict, participants: list[Participant], index: dict[str, StatJo
 # 10. PROGRAMME PRINCIPAL
 # ════════════════════════════════════════════════════════════════════════════
 
+NOMS_RONDES = {"preliminaire": "Ronde préliminaire", "quart": "Quart de finale", "demi": "Demi-finale",
+               "bronze": "Match de la médaille de bronze", "finale": "Finale", "classement": "Série de classement",
+               "relegation": "Relégation", "autre": "Match"}
+
+
+def horaire(cfg: dict, matchs: list[Match]) -> list[dict]:
+    """Liste des matchs pour l'onglet Horaire (IDEE-007), triée par heure de début.
+    L'heure est convertie en UTC : le navigateur l'affiche dans le fuseau du visiteur et
+    en déduit l'indicateur « En direct »."""
+    fuseau = ZoneInfo(cfg["tournoi"]["fuseau"])
+    res = []
+    for m in matchs:
+        debut = (datetime.fromisoformat(m.debut).replace(tzinfo=fuseau).astimezone(timezone.utc)
+                 .isoformat(timespec="minutes")) if m.debut else None
+        res.append({"ronde": m.ronde, "ronde_nom": NOMS_RONDES.get(m.ronde, "Match"), "debut": debut,
+                    "equipe1": m.equipe1, "equipe2": m.equipe2, "nom1": nom_pays(m.equipe1), "nom2": nom_pays(m.equipe2),
+                    "buts1": m.buts1, "buts2": m.buts2, "decision": m.decision if m.joue else None, "joue": m.joue})
+    return sorted(res, key=lambda x: (x["debut"] or "9999", x["equipe1"]))
+
+
 def diagnostic(cfg: dict) -> None:
     """Affiche ce que chaque source renvoie, sans rien écrire."""
     session = creer_session(cfg)
@@ -1104,6 +1124,7 @@ def main(argv: list[str] | None = None) -> int:
         historique.enregistrer(index)
 
     resultat = calculer(cfg, participants, index, matchs, historique, avert)
+    resultat["horaire"] = horaire(cfg, matchs)
     sortie = {
         "version": (RACINE / "VERSION").read_text(encoding="utf-8").strip() if (RACINE / "VERSION").exists() else "",
         "tournoi": {k: cfg["tournoi"][k] for k in ("nom", "date_debut", "date_fin")},

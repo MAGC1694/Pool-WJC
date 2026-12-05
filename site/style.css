@@ -285,3 +285,47 @@ h1 {
 .badge--blesse { color: #fff; background: var(--rouge); }
 .badges { display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 .badges:empty { display: none; }
+
+/* ── IDEE-007 : horaire et « En direct » ── */
+.badge--direct { color: #fff; background: var(--rouge-vif); display: inline-flex; align-items: center; gap: 5px; }
+.badge--direct::before, .pastille-direct::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulsation 1.4s ease-in-out infinite;
+}
+.pastille-direct {
+  display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; padding: 2px 7px; border-radius: 999px;
+  font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--rouge-vif);
+  vertical-align: 2px;
+}
+@keyframes pulsation { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.horaire__note { color: var(--doux); font-size: 13px; margin: 0 0 10px; }
+.horaire__jour {
+  font-family: var(--chiffres); font-size: 17px; text-transform: uppercase; letter-spacing: .06em; color: var(--doux);
+  margin: 18px 0 8px;
+}
+.horaire__jour:first-letter { text-transform: uppercase; }
+.horaire__groupe { background: var(--panneau); border: 1px solid var(--ligne); border-radius: var(--rayon); overflow: hidden; }
+.match {
+  display: grid; grid-template-columns: 70px 150px minmax(0, 1fr) 120px minmax(0, 1fr); gap: 10px; align-items: center;
+  padding: 11px 14px; border-bottom: 1px solid var(--ligne);
+}
+.match:last-child { border-bottom: 0; }
+.match--direct { background: rgba(224, 38, 38, .12); box-shadow: inset 4px 0 0 var(--rouge-vif); }
+.match__heure { font-family: var(--chiffres); font-weight: 700; font-size: 17px; white-space: nowrap; }
+.match__ronde { color: var(--doux); font-size: 12px; }
+.match__equipe { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.match__equipe--1 { text-align: right; }
+.match__equipe--2 .code { margin: 0 6px 0 0; }
+.match--termine .match__equipe:not(.gagnant) { color: var(--doux); font-weight: 500; }
+.match__centre { text-align: center; }
+.score { font-family: var(--chiffres); font-weight: 800; font-size: 22px; }
+.score__suffixe { color: var(--doux); font-size: 12px; margin-left: 4px; }
+.horaire__vs, .horaire__attente { color: var(--doux); font-size: 13px; }
+@media (max-width: 760px) {
+  .match { grid-template-columns: 52px minmax(0, 1fr) 96px minmax(0, 1fr); gap: 6px; row-gap: 2px; padding: 10px; }
+  .match__heure { font-size: 15px; }
+  .match__centre .badge--direct { font-size: 9px; padding: 3px 6px; letter-spacing: .04em; }
+  .match__ronde { grid-column: 2 / -1; grid-row: 2; font-size: 11px; }
+  .match__heure { grid-row: 1 / span 2; }
+  .match__equipe .code { display: none; }
+  .score { font-size: 19px; }
+}

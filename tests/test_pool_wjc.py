@@ -230,3 +230,12 @@ def test_blesse(tmp_path):
     P.main(["--config", str(cfg_path), "--hors-ligne"])
     d = json.loads((tmp_path / "site" / "pool.json").read_text())
     assert [c["blesse"] for c in d["classement"][0]["choix"]] == [True, False]
+
+
+def test_horaire_en_utc():
+    """IDEE-007 : 12 h 30 à Budapest (UTC+1) = 11 h 30 UTC ; le score n'apparaît que pour un match joué."""
+    cfg = {"tournoi": {"fuseau": "Europe/Budapest"}}
+    h = P.horaire(cfg, [P.Match("preliminaire", "UKR", "AUT", debut="2026-12-06T12:30"),
+                        P.Match("demi", "DEN", "KAZ", 3, 2, "OT", debut="2026-12-11T16:00")])
+    assert h[0]["debut"] == "2026-12-06T11:30+00:00" and h[0]["joue"] is False and h[0]["decision"] is None
+    assert h[1]["ronde_nom"] == "Demi-finale" and h[1]["decision"] == "OT" and h[1]["nom1"] == "Danemark"
