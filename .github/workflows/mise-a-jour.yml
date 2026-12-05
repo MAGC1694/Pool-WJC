@@ -79,6 +79,14 @@ jobs:
             git push
           fi
 
+      # IDEE-010 : numéro unique dans l'adresse du script et du style à chaque publication,
+      # pour que les navigateurs et le cache de GitHub ne servent jamais une vieille version.
+      - name: Estampiller les fichiers du site
+        run: |
+          V="${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}"
+          sed -i -E "s/\?v=[A-Za-z0-9-]+\"/?v=${V}\"/g" site/index.html site/test/index.html
+          grep -o 'app.js?v=[^"]*' site/index.html
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
