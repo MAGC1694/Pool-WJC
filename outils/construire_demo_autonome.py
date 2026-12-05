@@ -10,7 +10,7 @@ js = (site / "app.js").read_text(encoding="utf-8")
 data = (site / "data" / "pool.json").read_text(encoding="utf-8")
 html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>\n{css}\n</style>")
 html = html.replace('<script src="app.js"></script>',
-                    f"<script>window.POOL_DATA = {json.dumps(json.loads(data), ensure_ascii=False)};</script>\n<script>\n{js}\n</script>")
+                    f"<script>window.POOL_DATA = {json.dumps(json.loads(data), ensure_ascii=False)};\nwindow.POOL_CHANGELOG = {(site / 'data' / 'changelog.json').read_text(encoding='utf-8')};</script>\n<script>\n{js}\n</script>")
 import base64
 for img in sorted((site / "img").glob("*.png")) if (site / "img").exists() else []:
     b64 = base64.b64encode(img.read_bytes()).decode()

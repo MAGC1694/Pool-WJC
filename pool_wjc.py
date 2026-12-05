@@ -1089,6 +1089,7 @@ def main(argv: list[str] | None = None) -> int:
 
     resultat = calculer(cfg, participants, index, matchs, historique, avert)
     sortie = {
+        "version": (RACINE / "VERSION").read_text(encoding="utf-8").strip() if (RACINE / "VERSION").exists() else "",
         "tournoi": {k: cfg["tournoi"][k] for k in ("nom", "date_debut", "date_fin")},
         "mis_a_jour": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "sources": etat,

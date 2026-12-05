@@ -27,6 +27,7 @@ Réponds toujours en français.
   2. Renomme la section en « [X.Y.Z] – AAAA-MM-JJ ».
   3. Rédige un court texte « Nouveautés » (3 à 5 puces) que je peux afficher dans l'app ou envoyer aux participants.
   4. Donne-moi les commandes git (tag, push) et coche dans le Roadmap les idées livrées.
+  5. Copie la nouvelle version (Nouveautés + catégories) en tête de site/data/changelog.json et mets à jour le fichier VERSION : c'est ce que les participants voient en cliquant sur le numéro de version en bas du site. Jamais la section [Non publié].
 
 # 3. Roadmap et boîte à idées
 Quand j'écris « Idée : … » (ou que je décris une idée, même en vrac) :

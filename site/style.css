@@ -252,3 +252,31 @@ h1 {
   #tout-deplier { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── Lien de version et fenêtre « Nouveautés » ── */
+.lien-version {
+  background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: var(--corail);
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.lien-version:hover { color: var(--texte); }
+.nouveautes {
+  width: min(560px, calc(100vw - 24px)); max-height: min(80vh, 720px); padding: 0; overflow: hidden;
+  background: var(--panneau); color: var(--texte); border: 1px solid var(--ligne); border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+}
+.nouveautes::backdrop { background: rgba(0, 0, 0, .6); }
+.nouveautes__entete {
+  display: flex; align-items: center; justify-content: space-between; padding: 14px 18px;
+  background: var(--vin); border-bottom: 1px solid var(--ligne);
+}
+.nouveautes__entete h2 { margin: 0; font-family: var(--chiffres); font-size: 22px; text-transform: uppercase; letter-spacing: .04em; }
+.nouveautes__fermer { background: none; border: 0; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.nouveautes__corps { padding: 14px 18px 18px; overflow-y: auto; max-height: calc(min(80vh, 720px) - 58px); font-size: 14px; line-height: 1.5; }
+.nouveautes__version { margin: 0 0 6px; color: var(--doux); font-size: 13px; }
+.nouveautes__liste { margin: 0 0 12px; padding-left: 20px; }
+.nouveautes__liste li { margin: 4px 0; }
+.nouveautes h3 { font-family: var(--chiffres); font-size: 16px; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); margin: 18px 0 6px; }
+.nouveautes h4 { margin: 10px 0 2px; font-size: 13px; color: var(--corail); }
+.nouveautes details { border-top: 1px solid var(--ligne); padding: 8px 0; }
+.nouveautes summary { cursor: pointer; color: var(--doux); }
+.nouveautes details ul { padding-left: 20px; color: var(--doux); }
