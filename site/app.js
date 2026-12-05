@@ -7,7 +7,8 @@
   const URL_CHANGELOG = document.currentScript && document.currentScript.src
     ? new URL("data/changelog.json", document.currentScript.src).href : "data/changelog.json";
   const RAFRAICHIR_MS = 5 * 60 * 1000;
-  const STATUTS = { actif: "En lice", elimine: "Éliminé", or: "Or", argent: "Argent", bronze: "Bronze", inconnu: "—" };
+  // IDEE-008 : pas de badge tant qu'une équipe est en lice ; seulement Éliminé, médailles et Blessé
+  const STATUTS = { elimine: "Éliminé", or: "Or", argent: "Argent", bronze: "Bronze" };
 
   const etat = { donnees: null, tri: { cle: "rang", sens: 1 }, ouverts: new Set(), filtre: "" };
   const $ = (s, el = document) => el.querySelector(s);
@@ -15,7 +16,10 @@
   // Échappement HTML : les noms viennent d'un formulaire, on ne leur fait pas confiance
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const badge = (s) => `<span class="badge badge--${esc(s || "inconnu")}">${STATUTS[s] || STATUTS.inconnu}</span>`;
+  const badge = (s, blesse = false) =>
+    (blesse ? '<span class="badge badge--blesse">Blessé</span> ' : "") +
+    (STATUTS[s] ? `<span class="badge badge--${esc(s)}">${STATUTS[s]}</span>` : "");
+  const badges = (s, blesse) => `<span class="badges">${badge(s, blesse)}</span>`;
   const code = (c) => (c ? `<span class="code">${esc(c)}</span>` : "");
   const dateCourte = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("fr-CA", { day: "numeric", month: "short" });
 
@@ -137,7 +141,7 @@
   function detail(p) {
     const lignesJoueurs = p.choix.map((c) => {
       const hist = c.historique.map((h) =>
-        `<span class="choix__hist">↳ remplace ${esc(h.joueur)} : ${h.points} pt${h.points > 1 ? "s" : ""} conservé${h.points > 1 ? "s" : ""} (avant le ${dateCourte(h.fin)})${c.note ? ` · ${esc(c.note)}` : ""}</span>`).join("");
+        `<span class="choix__hist">↳ remplace ${esc(h.joueur)}${h.blesse ? " (blessé)" : ""} : ${h.points} pt${h.points > 1 ? "s" : ""} conservé${h.points > 1 ? "s" : ""} (avant le ${dateCourte(h.fin)})${c.note ? ` · ${esc(c.note)}` : ""}</span>`).join("");
       const absent = c.trouve ? "" : `<span class="introuvable" title="Aucune statistique trouvée pour ce nom">sans stats</span>`;
       return `
         <div class="choix">
@@ -147,7 +151,7 @@
           <span class="choix__stat choix__stat--b"><b>${c.buts}</b> B</span>
           <span class="choix__stat choix__stat--a"><b>${c.passes}</b> A</span>
           <span class="choix__pts">${c.points}</span>
-          ${badge(c.statut)}
+          ${badges(c.statut, c.blesse)}
         </div>`;
     }).join("");
     const e = p.equipe;
@@ -159,7 +163,7 @@
           <span class="choix__stat choix__stat--b" title="Victoires en temps réglementaire / en prolongation ou tirs de barrage"><b>${e.W}</b> W · <b>${e.OTW}</b> OTW</span>
           <span class="choix__stat choix__stat--a" title="Défaites en prolongation ou tirs de barrage / en temps réglementaire"><b>${e.OTL}</b> OTL · <b>${e.L}</b> L</span>
           <span class="choix__pts">${e.points}</span>
-          ${badge(e.statut)}
+          ${badges(e.statut)}
         </div>` : "";
     return `<div class="detail">${lignesJoueurs}${ligneEquipe}</div>`;
   }
@@ -185,7 +189,7 @@
         <td class="num chiffre">${x.mj}</td><td class="num chiffre">${x.buts}</td><td class="num chiffre">${x.passes}</td>
         <td class="num points">${x.points}</td>
         <td class="num chiffre" title="${esc(x.choisi_par.join(", "))}">${x.choisi_par.length}</td>
-        <td>${badge(x.statut)}</td>
+        <td>${badge(x.statut, x.blesse)}</td>
       </tr>`).join("") : `<tr><td colspan="8" class="vide">Aucun joueur.</td></tr>`;
   }
 

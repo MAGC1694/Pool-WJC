@@ -220,3 +220,13 @@ def test_statuts_sans_quarts():
     st = P.statuts_equipes(matchs, cfg)
     assert st["KAZ"] == "elimine" and st["UKR"] == "elimine"    # hors des demies
     assert st["AUT"] == "actif" and st["HUN"] == "actif"        # jouent encore le bronze
+
+
+def test_blesse(tmp_path):
+    """IDEE-008 : un joueur listé dans « blesses » est marqué blessé, même écrit sans accent."""
+    lignes = [{"Nom": "A", "R1": "Ann Ün (CAN)", "R2": "Cal Trois (CAN)", "Éq": "CAN"}]
+    cfg_path = _projet(tmp_path, lignes, stats=["Ann Ün (CAN),1,0,1", "Cal Trois (CAN),0,1,1"])
+    (tmp_path / "config" / "remp.json").write_text(json.dumps({"remplacements": [], "blesses": ["Ann Un (CAN)"]}))
+    P.main(["--config", str(cfg_path), "--hors-ligne"])
+    d = json.loads((tmp_path / "site" / "pool.json").read_text())
+    assert [c["blesse"] for c in d["classement"][0]["choix"]] == [True, False]

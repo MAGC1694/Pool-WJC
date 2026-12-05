@@ -808,6 +808,16 @@ class Historique:
 # 7. REMPLACEMENTS (blessure / retranchement)
 # ════════════════════════════════════════════════════════════════════════════
 
+def lire_blesses(cfg: dict) -> list[tuple[str, str | None]]:
+    """Joueurs blessés : clé « blesses » de config/remplacements.json, au format « Prénom Nom (PAYS) ».
+    Ils reçoivent l'étiquette « Blessé » sur le site (IDEE-008)."""
+    f = chemin_projet(cfg, cfg["fichier_remplacements"])
+    if not f.exists():
+        return []
+    noms = json.loads(f.read_text(encoding="utf-8")).get("blesses", [])
+    return [p for p in (parser_joueur(n) for n in noms) if p]
+
+
 def lire_remplacements(cfg: dict, avert: list) -> list[dict]:
     """Sources : config/remplacements.json ET, si présent, l'onglet « Remplacements » de l'Excel
     (colonnes : Participant, Sortant, Entrant, Date, Note). Participant « * » = tous."""
@@ -909,6 +919,7 @@ def calculer(cfg: dict, participants: list[Participant], index: dict[str, StatJo
     fiches = fiches_equipes(matchs, cfg)
     statuts = statuts_equipes(matchs, cfg)
     remplacements = lire_remplacements(cfg, avert)
+    blesses = lire_blesses(cfg)
     debut_tournoi = date.fromisoformat(cfg["tournoi"]["date_debut"])
     introuvables: set[str] = set()
 
@@ -938,6 +949,9 @@ def calculer(cfg: dict, participants: list[Participant], index: dict[str, StatJo
         sa, sb = corr.trouver(*a)[0], corr.trouver(*b)[0]
         return sa is not None and sa is sb
 
+    def est_blesse(nom, pays) -> bool:
+        return any(meme_joueur((nom, pays), b) for b in blesses)
+
     repeches: dict[str, dict] = {}   # joueur -> fiche + nombre de participants qui l'ont choisi
 
     def noter_repeche(nom, pays, participant):
@@ -947,7 +961,8 @@ def calculer(cfg: dict, participants: list[Participant], index: dict[str, StatJo
                                     "mj": stat.mj if stat else 0, "buts": stat.buts if stat else 0,
                                     "passes": stat.passes if stat else 0,
                                     "points": (stat.buts * bareme["but"] + stat.passes * bareme["passe"]) if stat else 0,
-                                    "statut": statuts.get(pays, "inconnu"), "choisi_par": []})
+                                    "statut": statuts.get(pays, "inconnu"), "blesse": est_blesse(nom, pays),
+                                    "choisi_par": []})
         if participant not in f["choisi_par"]:
             f["choisi_par"].append(participant)
 
@@ -991,7 +1006,8 @@ def calculer(cfg: dict, participants: list[Participant], index: dict[str, StatJo
                 details.append({"joueur": stat.nom if stat else seg.nom, "pays": seg.pays, "debut": seg.debut,
                                 "fin": seg.fin, "buts": b, "passes": a, "points": pts,
                                 "mj": stat.mj if stat else 0, "trouve": stat is not None,
-                                "statut": statuts.get(seg.pays, "inconnu"), "note": seg.note})
+                                "statut": statuts.get(seg.pays, "inconnu"), "blesse": est_blesse(seg.nom, seg.pays),
+                                "note": seg.note})
                 buts_total += b
                 passes_total += a
                 if meilleur is None or pts > meilleur["points"]:
