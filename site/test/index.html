@@ -41,6 +41,7 @@
       <button role="tab" aria-selected="true" data-onglet="classement">Classement</button>
       <button role="tab" aria-selected="false" data-onglet="equipes">Équipes</button>
       <button role="tab" aria-selected="false" data-onglet="joueurs">Joueurs repêchés</button>
+      <button role="tab" aria-selected="false" data-onglet="horaire">Horaire</button>
     </nav>
 
     <section class="panneau" id="panneau-classement">
@@ -94,6 +95,11 @@
           <tbody></tbody>
         </table>
       </div>
+    </section>
+
+    <section class="panneau" id="panneau-horaire" hidden>
+      <p class="horaire__note">Heures affichées dans votre fuseau horaire. « En direct » s'affiche pendant les matchs, d'après l'horaire.</p>
+      <div id="horaire"></div>
     </section>
   </main>
 

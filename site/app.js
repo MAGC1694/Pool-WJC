@@ -16,10 +16,23 @@
   // Échappement HTML : les noms viennent d'un formulaire, on ne leur fait pas confiance
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const badge = (s, blesse = false) =>
+  const DUREE_DIRECT_MIN = 150; // un match dure environ 2 h 30
+  const badge = (s, blesse = false, direct = false) =>
+    (direct ? '<span class="badge badge--direct">En direct</span> ' : "") +
     (blesse ? '<span class="badge badge--blesse">Blessé</span> ' : "") +
     (STATUTS[s] ? `<span class="badge badge--${esc(s)}">${STATUTS[s]}</span>` : "");
-  const badges = (s, blesse) => `<span class="badges">${badge(s, blesse)}</span>`;
+  const badges = (s, blesse, direct) => `<span class="badges">${badge(s, blesse, direct)}</span>`;
+
+  // IDEE-007 : un match est « en direct » de son heure de début jusqu'à son score final (au plus 2 h 30)
+  function statutMatch(m, maintenant = Date.now()) {
+    if (m.joue) return "termine";
+    if (!m.debut) return "a_venir";
+    const debut = new Date(m.debut).getTime();
+    if (maintenant < debut) return "a_venir";
+    return maintenant < debut + DUREE_DIRECT_MIN * 60000 ? "direct" : "attente";
+  }
+  const enDirect = () => new Set((etat.donnees?.horaire || []).filter((m) => statutMatch(m) === "direct")
+    .flatMap((m) => [m.equipe1, m.equipe2]));
   const code = (c) => (c ? `<span class="code">${esc(c)}</span>` : "");
   const dateCourte = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("fr-CA", { day: "numeric", month: "short" });
 
@@ -53,6 +66,7 @@
     rendreClassement();
     rendreEquipes(d);
     rendreJoueurs(d);
+    rendreHoraire(d);
     rendrePied(d);
   }
 
@@ -121,15 +135,18 @@
       if (th.dataset.tri === cle) th.classList.add(sens === 1 ? "trie-asc" : "trie-desc");
     });
 
+    const direct = enDirect();
     $("#table-classement tbody").innerHTML = lignes.length ? lignes.map((p) => {
       const ouvert = etat.ouverts.has(p.participant);
       const dep = p.departage ? `<span class="departage">devant au bris d'égalité (${esc(p.departage)})</span>` : "";
       const podium = p.rang <= 3 ? ` podium-${p.rang}` : "";
+      const nbDirect = p.choix.filter((c) => direct.has(c.pays)).length + (p.equipe && direct.has(p.equipe.code) ? 1 : 0);
+      const pastille = nbDirect ? ` <span class="pastille-direct" title="${nbDirect} choix en train de jouer">En direct · ${nbDirect}</span>` : "";
       const equipe = p.equipe ? `${esc(p.equipe.nom)} <span class="pts-equipe">· ${p.pts_equipe} pts</span>` : "—";
       return `
       <tr class="ligne-participant${podium}${ouvert ? " ouverte" : ""}" data-p="${esc(p.participant)}" tabindex="0" aria-expanded="${ouvert}">
         <td class="rang rang--${p.rang}">${p.rang}${p.egalite ? '<span class="egal" title="Égalité parfaite">É</span>' : ""}</td>
-        <td><span class="nom">${esc(p.participant)}</span>${dep}</td>
+        <td><span class="nom">${esc(p.participant)}</span>${pastille}${dep}</td>
         <td class="num points">${p.points}</td>
         <td class="num chiffre opt">${p.buts}</td>
         <td class="num chiffre opt">${p.passes}</td>
@@ -142,6 +159,7 @@
   }
 
   function detail(p) {
+    const direct = enDirect();
     const lignesJoueurs = p.choix.map((c) => {
       const hist = c.historique.map((h) =>
         `<span class="choix__hist">↳ remplace ${esc(h.joueur)}${h.blesse ? " (blessé)" : ""} : ${h.points} pt${h.points > 1 ? "s" : ""} conservé${h.points > 1 ? "s" : ""} (avant le ${dateCourte(h.fin)})${c.note ? ` · ${esc(c.note)}` : ""}</span>`).join("");
@@ -154,7 +172,7 @@
           <span class="choix__stat choix__stat--b"><b>${c.buts}</b> B</span>
           <span class="choix__stat choix__stat--a"><b>${c.passes}</b> A</span>
           <span class="choix__pts">${c.points}</span>
-          ${badges(c.statut, c.blesse)}
+          ${badges(c.statut, c.blesse, direct.has(c.pays))}
         </div>`;
     }).join("");
     const e = p.equipe;
@@ -166,24 +184,26 @@
           <span class="choix__stat choix__stat--b" title="Victoires en temps réglementaire / en prolongation ou tirs de barrage"><b>${e.W}</b> W · <b>${e.OTW}</b> OTW</span>
           <span class="choix__stat choix__stat--a" title="Défaites en prolongation ou tirs de barrage / en temps réglementaire"><b>${e.OTL}</b> OTL · <b>${e.L}</b> L</span>
           <span class="choix__pts">${e.points}</span>
-          ${badges(e.statut)}
+          ${badges(e.statut, false, direct.has(e.code))}
         </div>` : "";
     return `<div class="detail">${lignesJoueurs}${ligneEquipe}</div>`;
   }
 
   // ─── Équipes et joueurs ───
   function rendreEquipes(d) {
+    const direct = enDirect();
     $("#table-equipes tbody").innerHTML = d.equipes.length ? d.equipes.map((e) => `
       <tr>
         <td><strong>${esc(e.nom)}</strong>${code(e.code)}</td>
         <td class="num chiffre">${e.mj}</td><td class="num chiffre">${e.W}</td><td class="num chiffre">${e.OTW}</td>
         <td class="num chiffre">${e.OTL}</td><td class="num chiffre">${e.L}</td>
         <td class="num chiffre opt">${e.bp}</td><td class="num chiffre opt">${e.bc}</td>
-        <td class="num points">${e.points}</td><td>${badge(e.statut)}</td>
+        <td class="num points">${e.points}</td><td>${badge(e.statut, false, direct.has(e.code))}</td>
       </tr>`).join("") : `<tr><td colspan="10" class="vide">Le tournoi n'a pas encore commencé.</td></tr>`;
   }
 
   function rendreJoueurs(d) {
+    const direct = enDirect();
     const j = d.joueurs_repeches || [];
     $("#table-joueurs tbody").innerHTML = j.length ? j.map((x) => `
       <tr>
@@ -192,8 +212,39 @@
         <td class="num chiffre">${x.mj}</td><td class="num chiffre">${x.buts}</td><td class="num chiffre">${x.passes}</td>
         <td class="num points">${x.points}</td>
         <td class="num chiffre" title="${esc(x.choisi_par.join(", "))}">${x.choisi_par.length}</td>
-        <td>${badge(x.statut, x.blesse)}</td>
+        <td>${badge(x.statut, x.blesse, direct.has(x.pays))}</td>
       </tr>`).join("") : `<tr><td colspan="8" class="vide">Aucun joueur.</td></tr>`;
+  }
+
+  function rendreHoraire(d) {
+    const matchs = d.horaire || [];
+    const jour = (m) => m.debut ? new Date(m.debut).toLocaleDateString("fr-CA", { weekday: "long", day: "numeric", month: "long" }) : "Date à confirmer";
+    const groupes = [];
+    matchs.forEach((m) => {
+      const j = jour(m);
+      if (!groupes.length || groupes[groupes.length - 1].jour !== j) groupes.push({ jour: j, matchs: [] });
+      groupes[groupes.length - 1].matchs.push(m);
+    });
+    const ligne = (m) => {
+      const st = statutMatch(m);
+      const heure = m.debut ? new Date(m.debut).toLocaleTimeString("fr-CA", { hour: "2-digit", minute: "2-digit" }) : "—";
+      const suffixe = m.decision === "OT" ? " (prol.)" : m.decision === "SO" ? " (t.b.)" : "";
+      const centre = st === "termine" ? `<span class="score">${m.buts1} – ${m.buts2}</span><span class="score__suffixe">${suffixe}</span>`
+        : st === "direct" ? '<span class="badge badge--direct">En direct</span>'
+        : st === "attente" ? '<span class="horaire__attente">Résultat à venir</span>' : '<span class="horaire__vs">contre</span>';
+      const gagnant = (code) => st === "termine" && ((m.buts1 > m.buts2) === (code === m.equipe1)) ? " gagnant" : "";
+      return `<div class="match match--${st}">
+        <span class="match__heure">${heure}</span>
+        <span class="match__ronde">${esc(m.ronde_nom)}</span>
+        <span class="match__equipe match__equipe--1${gagnant(m.equipe1)}">${esc(m.nom1)}${code(m.equipe1)}</span>
+        <span class="match__centre">${centre}</span>
+        <span class="match__equipe match__equipe--2${gagnant(m.equipe2)}">${code(m.equipe2)}${esc(m.nom2)}</span>
+      </div>`;
+    };
+    $("#horaire").innerHTML = groupes.length ? groupes.map((g) => `
+      <h3 class="horaire__jour">${esc(g.jour)}</h3>
+      <div class="horaire__groupe">${g.matchs.map(ligne).join("")}</div>`).join("")
+      : '<p class="vide">L\'horaire n\'est pas encore disponible.</p>';
   }
 
   function rendrePied(d) {
@@ -268,5 +319,6 @@
 
   charger();
   setInterval(charger, RAFRAICHIR_MS);
-  setInterval(() => etat.donnees && rendreEtat(etat.donnees), 60 * 1000);
+  // Chaque minute : âge de la mise à jour et indicateurs « En direct » (calculés d'après l'heure)
+  setInterval(() => etat.donnees && rendreTout(), 60 * 1000);
 })();
