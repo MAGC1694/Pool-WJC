@@ -85,11 +85,14 @@
       <div class="tuile__valeur">${val}</div><div class="tuile__sous">${sous}</div></div>`).join("");
   }
 
+  // IDEE-009 : les avertissements ne s'affichent qu'en vue administrateur (adresse terminée par ?admin)
+  const VUE_ADMIN = new URLSearchParams(location.search).has("admin");
+
   function rendreAvertissements(d) {
     const el = $("#avertissements");
     const liste = d.avertissements || [];
-    el.hidden = liste.length === 0;
-    $("summary", el).textContent = `${liste.length} avertissement${liste.length > 1 ? "s" : ""} pour l'administrateur`;
+    el.hidden = !VUE_ADMIN || liste.length === 0;
+    $("summary", el).textContent = `${liste.length} avertissement${liste.length > 1 ? "s" : ""} pour l'administrateur (visible seulement avec ?admin)`;
     $("ul", el).innerHTML = liste.map((a) => `<li>${esc(a)}</li>`).join("");
   }
 
