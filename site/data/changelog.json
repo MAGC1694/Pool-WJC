@@ -2,6 +2,19 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.3.1",
+      "date": "2026-12-06",
+      "nouveautes": [
+        "Onglets Équipes et Joueurs plus lisibles sur téléphone : le badge « En direct » n'est plus coupé"
+      ],
+      "sections": {
+        "Corrigé": [
+          "Sur téléphone, le badge « En direct » était coupé dans les onglets Équipes et Joueurs : badges plus compacts, colonnes MJ et Choisi masquées sur petit écran.",
+          "Les points des onglets Équipes et Joueurs utilisent la même police que les autres chiffres."
+        ]
+      }
+    },
+    {
       "version": "1.3.0",
       "date": "2026-12-06",
       "nouveautes": [

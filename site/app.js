@@ -230,10 +230,10 @@
     $("#table-equipes tbody").innerHTML = d.equipes.length ? d.equipes.map((e) => `
       <tr>
         <td><strong>${esc(e.nom)}</strong>${code(e.code)}</td>
-        <td class="num chiffre">${e.mj}</td><td class="num chiffre">${e.W}</td><td class="num chiffre">${e.OTW}</td>
+        <td class="num chiffre opt">${e.mj}</td><td class="num chiffre">${e.W}</td><td class="num chiffre">${e.OTW}</td>
         <td class="num chiffre">${e.OTL}</td><td class="num chiffre">${e.L}</td>
         <td class="num chiffre opt">${e.bp}</td><td class="num chiffre opt">${e.bc}</td>
-        <td class="num points">${e.points}</td><td>${badge(e.statut, false, direct.has(e.code))}</td>
+        <td class="num chiffre pts-total">${e.points}</td><td class="statut">${badge(e.statut, false, direct.has(e.code))}</td>
       </tr>`).join("") : `<tr><td colspan="10" class="vide">Le tournoi n'a pas encore commencé.</td></tr>`;
   }
 
@@ -244,10 +244,10 @@
       <tr>
         <td class="${x.statut === "elimine" ? "elimine-texte" : ""}"><strong>${esc(x.joueur)}</strong>${x.trouve ? "" : ' <span class="introuvable" style="color:var(--ambre);font-size:12px">sans stats</span>'}</td>
         <td>${code(x.pays)}</td>
-        <td class="num chiffre">${x.mj}</td><td class="num chiffre">${x.buts}</td><td class="num chiffre">${x.passes}</td>
-        <td class="num points">${x.points}</td>
-        <td class="num chiffre" title="${esc(x.choisi_par.join(", "))}">${x.choisi_par.length}</td>
-        <td>${badge(x.statut, x.blesse, direct.has(x.pays))}</td>
+        <td class="num chiffre opt">${x.mj}</td><td class="num chiffre">${x.buts}</td><td class="num chiffre">${x.passes}</td>
+        <td class="num chiffre pts-total">${x.points}</td>
+        <td class="num chiffre opt" title="${esc(x.choisi_par.join(", "))}">${x.choisi_par.length}</td>
+        <td class="statut">${badge(x.statut, x.blesse, direct.has(x.pays))}</td>
       </tr>`).join("") : `<tr><td colspan="8" class="vide">Aucun joueur.</td></tr>`;
   }
 
