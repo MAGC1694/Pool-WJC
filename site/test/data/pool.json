@@ -5,17 +5,18 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-06T17:21:23+00:00",
+ "mis_a_jour": "2026-12-06T17:44:46+00:00",
  "sources": {
   "joueurs": {
-   "statut": "aucune",
-   "source": "—",
-   "donnees_du": null
+   "statut": "manuel",
+   "source": "Fichier manuel",
+   "donnees_du": null,
+   "corrections_manuelles": 10
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-06T18:21:23.259010+01:00"
+   "donnees_du": "2026-12-06T18:44:46.654137+01:00"
   }
  },
  "bareme": {
@@ -28,94 +29,16 @@
  },
  "classement": [
   {
-   "participant": "Testeur Alpha",
-   "points": 0,
-   "pts_joueurs": 0,
-   "buts": 0,
-   "passes": 0,
-   "pts_equipe": 0,
-   "meilleur": {
-    "joueur": "Alisher Sarkenov",
-    "pays": "KAZ",
-    "points": 0
-   },
-   "actifs": 4,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Alisher Sarkenov",
-     "pays": "KAZ",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "David Waschnig",
-     "pays": "AUT",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Domán Szongoth",
-     "pays": "HUN",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "DEN",
-    "nom": "Danemark",
-    "mj": 0,
-    "W": 0,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 0,
-    "points": 0,
-    "statut": "actif"
-   },
-   "rang": 1,
-   "egalite": true,
-   "departage": null
-  },
-  {
    "participant": "Testeur Bravo",
-   "points": 0,
-   "pts_joueurs": 0,
+   "points": 1,
+   "pts_joueurs": 1,
    "buts": 0,
-   "passes": 0,
+   "passes": 1,
    "pts_equipe": 0,
    "meilleur": {
-    "joueur": "Mads Kongsbak Klyvø",
-    "pays": "DEN",
-    "points": 0
+    "joueur": "Leon Kolarik",
+    "pays": "AUT",
+    "points": 1
    },
    "actifs": 4,
    "choix": [
@@ -142,10 +65,10 @@
      "debut": null,
      "fin": null,
      "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
+     "passes": 1,
+     "points": 1,
+     "mj": 1,
+     "trouve": true,
      "statut": "actif",
      "blesse": false,
      "note": "",
@@ -160,8 +83,8 @@
      "buts": 0,
      "passes": 0,
      "points": 0,
-     "mj": 0,
-     "trouve": false,
+     "mj": 1,
+     "trouve": true,
      "statut": "actif",
      "blesse": false,
      "note": "",
@@ -185,15 +108,15 @@
   },
   {
    "participant": "Testeur Charlie",
-   "points": 0,
-   "pts_joueurs": 0,
+   "points": 1,
+   "pts_joueurs": 1,
    "buts": 0,
-   "passes": 0,
+   "passes": 1,
    "pts_equipe": 0,
    "meilleur": {
-    "joueur": "Domán Szongoth",
-    "pays": "HUN",
-    "points": 0
+    "joueur": "Mykola Kosarev",
+    "pays": "UKR",
+    "points": 1
    },
    "actifs": 4,
    "choix": [
@@ -236,10 +159,10 @@
      "debut": null,
      "fin": null,
      "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
+     "passes": 1,
+     "points": 1,
+     "mj": 1,
+     "trouve": true,
      "statut": "actif",
      "blesse": false,
      "note": "",
@@ -258,6 +181,84 @@
     "statut": "actif"
    },
    "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Testeur Alpha",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Alisher Sarkenov",
+    "pays": "KAZ",
+    "points": 0
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Alisher Sarkenov",
+     "pays": "KAZ",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "David Waschnig",
+     "pays": "AUT",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 1,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Domán Szongoth",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "DEN",
+    "nom": "Danemark",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 3,
    "egalite": true,
    "departage": null
   },
@@ -284,8 +285,8 @@
      "buts": 0,
      "passes": 0,
      "points": 0,
-     "mj": 0,
-     "trouve": false,
+     "mj": 1,
+     "trouve": true,
      "statut": "actif",
      "blesse": false,
      "note": "",
@@ -335,7 +336,7 @@
     "points": 0,
     "statut": "actif"
    },
-   "rang": 1,
+   "rang": 3,
    "egalite": true,
    "departage": null
   }
@@ -422,6 +423,34 @@
  ],
  "joueurs_repeches": [
   {
+   "joueur": "Leon Kolarik",
+   "pays": "AUT",
+   "trouve": true,
+   "mj": 1,
+   "buts": 0,
+   "passes": 1,
+   "points": 1,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Bravo"
+   ]
+  },
+  {
+   "joueur": "Mykola Kosarev",
+   "pays": "UKR",
+   "trouve": true,
+   "mj": 1,
+   "buts": 0,
+   "passes": 1,
+   "points": 1,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Charlie"
+   ]
+  },
+  {
    "joueur": "Alisher Sarkenov",
    "pays": "KAZ",
    "trouve": false,
@@ -438,8 +467,8 @@
   {
    "joueur": "Artem Chaika",
    "pays": "UKR",
-   "trouve": false,
-   "mj": 0,
+   "trouve": true,
+   "mj": 1,
    "buts": 0,
    "passes": 0,
    "points": 0,
@@ -452,8 +481,8 @@
   {
    "joueur": "David Waschnig",
    "pays": "AUT",
-   "trouve": false,
-   "mj": 0,
+   "trouve": true,
+   "mj": 1,
    "buts": 0,
    "passes": 0,
    "points": 0,
@@ -494,20 +523,6 @@
    ]
   },
   {
-   "joueur": "Leon Kolarik",
-   "pays": "AUT",
-   "trouve": false,
-   "mj": 0,
-   "buts": 0,
-   "passes": 0,
-   "points": 0,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Bravo"
-   ]
-  },
-  {
    "joueur": "Linus Rörth",
    "pays": "DEN",
    "trouve": false,
@@ -533,20 +548,6 @@
    "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
-   ]
-  },
-  {
-   "joueur": "Mykola Kosarev",
-   "pays": "UKR",
-   "trouve": false,
-   "mj": 0,
-   "buts": 0,
-   "passes": 0,
-   "points": 0,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Charlie"
    ]
   },
   {
