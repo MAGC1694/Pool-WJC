@@ -5,7 +5,7 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-06T13:38:21+00:00",
+ "mis_a_jour": "2026-12-06T15:17:21+00:00",
  "sources": {
   "joueurs": {
    "statut": "aucune",
@@ -15,7 +15,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-06T14:38:21.803441+01:00"
+   "donnees_du": "2026-12-06T16:17:21.855729+01:00"
   }
  },
  "bareme": {
@@ -249,11 +249,11 @@
    "equipe": {
     "code": "AUT",
     "nom": "Autriche",
-    "mj": 0,
+    "mj": 1,
     "W": 0,
     "OTW": 0,
     "OTL": 0,
-    "L": 0,
+    "L": 1,
     "points": 0,
     "statut": "actif"
    },
@@ -342,16 +342,16 @@
  ],
  "equipes": [
   {
-   "code": "AUT",
-   "nom": "Autriche",
-   "mj": 0,
-   "W": 0,
+   "code": "UKR",
+   "nom": "Ukraine",
+   "mj": 1,
+   "W": 1,
    "OTW": 0,
    "OTL": 0,
    "L": 0,
-   "bp": 0,
-   "bc": 0,
-   "points": 0,
+   "bp": 2,
+   "bc": 1,
+   "points": 3,
    "statut": "actif"
   },
   {
@@ -407,15 +407,15 @@
    "statut": "actif"
   },
   {
-   "code": "UKR",
-   "nom": "Ukraine",
-   "mj": 0,
+   "code": "AUT",
+   "nom": "Autriche",
+   "mj": 1,
    "W": 0,
    "OTW": 0,
    "OTL": 0,
-   "L": 0,
-   "bp": 0,
-   "bc": 0,
+   "L": 1,
+   "bp": 1,
+   "bc": 2,
    "points": 0,
    "statut": "actif"
   }
@@ -564,7 +564,7 @@
    ]
   }
  ],
- "matchs_joues": 0,
+ "matchs_joues": 1,
  "matchs_total": 9,
  "horaire": [
   {
@@ -575,10 +575,10 @@
    "equipe2": "AUT",
    "nom1": "Ukraine",
    "nom2": "Autriche",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false
+   "buts1": 2,
+   "buts2": 1,
+   "decision": "REG",
+   "joue": true
   },
   {
    "ronde": "preliminaire",
