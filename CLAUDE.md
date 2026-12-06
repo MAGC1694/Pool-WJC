@@ -84,3 +84,21 @@ Quand je dis « Revue roadmap » :
 - Données de l'administrateur pendant le tournoi : une seule feuille Google (IDEE-001), sans GitHub.
 - Site : site/ (index.html, style.css, app.js) publié par .github/workflows/mise-a-jour.yml toutes les
   heures pendant le tournoi ; ?admin dans l'adresse affiche les avertissements.
+
+# 9. Types de session (mot d'ouverture de l'administrateur → ce que Claude fait)
+Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1694/Pool-WJC », suivi d'un de ces mots.
+- « Feuilles de match » (+ PDF du Game Summary IIHF joints) :
+  1. Lire data/…/manuel/feuilles_traitees.csv : ne jamais compter deux fois un match déjà inscrit.
+  2. Ouvrir chaque PDF en image (le texte du PDF est encodé), relever buts et passes de TOUS les joueurs qui ont
+     un point, plus les joueurs repêchés qui ont joué (mj).
+  3. Ajouter aux TOTAUX CUMULÉS de data/…/manuel/stats_joueurs.csv (« Prénom Nom (PAYS) », nom identique au choix
+     du participant), ajouter une ligne à feuilles_traitees.csv, commit « chore(data): … » directement sur main
+     (données, pas de code : pas d'aperçu requis).
+  4. Résumer : tableau des buts, points des joueurs repêchés, classement.
+  Test de Budapest : data/test/manuel/ ; vrai pool : data/manuel/.
+- « Idée : … » → fiche au Roadmap + 2 à 4 questions (section 3). Aucun code.
+- « On travaille sur IDEE-00X » → branche, aperçu, attendre « OK », publier (section 6).
+- « Bogue : … » → fiche de type correction, puis même chemin qu'une idée (aperçu, « OK »).
+- « Blessé : Prénom Nom (PAYS) » ou « Remplacement : A → B pour <participant> à partir du <date> » →
+  mise à jour de config/remplacements.json (données : publication directe, puis confirmation).
+- « Release » → section 2. « Revue roadmap » → section 4.
