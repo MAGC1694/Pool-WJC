@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-07T00:01:37.087380+01:00",
+ "recupere_le": "2026-12-07T00:41:03.798688+01:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -24,8 +24,8 @@
    "ronde": "preliminaire",
    "equipe1": "SLO",
    "equipe2": "KAZ",
-   "buts1": null,
-   "buts2": null,
+   "buts1": 5,
+   "buts2": 7,
    "decision": "REG",
    "debut": "2026-12-06T19:30"
   },

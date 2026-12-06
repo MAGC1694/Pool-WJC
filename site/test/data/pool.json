@@ -5,20 +5,22 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-06T23:01:37+00:00",
+ "mis_a_jour": "2026-12-06T23:41:03+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 23,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "SLO-KAZ"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-07T00:01:37.087762+01:00"
+   "donnees_du": "2026-12-07T00:41:03.799036+01:00"
   }
  },
  "bareme": {
@@ -30,6 +32,84 @@
   "L": 0
  },
  "classement": [
+  {
+   "participant": "Testeur Bravo",
+   "points": 4,
+   "pts_joueurs": 1,
+   "buts": 0,
+   "passes": 1,
+   "pts_equipe": 3,
+   "meilleur": {
+    "joueur": "Leon Kolarik",
+    "pays": "AUT",
+    "points": 1
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Mads Kongsbak Klyvø",
+     "pays": "DEN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 1,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Leon Kolarik",
+     "pays": "AUT",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 1,
+     "points": 1,
+     "mj": 1,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Artem Chaika",
+     "pays": "UKR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 1,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "KAZ",
+    "nom": "Kazakhstan",
+    "mj": 1,
+    "W": 1,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 3,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": false,
+   "departage": null
+  },
   {
    "participant": "Testeur Alpha",
    "points": 3,
@@ -104,86 +184,8 @@
     "points": 3,
     "statut": "actif"
    },
-   "rang": 1,
-   "egalite": false,
-   "departage": null
-  },
-  {
-   "participant": "Testeur Bravo",
-   "points": 1,
-   "pts_joueurs": 1,
-   "buts": 0,
-   "passes": 1,
-   "pts_equipe": 0,
-   "meilleur": {
-    "joueur": "Leon Kolarik",
-    "pays": "AUT",
-    "points": 1
-   },
-   "actifs": 4,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Mads Kongsbak Klyvø",
-     "pays": "DEN",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "Leon Kolarik",
-     "pays": "AUT",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 1,
-     "points": 1,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Artem Chaika",
-     "pays": "UKR",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "KAZ",
-    "nom": "Kazakhstan",
-    "mj": 0,
-    "W": 0,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 0,
-    "points": 0,
-    "statut": "actif"
-   },
    "rang": 2,
-   "egalite": true,
+   "egalite": false,
    "departage": null
   },
   {
@@ -260,7 +262,7 @@
     "points": 0,
     "statut": "actif"
    },
-   "rang": 2,
+   "rang": 3,
    "egalite": true,
    "departage": null
   },
@@ -338,7 +340,7 @@
     "points": 0,
     "statut": "actif"
    },
-   "rang": 2,
+   "rang": 3,
    "egalite": true,
    "departage": null
   }
@@ -358,6 +360,19 @@
    "statut": "actif"
   },
   {
+   "code": "KAZ",
+   "nom": "Kazakhstan",
+   "mj": 1,
+   "W": 1,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 7,
+   "bc": 5,
+   "points": 3,
+   "statut": "actif"
+  },
+  {
    "code": "UKR",
    "nom": "Ukraine",
    "mj": 1,
@@ -371,32 +386,6 @@
    "statut": "actif"
   },
   {
-   "code": "KAZ",
-   "nom": "Kazakhstan",
-   "mj": 0,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 0,
-   "bc": 0,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
-   "code": "SLO",
-   "nom": "Slovénie",
-   "mj": 0,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 0,
-   "bc": 0,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
    "code": "AUT",
    "nom": "Autriche",
    "mj": 1,
@@ -406,6 +395,19 @@
    "L": 1,
    "bp": 1,
    "bc": 2,
+   "points": 0,
+   "statut": "actif"
+  },
+  {
+   "code": "SLO",
+   "nom": "Slovénie",
+   "mj": 1,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 1,
+   "bp": 5,
+   "bc": 7,
    "points": 0,
    "statut": "actif"
   },
@@ -567,7 +569,7 @@
    ]
   }
  ],
- "matchs_joues": 2,
+ "matchs_joues": 3,
  "matchs_total": 9,
  "horaire": [
   {
@@ -774,10 +776,10 @@
    "equipe2": "KAZ",
    "nom1": "Slovénie",
    "nom2": "Kazakhstan",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 5,
+   "buts2": 7,
+   "decision": "REG",
+   "joue": true,
    "sommaire": null
   },
   {
