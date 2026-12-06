@@ -2,6 +2,23 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.2.0",
+      "date": "2026-12-06",
+      "nouveautes": [
+        "Touchez un résultat dans l'onglet Horaire pour voir le sommaire du match : buts, passes et minute",
+        "Les joueurs repêchés dans le pool sont en rouge dans le sommaire",
+        "La colonne « Meilleur pointeur » reste vide tant qu'aucun joueur n'a de point"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Sommaire de chaque match terminé dans l'onglet Horaire : chaque but avec la période, la minute, le buteur et les passeurs, d'après la feuille de match officielle. Les joueurs repêchés sont mis en évidence."
+        ],
+        "Corrigé": [
+          "La colonne « Meilleur pointeur » et la tuile « Meilleur repêché » affichent un tiret tant qu'aucun joueur n'a de point, au lieu d'un joueur à 0 point."
+        ]
+      }
+    },
+    {
       "version": "1.1.0",
       "date": "2026-12-06",
       "nouveautes": [

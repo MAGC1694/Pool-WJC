@@ -10,7 +10,7 @@
   // IDEE-008 : pas de badge tant qu'une équipe est en lice ; seulement Éliminé, médailles et Blessé
   const STATUTS = { elimine: "Éliminé", or: "Or", argent: "Argent", bronze: "Bronze" };
 
-  const etat = { donnees: null, tri: { cle: "rang", sens: 1 }, ouverts: new Set(), filtre: "" };
+  const etat = { donnees: null, tri: { cle: "rang", sens: 1 }, ouverts: new Set(), filtre: "", sommaires: new Set() };
   const $ = (s, el = document) => el.querySelector(s);
 
   // Échappement HTML : les noms viennent d'un formulaire, on ne leur fait pas confiance
@@ -88,7 +88,8 @@
     const meneur = c[0];
     const coMeneurs = c.filter((x) => x.rang === 1).length;
     const enLice = d.equipes.filter((e) => e.statut === "actif").length;
-    const top = (d.joueurs_repeches || [])[0];
+    // IDEE-013 : pas de « meilleur » tant qu'aucun joueur n'a de point
+    const top = (d.joueurs_repeches || []).find((j) => j.points > 0);
     $("#tuiles").innerHTML = [
       ["tuile--meneur", "Meneur", meneur ? esc(meneur.participant) : "—",
         meneur ? `${meneur.points} pts${coMeneurs > 1 ? ` · égalité à ${coMeneurs}` : ""}` : ""],
@@ -152,7 +153,7 @@
         <td class="num chiffre opt">${p.buts}</td>
         <td class="num chiffre opt">${p.passes}</td>
         <td class="equipe opt">${equipe}</td>
-        <td class="meilleur">${esc(p.meilleur.joueur)} <small>${p.meilleur.points} pts</small></td>
+        <td class="meilleur">${p.meilleur.points > 0 ? `${esc(p.meilleur.joueur)} <small>${p.meilleur.points} pts</small>` : '<span class="vide-tiret">—</span>'}</td>
         <td><span class="chevron">›</span></td>
       </tr>
       ${ouvert ? `<tr class="ligne-detail"><td colspan="8">${detail(p)}</td></tr>` : ""}`;
@@ -234,18 +235,52 @@
         : st === "direct" ? '<span class="badge badge--direct">En direct</span>'
         : st === "attente" ? '<span class="horaire__attente">Résultat à venir</span>' : '<span class="horaire__vs">contre</span>';
       const gagnant = (code) => st === "termine" && ((m.buts1 > m.buts2) === (code === m.equipe1)) ? " gagnant" : "";
-      return `<div class="match match--${st}">
+      const cle = `${m.ronde}|${m.equipe1}|${m.equipe2}`;
+      const ouvert = st === "termine" && etat.sommaires.has(cle);
+      const attributs = st === "termine"
+        ? ` data-sommaire="${esc(cle)}" tabindex="0" role="button" aria-expanded="${ouvert}" title="Voir le sommaire du match"` : "";
+      return `<div class="match match--${st}${st === "termine" ? " match--cliquable" : ""}${ouvert ? " ouvert" : ""}"${attributs}>
         <span class="match__heure">${heure}</span>
         <span class="match__ronde">${esc(m.ronde_nom)}</span>
         <span class="match__equipe match__equipe--1${gagnant(m.equipe1)}">${esc(m.nom1)}${code(m.equipe1)}</span>
         <span class="match__centre">${centre}</span>
         <span class="match__equipe match__equipe--2${gagnant(m.equipe2)}">${code(m.equipe2)}${esc(m.nom2)}</span>
-      </div>`;
+      </div>${ouvert ? sommaire(m) : ""}`;
     };
     $("#horaire").innerHTML = groupes.length ? groupes.map((g) => `
       <h3 class="horaire__jour">${esc(g.jour)}</h3>
       <div class="horaire__groupe">${g.matchs.map(ligne).join("")}</div>`).join("")
       : '<p class="vide">L\'horaire n\'est pas encore disponible.</p>';
+  }
+
+  // IDEE-012 : sommaire d'un match (buts relevés sur la feuille de match officielle)
+  const TYPES_BUT = { PP1: "avantage num.", PP2: "avantage num. (5 c. 3)", SH1: "inf. num.", SH2: "inf. num.",
+    EN: "filet désert", PS: "tir de pénalité", GWS: "but gagnant (t.b.)" };
+  function periode(temps) {
+    const [mn, sec] = (temps || "").split(":").map(Number);
+    if (Number.isNaN(mn)) return { libelle: "", horloge: temps || "" };
+    const p = Math.min(Math.floor(mn / 20) + 1, 4);
+    const reste = mn - (p - 1) * 20;
+    const libelle = p === 4 ? "Prol." : `${p}${p === 1 ? "re" : "e"}`;
+    return { libelle, horloge: `${reste}:${String(sec || 0).padStart(2, "0")}` };
+  }
+  function sommaire(m) {
+    if (!m.sommaire || !m.sommaire.length) {
+      return '<div class="sommaire"><p class="sommaire__vide">Sommaire à venir : la feuille de match n\'a pas encore été traitée.</p></div>';
+    }
+    const joueur = (j) => j ? `<span class="${j.repeche ? "repeche" : ""}">${esc(j.nom)}</span>` : "";
+    const lignes = m.sommaire.map((b) => {
+      const t = periode(b.temps);
+      const passes = b.passes.length ? `<span class="but__passes">Passes : ${b.passes.map(joueur).join(", ")}</span>` : '<span class="but__passes">Sans passe</span>';
+      const type = TYPES_BUT[b.type] ? `<span class="but__type">${TYPES_BUT[b.type]}</span>` : "";
+      return `<li class="but">
+        <span class="but__temps"><b>${t.libelle}</b> ${esc(t.horloge)}</span>
+        ${code(b.equipe)}
+        <span class="but__detail"><span class="but__buteur">${joueur(b.buteur)}</span>${type}${passes}</span>
+      </li>`;
+    }).join("");
+    return `<div class="sommaire"><ol class="sommaire__liste">${lignes}</ol>
+      <p class="sommaire__legende"><span class="repeche">En rouge</span> : joueurs repêchés dans le pool.</p></div>`;
   }
 
   function rendrePied(d) {
@@ -269,6 +304,8 @@
     }
     const tr = ev.target.closest(".ligne-participant");
     if (tr) basculer(tr.dataset.p);
+    const match = ev.target.closest("[data-sommaire]");
+    if (match) basculerSommaire(match.dataset.sommaire);
     const onglet = ev.target.closest("[data-onglet]");
     if (onglet) {
       document.querySelectorAll("[data-onglet]").forEach((b) => b.setAttribute("aria-selected", b === onglet));
@@ -278,7 +315,13 @@
   document.addEventListener("keydown", (ev) => {
     const tr = ev.target.closest?.(".ligne-participant");
     if (tr && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); basculer(tr.dataset.p); }
+    const match = ev.target.closest?.("[data-sommaire]");
+    if (match && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); basculerSommaire(match.dataset.sommaire); }
   });
+  function basculerSommaire(cle) {
+    etat.sommaires.has(cle) ? etat.sommaires.delete(cle) : etat.sommaires.add(cle);
+    rendreHoraire(etat.donnees);
+  }
   function basculer(nom) {
     etat.ouverts.has(nom) ? etat.ouverts.delete(nom) : etat.ouverts.add(nom);
     rendreClassement();

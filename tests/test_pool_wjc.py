@@ -239,3 +239,20 @@ def test_horaire_en_utc():
                         P.Match("demi", "DEN", "KAZ", 3, 2, "OT", debut="2026-12-11T16:00")])
     assert h[0]["debut"] == "2026-12-06T11:30+00:00" and h[0]["joue"] is False and h[0]["decision"] is None
     assert h[1]["ronde_nom"] == "Demi-finale" and h[1]["decision"] == "OT" and h[1]["nom1"] == "Danemark"
+
+
+def test_sommaire_match(tmp_path):
+    """IDEE-012 : les buts de buts.csv sont rattachés au bon match, triés par temps, repêchés marqués."""
+    (tmp_path / "manuel").mkdir()
+    (tmp_path / "manuel" / "buts.csv").write_text(
+        "ronde,equipe1,equipe2,temps,equipe,type,buteur,passe1,passe2\n"
+        "preliminaire,AUT,UKR,51:39,UKR,EQ,Arsenii Vorotieliak (UKR),Mykola Kosarev (UKR),\n"
+        "preliminaire,UKR,AUT,09:36,AUT,EQ,Paul Sintschnig (AUT),Leon Kolarik (AUT),\n", encoding="utf-8")
+    cfg = {"tournoi": {"fuseau": "Europe/Budapest"}, "dossier_manuel": "manuel", "_racine": tmp_path}
+    h = P.horaire(cfg, [P.Match("preliminaire", "UKR", "AUT", 2, 1, debut="2026-12-06T12:30"),
+                        P.Match("preliminaire", "HUN", "DEN", 1, 4, debut="2026-12-06T16:00")],
+                  repeches={"kolarik leon|AUT"})
+    s = h[0]["sommaire"]
+    assert [b["temps"] for b in s] == ["09:36", "51:39"]
+    assert s[0]["passes"][0]["repeche"] is True and s[0]["buteur"]["repeche"] is False
+    assert h[1]["sommaire"] is None   # feuille pas encore traitée → « Sommaire à venir »
