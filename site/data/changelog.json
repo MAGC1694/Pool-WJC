@@ -1,104 +1,121 @@
 {
-  "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
-  "versions": [
-    {
-      "version": "1.3.1",
-      "date": "2026-12-06",
-      "nouveautes": [
-        "Onglets Équipes et Joueurs plus lisibles sur téléphone : le badge « En direct » n'est plus coupé"
-      ],
-      "sections": {
-        "Corrigé": [
-          "Sur téléphone, le badge « En direct » était coupé dans les onglets Équipes et Joueurs : badges plus compacts, colonnes MJ et Choisi masquées sur petit écran.",
-          "Les points des onglets Équipes et Joueurs utilisent la même police que les autres chiffres."
-        ]
-      }
-    },
-    {
-      "version": "1.3.0",
-      "date": "2026-12-06",
-      "nouveautes": [
-        "Nouveau look « télé sportive » : bandeaux rouges, rangs en pastilles or, argent et bronze",
-        "Bandeau des scores du jour en haut de la page, touchez-le pour ouvrir l'Horaire",
-        "Sur téléphone : barre d'onglets en bas de l'écran, les 4 onglets toujours visibles",
-        "Sur téléphone : sous chaque participant, ses choix en direct ou son meilleur pointeur"
-      ],
-      "sections": {
-        "Modifié": [
-          "Habillage « télé sportive » : bandeaux rouges sur les tableaux, rangs en pastilles aux couleurs des médailles, chiffres plus gros.",
-          "Bandeau des scores du jour (en direct, finals et prochains matchs) sous l'en-tête ; un toucher ouvre l'onglet Horaire.",
-          "Sur téléphone : onglets dans une barre fixe en bas de l'écran ; tuiles du résumé et détails techniques masqués pour gagner de la place ; une ligne sous chaque participant indique ses choix en direct ou son meilleur pointeur."
-        ]
-      }
-    },
-    {
-      "version": "1.2.0",
-      "date": "2026-12-06",
-      "nouveautes": [
-        "Touchez un résultat dans l'onglet Horaire pour voir le sommaire du match : buts, passes et minute",
-        "Les joueurs repêchés dans le pool sont en rouge dans le sommaire",
-        "La colonne « Meilleur pointeur » reste vide tant qu'aucun joueur n'a de point"
-      ],
-      "sections": {
-        "Ajouté": [
-          "Sommaire de chaque match terminé dans l'onglet Horaire : chaque but avec la période, la minute, le buteur et les passeurs, d'après la feuille de match officielle. Les joueurs repêchés sont mis en évidence."
-        ],
-        "Corrigé": [
-          "La colonne « Meilleur pointeur » et la tuile « Meilleur repêché » affichent un tiret tant qu'aucun joueur n'a de point, au lieu d'un joueur à 0 point."
-        ]
-      }
-    },
-    {
-      "version": "1.1.0",
-      "date": "2026-12-06",
-      "nouveautes": [
-        "Nouvel onglet Horaire : tous les matchs, à votre heure, avec les scores",
-        "« En direct » pendant les matchs, sur les joueurs, les équipes et les participants concernés",
-        "Étiquette « Blessé » sur les joueurs blessés ; le badge « En lice » disparaît",
-        "Les nouveautés de chaque version, en cliquant sur le numéro de version en bas de page",
-        "Résultats affichés plus tôt après la fin d'un match"
-      ],
-      "sections": {
-        "Ajouté": [
-          "Les nouveautés de chaque version sont visibles en cliquant sur le numéro de version en bas de la page.",
-          "Nouvel onglet Horaire : tous les matchs par jour, à votre heure locale, avec les scores.",
-          "Indicateur « En direct » pendant les matchs : sur le match, sur les joueurs et l'équipe concernés, et à côté des participants qui ont un choix en train de jouer (au plus 2 h 45 après le début).",
-          "Étiquette « Blessé » sur un joueur blessé."
-        ],
-        "Modifié": [
-          "Le badge « En lice » disparaît : seuls « Éliminé » et les médailles restent.",
-          "Les avertissements techniques ne sont plus visibles des participants."
-        ],
-        "Corrigé": [
-          "Après une mise à jour, le site pouvait afficher une ancienne version (par exemple un onglet Horaire vide).",
-          "Les résultats s'affichent plus tôt après la fin d'un match, et le site se met à jour aux 20 minutes pendant le tournoi."
-        ]
-      }
-    },
-    {
-      "version": "1.0.0",
-      "date": "2026-12-05",
-      "nouveautes": [
-        "Classement en direct, mis à jour toutes les heures pendant le tournoi",
-        "Détail de chaque participant : points de chaque joueur et de l'équipe choisie",
-        "Badges En lice, Éliminé et médailles pour chaque joueur et chaque équipe",
-        "Joueur blessé ou retranché : remplacement sans perdre les points déjà obtenus",
-        "Thème aux couleurs du tournoi, lisible sur téléphone"
-      ],
-      "sections": {
-        "Ajouté": [
-          "Classement général triable : rang, participant, points, buts, passes, équipe choisie et meilleur pointeur.",
-          "Podium or, argent et bronze pour les trois premiers.",
-          "Détail dépliable de chaque participant : buts, passes et points de chaque joueur, fiche de l'équipe choisie.",
-          "Badges « En lice », « Éliminé », Or, Argent et Bronze pour chaque joueur et chaque équipe.",
-          "Onglets Équipes (fiches W, OTW, OTL, L) et Joueurs repêchés.",
-          "Bris d'égalité : 1) buts des joueurs choisis, 2) points de l'équipe, 3) meilleur pointeur.",
-          "Remplacement d'un joueur blessé ou retranché : le joueur remplacé garde ses points déjà obtenus.",
-          "Mise à jour automatique toutes les heures pendant le tournoi, avec l'heure de la dernière mise à jour.",
-          "Résultats des matchs lus automatiquement ; un score n'est compté que 3 heures après le début du match.",
-          "Thème foncé aux couleurs du tournoi avec le logo officiel ; affichage adapté au téléphone."
-        ]
-      }
-    }
-  ]
+ "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
+ "versions": [
+  {
+   "version": "1.4.0",
+   "date": "2026-12-06",
+   "nouveautes": [
+    "Le voyant « Stats joueurs » passe au vert « à jour » quand les feuilles de match de tous les matchs terminés sont entrées",
+    "Il passe au jaune « en attente (N feuilles de match) » quand un match est terminé mais que sa feuille n'est pas encore entrée",
+    "Un jaune de quelques heures après un match, ou jusqu'au lendemain pour un match de soirée, est normal"
+   ],
+   "sections": {
+    "Ajouté": [
+     "Nouvel état « en attente » du voyant Stats joueurs, avec le nombre de feuilles de match qui manquent (IDEE-016)."
+    ],
+    "Modifié": [
+     "Le voyant Stats joueurs n'affiche plus « saisie manuelle » : il indique « à jour » dès que toutes les feuilles des matchs terminés sont entrées."
+    ]
+   }
+  },
+  {
+   "version": "1.3.1",
+   "date": "2026-12-06",
+   "nouveautes": [
+    "Onglets Équipes et Joueurs plus lisibles sur téléphone : le badge « En direct » n'est plus coupé"
+   ],
+   "sections": {
+    "Corrigé": [
+     "Sur téléphone, le badge « En direct » était coupé dans les onglets Équipes et Joueurs : badges plus compacts, colonnes MJ et Choisi masquées sur petit écran.",
+     "Les points des onglets Équipes et Joueurs utilisent la même police que les autres chiffres."
+    ]
+   }
+  },
+  {
+   "version": "1.3.0",
+   "date": "2026-12-06",
+   "nouveautes": [
+    "Nouveau look « télé sportive » : bandeaux rouges, rangs en pastilles or, argent et bronze",
+    "Bandeau des scores du jour en haut de la page, touchez-le pour ouvrir l'Horaire",
+    "Sur téléphone : barre d'onglets en bas de l'écran, les 4 onglets toujours visibles",
+    "Sur téléphone : sous chaque participant, ses choix en direct ou son meilleur pointeur"
+   ],
+   "sections": {
+    "Modifié": [
+     "Habillage « télé sportive » : bandeaux rouges sur les tableaux, rangs en pastilles aux couleurs des médailles, chiffres plus gros.",
+     "Bandeau des scores du jour (en direct, finals et prochains matchs) sous l'en-tête ; un toucher ouvre l'onglet Horaire.",
+     "Sur téléphone : onglets dans une barre fixe en bas de l'écran ; tuiles du résumé et détails techniques masqués pour gagner de la place ; une ligne sous chaque participant indique ses choix en direct ou son meilleur pointeur."
+    ]
+   }
+  },
+  {
+   "version": "1.2.0",
+   "date": "2026-12-06",
+   "nouveautes": [
+    "Touchez un résultat dans l'onglet Horaire pour voir le sommaire du match : buts, passes et minute",
+    "Les joueurs repêchés dans le pool sont en rouge dans le sommaire",
+    "La colonne « Meilleur pointeur » reste vide tant qu'aucun joueur n'a de point"
+   ],
+   "sections": {
+    "Ajouté": [
+     "Sommaire de chaque match terminé dans l'onglet Horaire : chaque but avec la période, la minute, le buteur et les passeurs, d'après la feuille de match officielle. Les joueurs repêchés sont mis en évidence."
+    ],
+    "Corrigé": [
+     "La colonne « Meilleur pointeur » et la tuile « Meilleur repêché » affichent un tiret tant qu'aucun joueur n'a de point, au lieu d'un joueur à 0 point."
+    ]
+   }
+  },
+  {
+   "version": "1.1.0",
+   "date": "2026-12-06",
+   "nouveautes": [
+    "Nouvel onglet Horaire : tous les matchs, à votre heure, avec les scores",
+    "« En direct » pendant les matchs, sur les joueurs, les équipes et les participants concernés",
+    "Étiquette « Blessé » sur les joueurs blessés ; le badge « En lice » disparaît",
+    "Les nouveautés de chaque version, en cliquant sur le numéro de version en bas de page",
+    "Résultats affichés plus tôt après la fin d'un match"
+   ],
+   "sections": {
+    "Ajouté": [
+     "Les nouveautés de chaque version sont visibles en cliquant sur le numéro de version en bas de la page.",
+     "Nouvel onglet Horaire : tous les matchs par jour, à votre heure locale, avec les scores.",
+     "Indicateur « En direct » pendant les matchs : sur le match, sur les joueurs et l'équipe concernés, et à côté des participants qui ont un choix en train de jouer (au plus 2 h 45 après le début).",
+     "Étiquette « Blessé » sur un joueur blessé."
+    ],
+    "Modifié": [
+     "Le badge « En lice » disparaît : seuls « Éliminé » et les médailles restent.",
+     "Les avertissements techniques ne sont plus visibles des participants."
+    ],
+    "Corrigé": [
+     "Après une mise à jour, le site pouvait afficher une ancienne version (par exemple un onglet Horaire vide).",
+     "Les résultats s'affichent plus tôt après la fin d'un match, et le site se met à jour aux 20 minutes pendant le tournoi."
+    ]
+   }
+  },
+  {
+   "version": "1.0.0",
+   "date": "2026-12-05",
+   "nouveautes": [
+    "Classement en direct, mis à jour toutes les heures pendant le tournoi",
+    "Détail de chaque participant : points de chaque joueur et de l'équipe choisie",
+    "Badges En lice, Éliminé et médailles pour chaque joueur et chaque équipe",
+    "Joueur blessé ou retranché : remplacement sans perdre les points déjà obtenus",
+    "Thème aux couleurs du tournoi, lisible sur téléphone"
+   ],
+   "sections": {
+    "Ajouté": [
+     "Classement général triable : rang, participant, points, buts, passes, équipe choisie et meilleur pointeur.",
+     "Podium or, argent et bronze pour les trois premiers.",
+     "Détail dépliable de chaque participant : buts, passes et points de chaque joueur, fiche de l'équipe choisie.",
+     "Badges « En lice », « Éliminé », Or, Argent et Bronze pour chaque joueur et chaque équipe.",
+     "Onglets Équipes (fiches W, OTW, OTL, L) et Joueurs repêchés.",
+     "Bris d'égalité : 1) buts des joueurs choisis, 2) points de l'équipe, 3) meilleur pointeur.",
+     "Remplacement d'un joueur blessé ou retranché : le joueur remplacé garde ses points déjà obtenus.",
+     "Mise à jour automatique toutes les heures pendant le tournoi, avec l'heure de la dernière mise à jour.",
+     "Résultats des matchs lus automatiquement ; un score n'est compté que 3 heures après le début du match.",
+     "Thème foncé aux couleurs du tournoi avec le logo officiel ; affichage adapté au téléphone."
+    ]
+   }
+  }
+ ]
 }
