@@ -329,3 +329,29 @@ h1 {
   .match__equipe .code { display: none; }
   .score { font-size: 19px; }
 }
+
+/* ── IDEE-012 : sommaire du match ── */
+.match--cliquable { cursor: pointer; }
+.match--cliquable:hover { background: rgba(206, 32, 46, .07); }
+.match--cliquable .match__centre::after { content: " ›"; color: var(--doux); display: inline-block; transition: transform .15s; }
+.match--cliquable.ouvert { background: rgba(206, 32, 46, .10); }
+.match--cliquable.ouvert .match__centre::after { transform: rotate(90deg); color: var(--corail); }
+.sommaire { background: var(--panneau-2); border-bottom: 1px solid var(--ligne); padding: 10px 14px 12px 84px; }
+.sommaire__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.but { display: grid; grid-template-columns: 82px auto minmax(0, 1fr); gap: 8px; align-items: baseline; font-size: 14px; }
+.but .code { margin-left: 0; }
+.but__temps { font-family: var(--chiffres); font-size: 15px; color: var(--doux); white-space: nowrap; }
+.but__temps b { color: var(--texte); font-weight: 700; }
+.but__buteur { font-weight: 600; }
+.but__type { margin-left: 6px; font-size: 11px; color: var(--doux); text-transform: uppercase; letter-spacing: .06em; }
+.but__passes { display: block; font-size: 12px; color: var(--doux); }
+.repeche { color: var(--corail); font-weight: 700; }
+.sommaire__vide, .sommaire__legende { margin: 6px 0 0; color: var(--doux); font-size: 12px; }
+.sommaire__vide { margin: 0; }
+@media (max-width: 760px) {
+  .sommaire { padding: 10px; }
+  .but { grid-template-columns: 64px auto minmax(0, 1fr); font-size: 13px; }
+}
+
+/* ── IDEE-013 ── */
+.vide-tiret { color: var(--doux); }

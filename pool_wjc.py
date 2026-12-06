@@ -1067,18 +1067,59 @@ NOMS_RONDES = {"preliminaire": "Ronde préliminaire", "quart": "Quart de finale"
                "relegation": "Relégation", "autre": "Match"}
 
 
-def horaire(cfg: dict, matchs: list[Match]) -> list[dict]:
+def lire_buts(cfg: dict) -> dict[str, list[dict]]:
+    """IDEE-012 : buts relevés sur les feuilles de match (data/…/manuel/buts.csv), regroupés par match.
+    Colonnes : ronde,equipe1,equipe2,temps (horloge du match, ex. 33:31),equipe,type (EQ, PP1, SH1, EN…),
+    buteur,passe1,passe2 — joueurs au format « Prénom Nom (PAYS) »."""
+    if "dossier_manuel" not in cfg:
+        return {}
+    f = chemin_projet(cfg, cfg["dossier_manuel"]) / "buts.csv"
+    if not f.exists():
+        return {}
+    par_match: dict[str, list[dict]] = {}
+    for l in _lignes_csv(f.read_text(encoding="utf-8-sig")):
+        e1, e2 = code_pays(l.get("equipe1")), code_pays(l.get("equipe2"))
+        if not e1 or not e2 or not l.get("buteur"):
+            continue
+        ronde = normaliser(l.get("ronde") or "preliminaire").replace(" ", "_") or "preliminaire"
+        cle = Match(ronde, e1, e2).cle()
+        joueurs = []
+        for champ in ("buteur", "passe1", "passe2"):
+            p = parser_joueur(l.get(champ))
+            joueurs.append({"nom": p[0], "pays": p[1]} if p else None)
+        par_match.setdefault(cle, []).append({
+            "temps": l.get("temps", ""), "equipe": code_pays(l.get("equipe")), "type": (l.get("type") or "").upper(),
+            "buteur": joueurs[0], "passes": [j for j in joueurs[1:] if j]})
+    for buts in par_match.values():
+        buts.sort(key=lambda b: tuple(int(x) for x in re.findall(r"\d+", b["temps"])[:2]) or (999,))
+    return par_match
+
+
+def horaire(cfg: dict, matchs: list[Match], repeches: set[str] | None = None) -> list[dict]:
     """Liste des matchs pour l'onglet Horaire (IDEE-007), triée par heure de début.
     L'heure est convertie en UTC : le navigateur l'affiche dans le fuseau du visiteur et
     en déduit l'indicateur « En direct »."""
     fuseau = ZoneInfo(cfg["tournoi"]["fuseau"])
+    sommaires = lire_buts(cfg)
+    repeches = repeches or set()
+
+    def marquer(j):  # joueur repêché par au moins un participant → mis en évidence
+        if j:
+            j["repeche"] = " ".join(sorted(normaliser(j["nom"]).split())) + f"|{j['pays']}" in repeches
+        return j
     res = []
     for m in matchs:
+        buts = sommaires.get(m.cle())
+        for b in buts or []:
+            marquer(b["buteur"])
+            for p in b["passes"]:
+                marquer(p)
         debut = (datetime.fromisoformat(m.debut).replace(tzinfo=fuseau).astimezone(timezone.utc)
                  .isoformat(timespec="minutes")) if m.debut else None
         res.append({"ronde": m.ronde, "ronde_nom": NOMS_RONDES.get(m.ronde, "Match"), "debut": debut,
                     "equipe1": m.equipe1, "equipe2": m.equipe2, "nom1": nom_pays(m.equipe1), "nom2": nom_pays(m.equipe2),
-                    "buts1": m.buts1, "buts2": m.buts2, "decision": m.decision if m.joue else None, "joue": m.joue})
+                    "buts1": m.buts1, "buts2": m.buts2, "decision": m.decision if m.joue else None, "joue": m.joue,
+                    "sommaire": buts})
     return sorted(res, key=lambda x: (x["debut"] or "9999", x["equipe1"]))
 
 
@@ -1124,7 +1165,8 @@ def main(argv: list[str] | None = None) -> int:
         historique.enregistrer(index)
 
     resultat = calculer(cfg, participants, index, matchs, historique, avert)
-    resultat["horaire"] = horaire(cfg, matchs)
+    repeches = {" ".join(sorted(normaliser(j["joueur"]).split())) + f"|{j['pays']}" for j in resultat["joueurs_repeches"]}
+    resultat["horaire"] = horaire(cfg, matchs, repeches)
     sortie = {
         "version": (RACINE / "VERSION").read_text(encoding="utf-8").strip() if (RACINE / "VERSION").exists() else "",
         "tournoi": {k: cfg["tournoi"][k] for k in ("nom", "date_debut", "date_fin")},

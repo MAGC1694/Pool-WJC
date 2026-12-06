@@ -92,6 +92,9 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
   1. Lire data/…/manuel/feuilles_traitees.csv : ne jamais compter deux fois un match déjà inscrit.
   2. Ouvrir chaque PDF en image (le texte du PDF est encodé), relever buts et passes de TOUS les joueurs qui ont
      un point, plus les joueurs repêchés qui ont joué (mj).
+  2b. Relever aussi chaque but dans data/…/manuel/buts.csv (ronde,equipe1,equipe2,temps,equipe,type,buteur,passe1,passe2 ;
+      equipe1/equipe2 comme dans l'horaire, temps = horloge du match « 33:31 », type = colonne Type de la feuille) :
+      c'est le sommaire affiché en touchant le résultat dans l'onglet Horaire (IDEE-012).
   3. Ajouter aux TOTAUX CUMULÉS de data/…/manuel/stats_joueurs.csv (« Prénom Nom (PAYS) », nom identique au choix
      du participant), ajouter une ligne à feuilles_traitees.csv, commit « chore(data): … » directement sur main
      (données, pas de code : pas d'aperçu requis).
