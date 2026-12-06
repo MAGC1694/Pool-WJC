@@ -687,6 +687,29 @@ def obtenir_joueurs(cfg: dict, session, hors_ligne: bool, etat: dict, avert: lis
     return index
 
 
+def feuilles_manquantes(cfg: dict, matchs: list[Match]) -> list[str]:
+    """IDEE-016 : matchs terminés dont la feuille de match n'est pas encore dans feuilles_traitees.csv.
+    La colonne « match » est libre (« Match 1 UKR-AUT ») : on y cherche la paire de codes, dans un ordre ou l'autre.
+    Une même paire peut se jouer deux fois (préliminaire puis élimination) : on compte les feuilles par paire."""
+    if "dossier_manuel" not in cfg:
+        return []
+    f = chemin_projet(cfg, cfg["dossier_manuel"]) / "feuilles_traitees.csv"
+    traitees: dict[frozenset, int] = {}
+    if f.exists():
+        for l in _lignes_csv(f.read_text(encoding="utf-8-sig")):
+            codes = re.search(r"\b([A-Za-z]{3})\s*[-–]\s*([A-Za-z]{3})\b", l.get("match") or "")
+            if codes:
+                paire = frozenset(normaliser_code(c) or c.upper() for c in codes.groups())
+                traitees[paire] = traitees.get(paire, 0) + 1
+    manquants, vus = [], {}
+    for m in sorted((m for m in matchs if m.joue), key=lambda m: m.debut or ""):
+        paire = frozenset((m.equipe1, m.equipe2))
+        vus[paire] = vus.get(paire, 0) + 1
+        if vus[paire] > traitees.get(paire, 0):
+            manquants.append(f"{m.equipe1}-{m.equipe2}")
+    return manquants
+
+
 def obtenir_matchs(cfg: dict, session, hors_ligne: bool, etat: dict, avert: list) -> list[Match]:
     matchs = []
     if not hors_ligne:
@@ -1159,6 +1182,11 @@ def main(argv: list[str] | None = None) -> int:
     participants = lire_selections(cfg, avert)
     index = obtenir_joueurs(cfg, session, args.hors_ligne, etat, avert)
     matchs = obtenir_matchs(cfg, session, args.hors_ligne, etat, avert)
+    # IDEE-016 (plan A) : sans source automatique, le voyant suit les feuilles de match entrées
+    if etat.get("joueurs", {}).get("statut") != "ok":
+        manquants = feuilles_manquantes(cfg, matchs)
+        etat["joueurs"].update(statut="attente" if manquants else "ok", source="Feuilles de match",
+                               manquantes=len(manquants), matchs_manquants=manquants)
 
     historique = Historique(cfg)
     if index and maintenant(cfg).date() >= date.fromisoformat(cfg["tournoi"]["date_debut"]):
