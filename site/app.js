@@ -78,16 +78,38 @@
     maj.title = new Date(d.mis_a_jour).toLocaleString("fr-CA", { dateStyle: "full", timeStyle: "short" });
     maj.classList.toggle("vieille", Date.now() - new Date(d.mis_a_jour) > 3 * 3600 * 1000);
     const libelle = { ok: "à jour", cache: "en cache", manuel: "saisie manuelle", aucune: "aucune donnée" };
-    $("#sources").innerHTML = Object.entries(d.sources || {}).map(([nom, s]) => {
+    // IDEE-023 : « Résultats » en attente tant qu'un match terminé (plus de 2 h 45 après le début) n'a pas de score
+    const enAttente = (d.horaire || []).filter((m) => statutMatch(m) === "attente");
+    const sources = { ...(d.sources || {}) };
+    if (sources.matchs) {
+      sources.matchs = enAttente.length
+        ? { ...sources.matchs, statut: "attente", matchs_attente: enAttente.map((m) => `${m.equipe1}–${m.equipe2}`) }
+        : { ...sources.matchs, statut: sources.matchs.statut === "manuel" ? "ok" : sources.matchs.statut };
+    }
+    // Un match terminé sans score n'a forcément pas encore sa feuille de match : les stats ne sont pas à jour
+    if (sources.joueurs && enAttente.length) {
+      const manquants = [...(sources.joueurs.matchs_manquants || []), ...enAttente.map((m) => `${m.equipe1}–${m.equipe2}`)];
+      sources.joueurs = { ...sources.joueurs, statut: "attente",
+        manquantes: (sources.joueurs.statut === "attente" ? sources.joueurs.manquantes || 0 : 0) + enAttente.length,
+        matchs_manquants: manquants };
+    }
+    // Ordre : Résultats, puis Stats joueurs
+    const ordre = Object.entries(sources).sort(([a], [b]) => (a === "matchs" ? -1 : b === "matchs" ? 1 : 0));
+    $("#sources").innerHTML = ordre.map(([nom, s]) => {
       const quand = s.donnees_du ? ` — données ${tempsEcoule(s.donnees_du)}` : "";
       // IDEE-016 : jaune « en attente » tant qu'une feuille de match d'un match terminé n'est pas entrée
       const n = s.manquantes || 0;
       let texte = libelle[s.statut] || esc(s.statut);
-      if (s.statut === "attente") {
+      if (s.statut === "attente" && nom === "matchs") {
+        texte = `en attente (${s.matchs_attente.map(esc).join(", ")})`;
+      } else if (s.statut === "attente") {
         texte = `en attente (${n} feuille${n > 1 ? "s" : ""} de match)`;
         if (VUE_ADMIN && s.matchs_manquants?.length) texte += ` · manque : ${s.matchs_manquants.map(esc).join(", ")}`;
       }
-      return `<span class="puce-source ${esc(s.statut)}" title="${esc(s.source)}${esc(quand)}">${nom === "joueurs" ? "Stats joueurs" : "Résultats"} : ${texte}</span>`;
+      const nomCourt = nom === "joueurs" ? "Stats" : "Résultats";
+      const nomLong = nom === "joueurs" ? "Stats joueurs" : "Résultats";
+      // IDEE-022 : version courte sur téléphone (pastille + nom), détail en touchant la zone
+      return `<span class="puce-source ${esc(s.statut)}" title="${esc(s.source)}${esc(quand)}"><span class="court">${nomCourt}</span><span class="long">${nomLong} : ${texte}</span></span>`;
     }).join(" ");
   }
 
@@ -127,7 +149,7 @@
       const st = statutMatch(m);
       const etiquette = st === "direct" ? '<em class="tk__direct">En direct</em>'
         : st === "termine" ? `<em>Final${m.decision === "OT" ? " · prol." : m.decision === "SO" ? " · t.b." : ""}</em>`
-        : st === "attente" ? "<em>Fin du match</em>"
+        : st === "attente" ? '<em class="tk__attente">Résultat en attente</em>'
         : `<em>${m.debut ? new Date(m.debut).toLocaleString("fr-CA", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "À venir"}</em>`;
       const score = (b) => (st === "termine" ? b : "");
       const gagne = (b1, b2) => (st === "termine" && b1 > b2 ? " tk__gagne" : "");
@@ -273,7 +295,7 @@
       const suffixe = m.decision === "OT" ? " (prol.)" : m.decision === "SO" ? " (t.b.)" : "";
       const centre = st === "termine" ? `<span class="score">${m.buts1} – ${m.buts2}</span><span class="score__suffixe">${suffixe}</span>`
         : st === "direct" ? '<span class="badge badge--direct">En direct</span>'
-        : st === "attente" ? '<span class="horaire__attente">Résultat à venir</span>' : '<span class="horaire__vs">contre</span>';
+        : st === "attente" ? '<span class="horaire__attente">Résultat en attente</span>' : '<span class="horaire__vs">contre</span>';
       const gagnant = (code) => st === "termine" && ((m.buts1 > m.buts2) === (code === m.equipe1)) ? " gagnant" : "";
       const cle = `${m.ronde}|${m.equipe1}|${m.equipe2}`;
       const ouvert = st === "termine" && etat.sommaires.has(cle);
@@ -371,6 +393,8 @@
     etat.ouverts.has(nom) ? etat.ouverts.delete(nom) : etat.ouverts.add(nom);
     rendreClassement();
   }
+  // IDEE-022 : sur téléphone, toucher les voyants affiche leur détail
+  $("#sources").addEventListener("click", () => $("#sources").classList.toggle("deplie"));
   $("#recherche").addEventListener("input", (ev) => { etat.filtre = ev.target.value; rendreClassement(); });
   $("#tout-deplier").addEventListener("click", (ev) => {
     const tous = etat.donnees.classement.map((p) => p.participant);

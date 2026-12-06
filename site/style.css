@@ -431,7 +431,7 @@ h1 { letter-spacing: .005em; }
 .rang { white-space: nowrap; width: 64px; }
 .rang .egal { margin-left: 3px; vertical-align: top; }
 @media (max-width: 760px) {
-  #sources { display: none; }
+  #sources { display: flex; gap: 6px; flex-wrap: wrap; cursor: pointer; }
   .rang { width: 46px; }
   .rang .egal { display: none; }
 }
@@ -448,4 +448,16 @@ h1 { letter-spacing: .005em; }
   #table-equipes .code { display: none; }
   #table-equipes td, #table-equipes th { padding-left: 5px; padding-right: 5px; }
   #table-equipes td:first-child, #table-equipes th:first-child { padding-left: 10px; }
+}
+
+/* ── IDEE-022 / 023 : voyants compacts sur téléphone, « Résultat en attente » en jaune ── */
+.puce-source .court { display: none; }
+.tk__attente { color: #ffb547 !important; }
+.horaire__attente { color: #ffb547; font-weight: 600; }
+.match--attente { box-shadow: inset 4px 0 0 #e39a1c; }
+@media (max-width: 760px) {
+  .entete__etat { gap: 6px; }
+  .puce-maj, .puce-source { font-size: 12px; padding: 4px 9px; }
+  #sources:not(.deplie) .puce-source .court { display: inline; }
+  #sources:not(.deplie) .puce-source .long { display: none; }
 }
