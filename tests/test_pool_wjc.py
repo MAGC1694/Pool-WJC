@@ -256,3 +256,20 @@ def test_sommaire_match(tmp_path):
     assert [b["temps"] for b in s] == ["09:36", "51:39"]
     assert s[0]["passes"][0]["repeche"] is True and s[0]["buteur"]["repeche"] is False
     assert h[1]["sommaire"] is None   # feuille pas encore traitée → « Sommaire à venir »
+
+
+def test_feuilles_manquantes(tmp_path):
+    """IDEE-016 : un match terminé sans feuille traitée est « en attente »."""
+    cfg = {"dossier_manuel": "manuel", "_racine": tmp_path}
+    matchs = [P.Match("preliminaire", "UKR", "AUT", 2, 1, debut="2026-12-06T12:00"),
+              P.Match("preliminaire", "HUN", "DEN", 1, 4, debut="2026-12-06T15:30"),
+              P.Match("preliminaire", "KAZ", "SLO", debut="2026-12-07T12:00"),           # pas encore joué
+              P.Match("relegation", "DEN", "HUN", 3, 2, debut="2026-12-11T12:00")]       # même paire, 2e match
+    assert P.feuilles_manquantes(cfg, matchs) == ["UKR-AUT", "HUN-DEN", "DEN-HUN"]      # aucun fichier
+    (tmp_path / "manuel").mkdir()
+    (tmp_path / "manuel" / "feuilles_traitees.csv").write_text(
+        "match,date,score,fichier,traite_le\n"
+        "Match 1 UKR-AUT,2026-12-06,2-1 (REG),a.pdf,2026-12-06\n"
+        "Match 2 DEN-HUN,2026-12-06,1-4 (REG),b.pdf,2026-12-06\n", encoding="utf-8")
+    assert P.feuilles_manquantes(cfg, matchs) == ["DEN-HUN"]                            # ordre inversé accepté
+    assert P.feuilles_manquantes(cfg, matchs[:3]) == []

@@ -81,7 +81,7 @@ h1 {
   content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--vert);
   box-shadow: 0 0 0 3px rgba(63, 208, 147, .18);
 }
-.puce-source.cache::before, .puce-source.manuel::before { background: #e39a1c; box-shadow: 0 0 0 3px rgba(227, 154, 28, .18); }
+.puce-source.cache::before, .puce-source.manuel::before, .puce-source.attente::before { background: #e39a1c; box-shadow: 0 0 0 3px rgba(227, 154, 28, .18); }
 .puce-source.aucune::before { background: var(--rouge); box-shadow: 0 0 0 3px rgba(206, 32, 46, .15); }
 .puce-maj.vieille::before { background: #e39a1c; }
 

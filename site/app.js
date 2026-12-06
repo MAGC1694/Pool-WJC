@@ -80,7 +80,14 @@
     const libelle = { ok: "à jour", cache: "en cache", manuel: "saisie manuelle", aucune: "aucune donnée" };
     $("#sources").innerHTML = Object.entries(d.sources || {}).map(([nom, s]) => {
       const quand = s.donnees_du ? ` — données ${tempsEcoule(s.donnees_du)}` : "";
-      return `<span class="puce-source ${esc(s.statut)}" title="${esc(s.source)}${esc(quand)}">${nom === "joueurs" ? "Stats joueurs" : "Résultats"} : ${libelle[s.statut] || esc(s.statut)}</span>`;
+      // IDEE-016 : jaune « en attente » tant qu'une feuille de match d'un match terminé n'est pas entrée
+      const n = s.manquantes || 0;
+      let texte = libelle[s.statut] || esc(s.statut);
+      if (s.statut === "attente") {
+        texte = `en attente (${n} feuille${n > 1 ? "s" : ""} de match)`;
+        if (VUE_ADMIN && s.matchs_manquants?.length) texte += ` · manque : ${s.matchs_manquants.map(esc).join(", ")}`;
+      }
+      return `<span class="puce-source ${esc(s.statut)}" title="${esc(s.source)}${esc(quand)}">${nom === "joueurs" ? "Stats joueurs" : "Résultats"} : ${texte}</span>`;
     }).join(" ");
   }
 
