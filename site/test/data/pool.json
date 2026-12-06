@@ -5,7 +5,7 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-06T17:44:46+00:00",
+ "mis_a_jour": "2026-12-06T18:00:04+00:00",
  "sources": {
   "joueurs": {
    "statut": "manuel",
@@ -16,7 +16,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-06T18:44:46.654137+01:00"
+   "donnees_du": "2026-12-06T19:00:04.563065+01:00"
   }
  },
  "bareme": {
@@ -28,6 +28,84 @@
   "L": 0
  },
  "classement": [
+  {
+   "participant": "Testeur Alpha",
+   "points": 3,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 3,
+   "meilleur": {
+    "joueur": "Alisher Sarkenov",
+    "pays": "KAZ",
+    "points": 0
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Alisher Sarkenov",
+     "pays": "KAZ",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "David Waschnig",
+     "pays": "AUT",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 1,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Domán Szongoth",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "DEN",
+    "nom": "Danemark",
+    "mj": 1,
+    "W": 1,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 3,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": false,
+   "departage": null
+  },
   {
    "participant": "Testeur Bravo",
    "points": 1,
@@ -102,7 +180,7 @@
     "points": 0,
     "statut": "actif"
    },
-   "rang": 1,
+   "rang": 2,
    "egalite": true,
    "departage": null
   },
@@ -180,85 +258,7 @@
     "points": 0,
     "statut": "actif"
    },
-   "rang": 1,
-   "egalite": true,
-   "departage": null
-  },
-  {
-   "participant": "Testeur Alpha",
-   "points": 0,
-   "pts_joueurs": 0,
-   "buts": 0,
-   "passes": 0,
-   "pts_equipe": 0,
-   "meilleur": {
-    "joueur": "Alisher Sarkenov",
-    "pays": "KAZ",
-    "points": 0
-   },
-   "actifs": 4,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Alisher Sarkenov",
-     "pays": "KAZ",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "David Waschnig",
-     "pays": "AUT",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Domán Szongoth",
-     "pays": "HUN",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "DEN",
-    "nom": "Danemark",
-    "mj": 0,
-    "W": 0,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 0,
-    "points": 0,
-    "statut": "actif"
-   },
-   "rang": 3,
+   "rang": 2,
    "egalite": true,
    "departage": null
   },
@@ -328,20 +328,33 @@
    "equipe": {
     "code": "HUN",
     "nom": "Hongrie",
-    "mj": 0,
+    "mj": 1,
     "W": 0,
     "OTW": 0,
     "OTL": 0,
-    "L": 0,
+    "L": 1,
     "points": 0,
     "statut": "actif"
    },
-   "rang": 3,
-   "egalite": true,
+   "rang": 4,
+   "egalite": false,
    "departage": null
   }
  ],
  "equipes": [
+  {
+   "code": "DEN",
+   "nom": "Danemark",
+   "mj": 1,
+   "W": 1,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 4,
+   "bc": 1,
+   "points": 3,
+   "statut": "actif"
+  },
   {
    "code": "UKR",
    "nom": "Ukraine",
@@ -353,32 +366,6 @@
    "bp": 2,
    "bc": 1,
    "points": 3,
-   "statut": "actif"
-  },
-  {
-   "code": "DEN",
-   "nom": "Danemark",
-   "mj": 0,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 0,
-   "bc": 0,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
-   "code": "HUN",
-   "nom": "Hongrie",
-   "mj": 0,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 0,
-   "bc": 0,
-   "points": 0,
    "statut": "actif"
   },
   {
@@ -417,6 +404,19 @@
    "L": 1,
    "bp": 1,
    "bc": 2,
+   "points": 0,
+   "statut": "actif"
+  },
+  {
+   "code": "HUN",
+   "nom": "Hongrie",
+   "mj": 1,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 1,
+   "bp": 1,
+   "bc": 4,
    "points": 0,
    "statut": "actif"
   }
@@ -565,7 +565,7 @@
    ]
   }
  ],
- "matchs_joues": 1,
+ "matchs_joues": 2,
  "matchs_total": 9,
  "horaire": [
   {
@@ -589,10 +589,10 @@
    "equipe2": "DEN",
    "nom1": "Hongrie",
    "nom2": "Danemark",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false
+   "buts1": 1,
+   "buts2": 4,
+   "decision": "REG",
+   "joue": true
   },
   {
    "ronde": "preliminaire",
