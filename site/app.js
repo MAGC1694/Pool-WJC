@@ -86,6 +86,13 @@
         ? { ...sources.matchs, statut: "attente", matchs_attente: enAttente.map((m) => `${m.equipe1}–${m.equipe2}`) }
         : { ...sources.matchs, statut: sources.matchs.statut === "manuel" ? "ok" : sources.matchs.statut };
     }
+    // Un match terminé sans score n'a forcément pas encore sa feuille de match : les stats ne sont pas à jour
+    if (sources.joueurs && enAttente.length) {
+      const manquants = [...(sources.joueurs.matchs_manquants || []), ...enAttente.map((m) => `${m.equipe1}–${m.equipe2}`)];
+      sources.joueurs = { ...sources.joueurs, statut: "attente",
+        manquantes: (sources.joueurs.statut === "attente" ? sources.joueurs.manquantes || 0 : 0) + enAttente.length,
+        matchs_manquants: manquants };
+    }
     // Ordre : Résultats, puis Stats joueurs
     const ordre = Object.entries(sources).sort(([a], [b]) => (a === "matchs" ? -1 : b === "matchs" ? 1 : 0));
     $("#sources").innerHTML = ordre.map(([nom, s]) => {
