@@ -51,7 +51,7 @@
     "delai_secondes": 25,
     "tentatives": 4,
     "min_joueurs_valides": 60,
-    "delai_resultat_heures": 3,
+    "delai_resultat_heures": 2.75,
     "feuille_stats_csv": "",
     "feuille_resultats_csv": ""
   },

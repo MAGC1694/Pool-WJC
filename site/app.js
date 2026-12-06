@@ -16,14 +16,15 @@
   // Échappement HTML : les noms viennent d'un formulaire, on ne leur fait pas confiance
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const DUREE_DIRECT_MIN = 150; // un match dure environ 2 h 30
+  // Aligné sur delai_resultat_heures (2 h 45) : « En direct » jusqu'à ce que le score puisse être compté
+  const DUREE_DIRECT_MIN = 165;
   const badge = (s, blesse = false, direct = false) =>
     (direct ? '<span class="badge badge--direct">En direct</span> ' : "") +
     (blesse ? '<span class="badge badge--blesse">Blessé</span> ' : "") +
     (STATUTS[s] ? `<span class="badge badge--${esc(s)}">${STATUTS[s]}</span>` : "");
   const badges = (s, blesse, direct) => `<span class="badges">${badge(s, blesse, direct)}</span>`;
 
-  // IDEE-007 : un match est « en direct » de son heure de début jusqu'à son score final (au plus 2 h 30)
+  // IDEE-007 : un match est « en direct » de son heure de début jusqu'à son score final (au plus 2 h 45)
   function statutMatch(m, maintenant = Date.now()) {
     if (m.joue) return "termine";
     if (!m.debut) return "a_venir";

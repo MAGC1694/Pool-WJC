@@ -6,10 +6,11 @@ name: Mise à jour du pool WJC
 on:
   schedule:
     # Heures en UTC. Le tournoi va du 26 décembre au 5 janvier (derniers matchs ~05:00 UTC le 6).
-    - cron: "7 * 26-31 12 *"
-    - cron: "7 * 1-6 1 *"
+    # IDEE-011 : aux 20 minutes pendant le tournoi (dépôt public : minutes GitHub Actions gratuites)
+    - cron: "7,27,47 * 26-31 12 *"
+    - cron: "7,27,47 * 1-6 1 *"
     # TEST Division I A à Budapest (6 au 12 décembre) — à retirer après le test
-    - cron: "37 * 6-13 12 *"
+    - cron: "17,37,57 * 6-13 12 *"
   workflow_dispatch:
   push:
     branches: [main]

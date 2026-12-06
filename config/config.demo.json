@@ -49,7 +49,8 @@
     "contact": "admin-du-pool@example.com",
     "delai_secondes": 25,
     "tentatives": 4,
-    "min_joueurs_valides": 60
+    "min_joueurs_valides": 60,
+    "delai_resultat_heures": 2.75
   },
   "alias_joueurs": {},
   "statut_equipes_force": {}
