@@ -355,3 +355,83 @@ h1 {
 
 /* ── IDEE-013 ── */
 .vide-tiret { color: var(--doux); }
+
+/* ═════════ IDEE-014 : habillage « télé sportive » (option A) ═════════ */
+:root { --noir-tele: #07090c; }
+body { background:
+  radial-gradient(900px 420px at 100% -5%, rgba(206, 32, 46, .14), transparent 60%), var(--noir-tele); }
+h1 { letter-spacing: .005em; }
+
+/* Bandeau des scores */
+.ticker { display: flex; gap: 8px; overflow-x: auto; padding: 12px max(16px, calc((100vw - 1120px) / 2 + 16px)) 4px;
+  scrollbar-width: none; }
+.ticker::-webkit-scrollbar { display: none; }
+.tk { flex: none; display: grid; grid-template-columns: auto auto; gap: 1px 14px; align-items: center; text-align: left;
+  background: #12161c; border: 1px solid #232a33; border-radius: 9px; padding: 7px 11px; color: #fff; cursor: pointer;
+  font-family: var(--chiffres); font-size: 16px; font-weight: 700; min-width: 104px; }
+.tk:hover { border-color: #3a434f; }
+.tk em { grid-column: 1 / -1; font-style: normal; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #8b929c; font-weight: 700; }
+.tk__sc { text-align: right; }
+.tk--termine .tk__eq:not(.tk__gagne), .tk--termine .tk__sc:not(.tk__gagne) { color: #8b929c; }
+.tk--direct { border-color: var(--rouge-vif); box-shadow: inset 3px 0 0 var(--rouge-vif); }
+.tk__direct { color: #ff4d5e !important; display: inline-flex; align-items: center; gap: 5px; }
+.tk__direct::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ff4d5e; animation: pulsation 1.4s ease-in-out infinite; }
+
+/* Bandeaux rouges des tableaux */
+.table th { background: linear-gradient(90deg, var(--rouge) 0%, var(--vin) 100%); font-family: var(--chiffres);
+  font-size: 13px; font-weight: 800; letter-spacing: .14em; }
+.table-cadre, .horaire__groupe { background: #11151a; border-color: #1f252d; }
+.table td { border-bottom-color: #1f252d; }
+
+/* Rangs en pastilles */
+.rang { width: 56px; }
+.rang-pastille { display: inline-grid; place-items: center; min-width: 34px; height: 34px; border-radius: 7px;
+  background: #1c2129; color: var(--texte); font-family: var(--chiffres); font-weight: 800; font-size: 20px; }
+.podium-1 .rang-pastille { background: #f4c64e; color: #111; }
+.podium-2 .rang-pastille { background: #c9d0da; color: #111; }
+.podium-3 .rang-pastille { background: #d38c50; color: #111; }
+.ligne-participant[class*="podium-"] .rang { color: inherit; font-size: inherit; }
+.ligne-participant[class*="podium-"] td:first-child { box-shadow: none; }
+.ligne-participant[class*="podium-"] { background: transparent; }
+.ligne-participant[class*="podium-"]:hover, .ligne-participant[class*="podium-"].ouverte { background: rgba(206, 32, 46, .08); }
+.points { font-size: 26px; }
+.sous-ligne { display: none; }
+.point-direct { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--rouge-vif); margin-right: 5px; }
+
+/* Barre de navigation du bas (téléphone) */
+.nav-bas { display: none; }
+
+@media (max-width: 760px) {
+  body { padding-bottom: 76px; }
+  .entete { padding: 14px 16px 8px; gap: 10px; }
+  .entete__logo { height: 58px; padding: 4px 5px; border-radius: 9px; }
+  .entete__marque { gap: 12px; }
+  h1 { font-size: 22px; }
+  .entete__etat { width: 100%; }
+  .tuiles { display: none; }
+  .onglets { display: none; }
+  main { padding-top: 12px; }
+  .meilleur, th[data-tri="meilleur"] { display: none; }
+  .sous-ligne { display: block; font-size: 12px; color: #8b929c; margin-top: 1px; }
+  .pastille-direct { display: none; }
+  .nom { font-size: 16px; font-weight: 700; }
+  .rang { width: 48px; }
+  .nav-bas { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: rgba(13, 16, 21, .97); border-top: 1px solid #1f252d; padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+    backdrop-filter: blur(8px); }
+  .nav-bas button { background: none; border: 0; color: #7e8590; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font: 600 11px var(--corps); padding: 4px 0; cursor: pointer; }
+  .nav-bas svg { width: 23px; height: 23px; }
+  .nav-bas button[aria-selected="true"] { color: #fff; }
+  .nav-bas button[aria-selected="true"] svg { color: #ff4d5e; }
+}
+/* IDEE-014 : ajustements */
+.table thead tr { background: linear-gradient(90deg, var(--rouge) 0%, var(--vin) 100%); }
+.table th { background: transparent; }
+.rang { white-space: nowrap; width: 64px; }
+.rang .egal { margin-left: 3px; vertical-align: top; }
+@media (max-width: 760px) {
+  #sources { display: none; }
+  .rang { width: 46px; }
+  .rang .egal { display: none; }
+}
