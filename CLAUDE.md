@@ -80,9 +80,11 @@ Quand je dis « Revue roadmap » :
 # 8. Repères techniques
 - pool_wjc.py : tout le pipeline. config/config.json : réglages. Tests : python -m pytest -q.
 - Sources : résultats des matchs via l'API Wikipédia (fonctionne depuis GitHub) ; EliteProspects et
-  l'IIHF bloquent les serveurs de GitHub (403 / 429) : stats des joueurs saisies dans une feuille Google
-  publiée en CSV (sources.feuille_stats_csv).
-- Données de l'administrateur pendant le tournoi : une seule feuille Google (IDEE-001), sans GitHub.
+  l'IIHF bloquent les serveurs de GitHub (403 / 429) : stats des joueurs tirées des feuilles de match
+  (plan A, décidé le 2026-12-06), dans data/…/manuel/stats_joueurs.csv (session « Feuilles de match »).
+  Option automatique explorée jusqu'au bilan du 13 déc. (IDEE-003).
+- Données de l'administrateur pendant le tournoi : une seule feuille Google (IDEE-001), sans GitHub,
+  pour les blessés, les remplacements et les corrections de résultats (pas les stats).
 - Site : site/ (index.html, style.css, app.js) publié par .github/workflows/mise-a-jour.yml toutes les
   heures pendant le tournoi ; ?admin dans l'adresse affiche les avertissements.
 
