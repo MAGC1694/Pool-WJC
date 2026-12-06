@@ -28,6 +28,7 @@
     </div>
   </header>
   <div class="bande" aria-hidden="true"></div>
+  <div class="ticker" id="ticker" aria-label="Scores du jour"></div>
 
   <main>
     <section class="tuiles" id="tuiles" aria-label="Résumé"></section>
@@ -104,6 +105,13 @@
   </main>
 
   <footer class="pied" id="pied"></footer>
+
+  <nav class="nav-bas" aria-label="Navigation">
+    <button type="button" data-onglet="classement" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Classement</span></button>
+    <button type="button" data-onglet="equipes" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><span>Équipes</span></button>
+    <button type="button" data-onglet="joueurs" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Joueurs</span></button>
+    <button type="button" data-onglet="horaire" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Horaire</span></button>
+  </nav>
 
   <dialog class="nouveautes" id="nouveautes" aria-labelledby="titre-nouveautes">
     <div class="nouveautes__entete">

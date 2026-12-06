@@ -63,6 +63,7 @@
     document.title = `Pool — ${d.tournoi.nom}`;
     rendreEtat(d);
     rendreTuiles(d);
+    rendreTicker(d);
     rendreAvertissements(d);
     rendreClassement();
     rendreEquipes(d);
@@ -103,6 +104,34 @@
 
   // IDEE-009 : les avertissements ne s'affichent qu'en vue administrateur (adresse terminée par ?admin)
   const VUE_ADMIN = new URLSearchParams(location.search).has("admin");
+
+  // IDEE-014 : bandeau des scores du jour (style télé), cliquable vers l'onglet Horaire
+  function rendreTicker(d) {
+    const matchs = d.horaire || [];
+    const jourLocal = (iso) => new Date(iso).toLocaleDateString("fr-CA");
+    const aujourdhui = new Date().toLocaleDateString("fr-CA");
+    let choix = matchs.filter((m) => m.debut && jourLocal(m.debut) === aujourdhui);
+    if (!choix.length) {
+      const finis = matchs.filter((m) => m.joue).slice(-2);
+      const avenir = matchs.filter((m) => !m.joue && statutMatch(m) === "a_venir").slice(0, 3);
+      choix = [...finis, ...avenir];
+    }
+    $("#ticker").innerHTML = choix.map((m) => {
+      const st = statutMatch(m);
+      const etiquette = st === "direct" ? '<em class="tk__direct">En direct</em>'
+        : st === "termine" ? `<em>Final${m.decision === "OT" ? " · prol." : m.decision === "SO" ? " · t.b." : ""}</em>`
+        : st === "attente" ? "<em>Fin du match</em>"
+        : `<em>${m.debut ? new Date(m.debut).toLocaleString("fr-CA", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "À venir"}</em>`;
+      const score = (b) => (st === "termine" ? b : "");
+      const gagne = (b1, b2) => (st === "termine" && b1 > b2 ? " tk__gagne" : "");
+      return `<button type="button" class="tk tk--${st}" data-onglet="horaire" title="${esc(m.nom1)} contre ${esc(m.nom2)}">
+        ${etiquette}
+        <span class="tk__eq${gagne(m.buts1, m.buts2)}">${esc(m.equipe1)}</span><span class="tk__sc${gagne(m.buts1, m.buts2)}">${score(m.buts1)}</span>
+        <span class="tk__eq${gagne(m.buts2, m.buts1)}">${esc(m.equipe2)}</span><span class="tk__sc${gagne(m.buts2, m.buts1)}">${score(m.buts2)}</span>
+      </button>`;
+    }).join("");
+    $("#ticker").hidden = !choix.length;
+  }
 
   function rendreAvertissements(d) {
     const el = $("#avertissements");
@@ -145,10 +174,14 @@
       const nbDirect = p.choix.filter((c) => direct.has(c.pays)).length + (p.equipe && direct.has(p.equipe.code) ? 1 : 0);
       const pastille = nbDirect ? ` <span class="pastille-direct" title="${nbDirect} choix en train de jouer">En direct · ${nbDirect}</span>` : "";
       const equipe = p.equipe ? `${esc(p.equipe.nom)} <span class="pts-equipe">· ${p.pts_equipe} pts</span>` : "—";
+      // Sous-ligne affichée sur téléphone : choix en direct, sinon meilleur pointeur, sinon équipe
+      const sousLigne = nbDirect ? `<i class="point-direct"></i>${nbDirect} choix en direct`
+        : p.meilleur.points > 0 ? `${esc(p.meilleur.joueur)} · ${p.meilleur.points} pt${p.meilleur.points > 1 ? "s" : ""}`
+        : p.equipe ? `${esc(p.equipe.nom)} · ${p.pts_equipe} pt${p.pts_equipe > 1 ? "s" : ""}` : "";
       return `
       <tr class="ligne-participant${podium}${ouvert ? " ouverte" : ""}" data-p="${esc(p.participant)}" tabindex="0" aria-expanded="${ouvert}">
-        <td class="rang rang--${p.rang}">${p.rang}${p.egalite ? '<span class="egal" title="Égalité parfaite">É</span>' : ""}</td>
-        <td><span class="nom">${esc(p.participant)}</span>${pastille}${dep}</td>
+        <td class="rang rang--${p.rang}"><span class="rang-pastille">${p.rang}</span>${p.egalite ? '<span class="egal" title="Égalité parfaite">É</span>' : ""}</td>
+        <td><span class="nom">${esc(p.participant)}</span>${pastille}${dep}<span class="sous-ligne">${sousLigne}</span></td>
         <td class="num points">${p.points}</td>
         <td class="num chiffre opt">${p.buts}</td>
         <td class="num chiffre opt">${p.passes}</td>
@@ -308,8 +341,7 @@
     if (match) basculerSommaire(match.dataset.sommaire);
     const onglet = ev.target.closest("[data-onglet]");
     if (onglet) {
-      document.querySelectorAll("[data-onglet]").forEach((b) => b.setAttribute("aria-selected", b === onglet));
-      document.querySelectorAll(".panneau").forEach((p) => (p.hidden = p.id !== `panneau-${onglet.dataset.onglet}`));
+      ouvrirOnglet(onglet.dataset.onglet);
     }
   });
   document.addEventListener("keydown", (ev) => {
@@ -318,6 +350,12 @@
     const match = ev.target.closest?.("[data-sommaire]");
     if (match && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); basculerSommaire(match.dataset.sommaire); }
   });
+  // IDEE-014 : onglets du haut (ordinateur) et barre du bas (téléphone) restent synchronisés
+  function ouvrirOnglet(nom) {
+    document.querySelectorAll(".onglets [data-onglet], .nav-bas [data-onglet]").forEach((b) => b.setAttribute("aria-selected", b.dataset.onglet === nom));
+    document.querySelectorAll(".panneau").forEach((p) => (p.hidden = p.id !== `panneau-${nom}`));
+    if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
   function basculerSommaire(cle) {
     etat.sommaires.has(cle) ? etat.sommaires.delete(cle) : etat.sommaires.add(cle);
     rendreHoraire(etat.donnees);

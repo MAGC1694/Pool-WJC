@@ -2,6 +2,23 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.3.0",
+      "date": "2026-12-06",
+      "nouveautes": [
+        "Nouveau look « télé sportive » : bandeaux rouges, rangs en pastilles or, argent et bronze",
+        "Bandeau des scores du jour en haut de la page, touchez-le pour ouvrir l'Horaire",
+        "Sur téléphone : barre d'onglets en bas de l'écran, les 4 onglets toujours visibles",
+        "Sur téléphone : sous chaque participant, ses choix en direct ou son meilleur pointeur"
+      ],
+      "sections": {
+        "Modifié": [
+          "Habillage « télé sportive » : bandeaux rouges sur les tableaux, rangs en pastilles aux couleurs des médailles, chiffres plus gros.",
+          "Bandeau des scores du jour (en direct, finals et prochains matchs) sous l'en-tête ; un toucher ouvre l'onglet Horaire.",
+          "Sur téléphone : onglets dans une barre fixe en bas de l'écran ; tuiles du résumé et détails techniques masqués pour gagner de la place ; une ligne sous chaque participant indique ses choix en direct ou son meilleur pointeur."
+        ]
+      }
+    },
+    {
       "version": "1.2.0",
       "date": "2026-12-06",
       "nouveautes": [
