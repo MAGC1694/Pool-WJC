@@ -1,11 +1,11 @@
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "tournoi": {
   "nom": "Championnat mondial junior 2027 — Edmonton / Red Deer",
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-06T19:13:27+00:00",
+ "mis_a_jour": "2026-12-06T19:22:39+00:00",
  "sources": {
   "joueurs": {
    "statut": "aucune",
@@ -15,7 +15,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-06T13:13:27.215090-06:00"
+   "donnees_du": "2026-12-06T13:22:39.310859-06:00"
   }
  },
  "bareme": {
@@ -1990,7 +1990,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2003,7 +2004,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2016,7 +2018,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2029,7 +2032,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2042,7 +2046,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2055,7 +2060,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2068,7 +2074,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2081,7 +2088,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2094,7 +2102,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2107,7 +2116,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2120,7 +2130,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2133,7 +2144,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2146,7 +2158,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2159,7 +2172,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2172,7 +2186,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2185,7 +2200,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2198,7 +2214,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2211,7 +2228,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2224,7 +2242,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -2237,7 +2256,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   }
  ],
  "avertissements": [

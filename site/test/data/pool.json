@@ -1,11 +1,11 @@
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "tournoi": {
   "nom": "TEST — Mondial junior Division I A (Budapest)",
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-06T19:13:27+00:00",
+ "mis_a_jour": "2026-12-06T19:22:40+00:00",
  "sources": {
   "joueurs": {
    "statut": "manuel",
@@ -16,7 +16,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-06T20:13:27.992362+01:00"
+   "donnees_du": "2026-12-06T20:22:40.046960+01:00"
   }
  },
  "bareme": {
@@ -579,7 +579,75 @@
    "buts1": 2,
    "buts2": 1,
    "decision": "REG",
-   "joue": true
+   "joue": true,
+   "sommaire": [
+    {
+     "temps": "09:36",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Paul Sintschnig",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Leon Kolarik",
+       "pays": "AUT",
+       "repeche": true
+      },
+      {
+       "nom": "Maximilian Petritsch",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "33:31",
+     "equipe": "UKR",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Arsenii Vorotieliak",
+      "pays": "UKR",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Mykola Kosarev",
+       "pays": "UKR",
+       "repeche": true
+      },
+      {
+       "nom": "Viktor Melnychenko",
+       "pays": "UKR",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "51:39",
+     "equipe": "UKR",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Arsenii Vorotieliak",
+      "pays": "UKR",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Mykhailo Haponenko",
+       "pays": "UKR",
+       "repeche": false
+      },
+      {
+       "nom": "Volodymyr Naumenko",
+       "pays": "UKR",
+       "repeche": false
+      }
+     ]
+    }
+   ]
   },
   {
    "ronde": "preliminaire",
@@ -592,7 +660,109 @@
    "buts1": 1,
    "buts2": 4,
    "decision": "REG",
-   "joue": true
+   "joue": true,
+   "sommaire": [
+    {
+     "temps": "17:59",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Oliver Green",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Martinus Uggerhoj Schioldan",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "Ian Glinski",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "41:33",
+     "equipe": "DEN",
+     "type": "PP1",
+     "buteur": {
+      "nom": "William Bundgaard",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Oliver Larsen",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "44:32",
+     "equipe": "DEN",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Lucas Cilan",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Linus Rörth",
+       "pays": "DEN",
+       "repeche": true
+      },
+      {
+       "nom": "Martinus Uggerhoj Schioldan",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "56:26",
+     "equipe": "HUN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Levente Szenasi",
+      "pays": "HUN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Bendeguz Ven",
+       "pays": "HUN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "57:17",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "William Bundgaard",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Ian Glinski",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "Mikey Bergmann",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    }
+   ]
   },
   {
    "ronde": "preliminaire",
@@ -605,7 +775,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -618,7 +789,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -631,7 +803,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -644,7 +817,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -657,7 +831,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -670,7 +845,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   },
   {
    "ronde": "preliminaire",
@@ -683,7 +859,8 @@
    "buts1": null,
    "buts2": null,
    "decision": null,
-   "joue": false
+   "joue": false,
+   "sommaire": null
   }
  ],
  "avertissements": [
