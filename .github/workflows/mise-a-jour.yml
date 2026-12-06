@@ -80,6 +80,18 @@ jobs:
             git push
           fi
 
+      # Une étiquette git vX.Y.Z est créée automatiquement dès que le fichier VERSION change.
+      - name: Étiqueter la version
+        run: |
+          V="v$(cat VERSION)"
+          git fetch --tags --quiet
+          if ! git rev-parse -q --verify "refs/tags/$V" >/dev/null; then
+            git tag -a "$V" -m "Version ${V#v}" && git push origin "$V"
+          fi
+          if ! git rev-parse -q --verify "refs/tags/v1.0.0" >/dev/null; then
+            git tag -a v1.0.0 -m "Version 1.0.0" 649571c && git push origin v1.0.0 || true
+          fi
+
       # IDEE-010 : numéro unique dans l'adresse du script et du style à chaque publication,
       # pour que les navigateurs et le cache de GitHub ne servent jamais une vieille version.
       - name: Estampiller les fichiers du site

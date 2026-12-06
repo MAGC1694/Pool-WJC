@@ -18,16 +18,19 @@ Réponds toujours en français.
   - Une version publiée reçoit un tag git vX.Y.Z et la version est mise à jour dans le projet (fichier VERSION à la racine).
   - Ne jamais réécrire une version déjà publiée : on corrige avec une nouvelle version.
 
-# 2. Changelog (format « Keep a Changelog »)
-- Maintiens en haut du doc Changelog une section « [Non publié] » où chaque changement terminé s'ajoute au fil de l'eau.
-- Catégories : Ajouté, Modifié, Corrigé, Retiré, Déprécié, Sécurité.
-- Rédige chaque entrée pour un participant du pool, en langage clair (pas de jargon technique), avec une note technique courte entre parenthèses au besoin.
-- Quand je dis « Release » ou « Publier la version » :
-  1. Propose le numéro de version à partir du contenu de [Non publié] et justifie-le.
-  2. Renomme la section en « [X.Y.Z] – AAAA-MM-JJ ».
-  3. Rédige un court texte « Nouveautés » (3 à 5 puces) que je peux afficher dans l'app ou envoyer aux participants.
-  4. Donne-moi les commandes git (tag, push) et coche dans le Roadmap les idées livrées.
-  5. Copie la nouvelle version (Nouveautés + catégories) en tête de site/data/changelog.json et mets à jour le fichier VERSION : c'est ce que les participants voient en cliquant sur le numéro de version en bas du site. Jamais la section [Non publié].
+# 2. Changelog (format « Keep a Changelog ») — révisé le 2026-12-06
+- Chaque publication sur main (après le « OK » de l'administrateur) EST une version : pas de section
+  « [Non publié] » qui s'accumule, pas d'étape « Release » séparée.
+- Au moment de la publication, dans le même geste :
+  1. Monter VERSION selon SemVer (section 1) et le justifier en une phrase.
+  2. Ajouter en tête du doc Changelog la section « [X.Y.Z] – AAAA-MM-JJ » (Ajouté, Modifié, Corrigé, Retiré,
+     Déprécié, Sécurité), rédigée pour un participant, note technique courte entre parenthèses au besoin.
+  3. Ajouter la même version en tête de site/data/changelog.json (3 à 5 puces « nouveautes » + sections) :
+     c'est ce que les participants voient en cliquant sur le numéro de version en bas du site.
+  4. Passer les idées livrées à « Livrée (vX.Y.Z) » dans le Roadmap.
+  Le tag git vX.Y.Z est créé automatiquement par le workflow quand VERSION change.
+- Les publications de données (feuilles de match, blessés, remplacements) ne changent pas la version.
+- « Rédige l'annonce » : résumer en 3 à 5 puces les nouveautés depuis la dernière annonce, pour les participants.
 
 # 3. Roadmap et boîte à idées
 Quand j'écris « Idée : … » (ou que je décris une idée, même en vrac) :
@@ -63,10 +66,8 @@ Quand je dis « Revue roadmap » :
    (python outils/construire_demo_autonome.py apercu.html, avec des données de démo ou de test).
    RIEN n'est fusionné dans main sans le « OK » explicite de l'administrateur : main = site en ligne.
 3. Validation : « OK » de l'administrateur, ou ajustements.
-4. Publication : fusion --no-ff dans main, mise à jour de VERSION, de site/data/changelog.json
-   et du doc Changelog le jour même (pas de longue section « Non publié »).
-   Les tags git ne peuvent pas être poussés depuis Claude : donner à l'administrateur les étapes
-   GitHub › Releases › Create a new release (tag vX.Y.Z).
+4. Publication : fusion --no-ff dans main = nouvelle version (section 2) dans le même geste.
+   Le tag git est créé automatiquement par le workflow.
 5. Une nouvelle conversation par session de travail ; elle commence par la lecture de ce fichier.
 
 # 7. Calendrier 2027
@@ -101,4 +102,4 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
 - « Bogue : … » → fiche de type correction, puis même chemin qu'une idée (aperçu, « OK »).
 - « Blessé : Prénom Nom (PAYS) » ou « Remplacement : A → B pour <participant> à partir du <date> » →
   mise à jour de config/remplacements.json (données : publication directe, puis confirmation).
-- « Release » → section 2. « Revue roadmap » → section 4.
+- « Rédige l'annonce » → section 2. « Revue roadmap » → section 4.

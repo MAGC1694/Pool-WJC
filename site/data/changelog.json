@@ -1,6 +1,33 @@
 {
-  "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Mise à jour à chaque Release. Jamais de section Non publié ici.",
+  "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-06",
+      "nouveautes": [
+        "Nouvel onglet Horaire : tous les matchs, à votre heure, avec les scores",
+        "« En direct » pendant les matchs, sur les joueurs, les équipes et les participants concernés",
+        "Étiquette « Blessé » sur les joueurs blessés ; le badge « En lice » disparaît",
+        "Les nouveautés de chaque version, en cliquant sur le numéro de version en bas de page",
+        "Résultats affichés plus tôt après la fin d'un match"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Les nouveautés de chaque version sont visibles en cliquant sur le numéro de version en bas de la page.",
+          "Nouvel onglet Horaire : tous les matchs par jour, à votre heure locale, avec les scores.",
+          "Indicateur « En direct » pendant les matchs : sur le match, sur les joueurs et l'équipe concernés, et à côté des participants qui ont un choix en train de jouer (au plus 2 h 45 après le début).",
+          "Étiquette « Blessé » sur un joueur blessé."
+        ],
+        "Modifié": [
+          "Le badge « En lice » disparaît : seuls « Éliminé » et les médailles restent.",
+          "Les avertissements techniques ne sont plus visibles des participants."
+        ],
+        "Corrigé": [
+          "Après une mise à jour, le site pouvait afficher une ancienne version (par exemple un onglet Horaire vide).",
+          "Les résultats s'affichent plus tôt après la fin d'un match, et le site se met à jour aux 20 minutes pendant le tournoi."
+        ]
+      }
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-05",
