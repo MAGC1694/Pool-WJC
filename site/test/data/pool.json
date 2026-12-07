@@ -5,20 +5,20 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-07T19:02:28+00:00",
+ "mis_a_jour": "2026-12-07T19:46:35+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
    "source": "Feuilles de match",
    "donnees_du": null,
-   "corrections_manuelles": 49,
+   "corrections_manuelles": 58,
    "manquantes": 0,
    "matchs_manquants": []
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-07T20:02:28.904590+01:00"
+   "donnees_du": "2026-12-07T20:46:35.196570+01:00"
   }
  },
  "bareme": {
@@ -32,15 +32,15 @@
  "classement": [
   {
    "participant": "Testeur Bravo",
-   "points": 7,
-   "pts_joueurs": 1,
-   "buts": 0,
+   "points": 9,
+   "pts_joueurs": 3,
+   "buts": 2,
    "passes": 1,
    "pts_equipe": 6,
    "meilleur": {
-    "joueur": "Leon Kolarik",
-    "pays": "AUT",
-    "points": 1
+    "joueur": "Mads Kongsbak Klyvø",
+    "pays": "DEN",
+    "points": 2
    },
    "actifs": 4,
    "choix": [
@@ -50,10 +50,10 @@
      "pays": "DEN",
      "debut": null,
      "fin": null,
-     "buts": 0,
+     "buts": 2,
      "passes": 0,
-     "points": 0,
-     "mj": 1,
+     "points": 2,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -69,7 +69,7 @@
      "buts": 0,
      "passes": 1,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -147,7 +147,7 @@
      "buts": 0,
      "passes": 0,
      "points": 0,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -183,6 +183,84 @@
     "statut": "actif"
    },
    "rang": 2,
+   "egalite": false,
+   "departage": null
+  },
+  {
+   "participant": "Testeur Delta",
+   "points": 3,
+   "pts_joueurs": 3,
+   "buts": 1,
+   "passes": 2,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Linus Rörth",
+    "pays": "DEN",
+    "points": 3
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "David Waschnig",
+     "pays": "AUT",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Linus Rörth",
+     "pays": "DEN",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 2,
+     "points": 3,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Kamill Drexler",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 1,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "HUN",
+    "nom": "Hongrie",
+    "mj": 1,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 1,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 3,
    "egalite": false,
    "departage": null
   },
@@ -252,84 +330,6 @@
    "equipe": {
     "code": "AUT",
     "nom": "Autriche",
-    "mj": 1,
-    "W": 0,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 1,
-    "points": 0,
-    "statut": "actif"
-   },
-   "rang": 3,
-   "egalite": false,
-   "departage": null
-  },
-  {
-   "participant": "Testeur Delta",
-   "points": 1,
-   "pts_joueurs": 1,
-   "buts": 0,
-   "passes": 1,
-   "pts_equipe": 0,
-   "meilleur": {
-    "joueur": "Linus Rörth",
-    "pays": "DEN",
-    "points": 1
-   },
-   "actifs": 4,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "David Waschnig",
-     "pays": "AUT",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "Linus Rörth",
-     "pays": "DEN",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 1,
-     "points": 1,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Kamill Drexler",
-     "pays": "HUN",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "HUN",
-    "nom": "Hongrie",
     "mj": 1,
     "W": 0,
     "OTW": 0,
@@ -425,6 +425,20 @@
  ],
  "joueurs_repeches": [
   {
+   "joueur": "Linus Rörth",
+   "pays": "DEN",
+   "trouve": true,
+   "mj": 2,
+   "buts": 1,
+   "passes": 2,
+   "points": 3,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Delta"
+   ]
+  },
+  {
    "joueur": "Alisher Sarkenov",
    "pays": "KAZ",
    "trouve": true,
@@ -439,13 +453,13 @@
    ]
   },
   {
-   "joueur": "Leon Kolarik",
-   "pays": "AUT",
+   "joueur": "Mads Kongsbak Klyvø",
+   "pays": "DEN",
    "trouve": true,
-   "mj": 1,
-   "buts": 0,
-   "passes": 1,
-   "points": 1,
+   "mj": 2,
+   "buts": 2,
+   "passes": 0,
+   "points": 2,
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
@@ -453,17 +467,17 @@
    ]
   },
   {
-   "joueur": "Linus Rörth",
-   "pays": "DEN",
+   "joueur": "Leon Kolarik",
+   "pays": "AUT",
    "trouve": true,
-   "mj": 1,
+   "mj": 2,
    "buts": 0,
    "passes": 1,
    "points": 1,
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Testeur Delta"
+    "Testeur Bravo"
    ]
   },
   {
@@ -512,7 +526,7 @@
    "joueur": "David Waschnig",
    "pays": "AUT",
    "trouve": true,
-   "mj": 1,
+   "mj": 2,
    "buts": 0,
    "passes": 0,
    "points": 0,
@@ -550,20 +564,6 @@
    "blesse": false,
    "choisi_par": [
     "Testeur Delta"
-   ]
-  },
-  {
-   "joueur": "Mads Kongsbak Klyvø",
-   "pays": "DEN",
-   "trouve": true,
-   "mj": 1,
-   "buts": 0,
-   "passes": 0,
-   "points": 0,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Bravo"
    ]
   }
  ],
@@ -1123,7 +1123,190 @@
    "buts2": null,
    "decision": null,
    "joue": false,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "04:18",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Lucas Cilan",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Oliver Larsen",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "Andreas Kloeve",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "12:21",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Oliver Larsen",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Linus Rörth",
+       "pays": "DEN",
+       "repeche": true
+      },
+      {
+       "nom": "William Bundgaard",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "15:40",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Luca Fischer",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Maximilian Petritsch",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Kevin Mandl",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "27:07",
+     "equipe": "DEN",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Mads Kongsbak Klyvø",
+      "pays": "DEN",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Emil Jakobsen",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "Oliver Green",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "29:59",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Paul Oberhauser",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Leon Buzek",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Lukas Zach-Kiesling",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "32:43",
+     "equipe": "DEN",
+     "type": "SH1",
+     "buteur": {
+      "nom": "Linus Rörth",
+      "pays": "DEN",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Martinus Uggerhoj Schioldan",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "37:19",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Vitus Plank",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Luca Fischer",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Lennart Braun",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "52:03",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Mads Kongsbak Klyvø",
+      "pays": "DEN",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Oliver Green",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "Martinus Uggerhoj Schioldan",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "56:14",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Martinus Uggerhoj Schioldan",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": []
+    }
+   ]
   },
   {
    "ronde": "preliminaire",
