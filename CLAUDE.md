@@ -102,6 +102,24 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
      (données, pas de code : pas d'aperçu requis).
   4. Résumer : tableau des buts, points des joueurs repêchés, classement.
   Test de Budapest : data/test/manuel/ ; vrai pool : data/manuel/.
+- « Feuilles de match : va chercher toi-même les matchs terminés pas encore traités sur <lien du tournoi> »
+  (adoptée le 2026-12-07, à évaluer au bilan du 13 déc., IDEE-003). Requiert le Chrome de l'administrateur
+  ouvert avec l'extension Claude, et l'accès en écriture au dépôt (le redemander au besoin).
+  1. Page du tournoi : liens …/games/N-xxx-yyy. Garder les matchs « FULL TIME » absents de feuilles_traitees.csv ;
+     ignorer les matchs en cours.
+  2. Onglet Play by play (texte) = source principale : buteurs, passeurs, temps, noms complets.
+  3. Lien « Summary » de la page du match (stats.iihf.com/…_74_…pdf ; lire le lien, ne pas le deviner) :
+     ouvrir dans Chrome, contre-vérifier chaque but et relever la colonne Type (EQ, PP1, SH1, EN…).
+  4. Onglet Lineups : confirmer les joueurs repêchés qui ont joué sans point (mj).
+  5. Contrôles avant d'écrire : nombre de buts = score final ; total des passes = feuille ; noms des repêchés
+     identiques au choix du participant. Si une source ne concorde pas : NE RIEN ÉCRIRE pour ce match,
+     montrer l'écart à l'administrateur.
+  6. Puis étapes 2b à 4 de la procédure ci-dessus (buts.csv, stats_joueurs.csv, feuilles_traitees.csv,
+     tests, commit « chore(data): … » sur main, résumé).
+  Ne pas lancer de mise à jour manuelle du site après le push : le push déclenche déjà le workflow
+  (deux exécutions simultanées entrent en conflit). Si le site ne se met pas à jour, vérifier
+  githubstatus.com (pannes de GitHub Actions fréquentes ; les données restent en sécurité sur main).
+  Repli : si Chrome n'est pas disponible ou que la feuille ne s'ouvre pas, demander le PDF à l'administrateur.
 - « Idée : … » → fiche au Roadmap + 2 à 4 questions (section 3). Aucun code.
 - « On travaille sur IDEE-00X » → branche, aperçu, attendre « OK », publier (section 6).
 - « Bogue : … » → fiche de type correction, puis même chemin qu'une idée (aperçu, « OK »).
