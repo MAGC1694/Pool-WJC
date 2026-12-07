@@ -5,20 +5,22 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-07T21:48:52+00:00",
+ "mis_a_jour": "2026-12-07T22:52:03+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 58,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "SLO-HUN"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-07T22:48:52.937827+01:00"
+   "donnees_du": "2026-12-07T23:52:03.769866+01:00"
   }
  },
  "bareme": {
@@ -110,11 +112,11 @@
   },
   {
    "participant": "Testeur Alpha",
-   "points": 6,
+   "points": 9,
    "pts_joueurs": 3,
    "buts": 0,
    "passes": 3,
-   "pts_equipe": 3,
+   "pts_equipe": 6,
    "meilleur": {
     "joueur": "Alisher Sarkenov",
     "pays": "KAZ",
@@ -174,25 +176,25 @@
    "equipe": {
     "code": "DEN",
     "nom": "Danemark",
-    "mj": 1,
-    "W": 1,
+    "mj": 2,
+    "W": 2,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 3,
+    "points": 6,
     "statut": "actif"
    },
    "rang": 2,
    "egalite": false,
-   "departage": null
+   "departage": "buts"
   },
   {
    "participant": "Testeur Delta",
-   "points": 3,
+   "points": 5,
    "pts_joueurs": 3,
    "buts": 1,
    "passes": 2,
-   "pts_equipe": 0,
+   "pts_equipe": 2,
    "meilleur": {
     "joueur": "Linus Rörth",
     "pays": "DEN",
@@ -252,12 +254,12 @@
    "equipe": {
     "code": "HUN",
     "nom": "Hongrie",
-    "mj": 1,
+    "mj": 2,
     "W": 0,
-    "OTW": 0,
+    "OTW": 1,
     "OTL": 0,
     "L": 1,
-    "points": 0,
+    "points": 2,
     "statut": "actif"
    },
    "rang": 3,
@@ -330,11 +332,11 @@
    "equipe": {
     "code": "AUT",
     "nom": "Autriche",
-    "mj": 1,
+    "mj": 2,
     "W": 0,
     "OTW": 0,
     "OTL": 0,
-    "L": 1,
+    "L": 2,
     "points": 0,
     "statut": "actif"
    },
@@ -344,6 +346,19 @@
   }
  ],
  "equipes": [
+  {
+   "code": "DEN",
+   "nom": "Danemark",
+   "mj": 2,
+   "W": 2,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 10,
+   "bc": 4,
+   "points": 6,
+   "statut": "actif"
+  },
   {
    "code": "KAZ",
    "nom": "Kazakhstan",
@@ -355,19 +370,6 @@
    "bp": 10,
    "bc": 5,
    "points": 6,
-   "statut": "actif"
-  },
-  {
-   "code": "DEN",
-   "nom": "Danemark",
-   "mj": 1,
-   "W": 1,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 4,
-   "bc": 1,
-   "points": 3,
    "statut": "actif"
   },
   {
@@ -384,41 +386,41 @@
    "statut": "actif"
   },
   {
-   "code": "AUT",
-   "nom": "Autriche",
-   "mj": 1,
+   "code": "HUN",
+   "nom": "Hongrie",
+   "mj": 2,
    "W": 0,
-   "OTW": 0,
+   "OTW": 1,
    "OTL": 0,
    "L": 1,
-   "bp": 1,
-   "bc": 2,
-   "points": 0,
+   "bp": 5,
+   "bc": 7,
+   "points": 2,
    "statut": "actif"
   },
   {
    "code": "SLO",
    "nom": "Slovénie",
-   "mj": 1,
+   "mj": 2,
    "W": 0,
    "OTW": 0,
-   "OTL": 0,
+   "OTL": 1,
    "L": 1,
-   "bp": 5,
-   "bc": 7,
-   "points": 0,
+   "bp": 8,
+   "bc": 11,
+   "points": 1,
    "statut": "actif"
   },
   {
-   "code": "HUN",
-   "nom": "Hongrie",
-   "mj": 1,
+   "code": "AUT",
+   "nom": "Autriche",
+   "mj": 2,
    "W": 0,
    "OTW": 0,
    "OTL": 0,
-   "L": 1,
-   "bp": 1,
-   "bc": 4,
+   "L": 2,
+   "bp": 4,
+   "bc": 8,
    "points": 0,
    "statut": "actif"
   }
@@ -567,7 +569,7 @@
    ]
   }
  ],
- "matchs_joues": 4,
+ "matchs_joues": 6,
  "matchs_total": 9,
  "horaire": [
   {
@@ -1119,10 +1121,10 @@
    "equipe2": "AUT",
    "nom1": "Danemark",
    "nom2": "Autriche",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 6,
+   "buts2": 3,
+   "decision": "REG",
+   "joue": true,
    "sommaire": [
     {
      "temps": "04:18",
@@ -1316,10 +1318,10 @@
    "equipe2": "HUN",
    "nom1": "Slovénie",
    "nom2": "Hongrie",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 3,
+   "buts2": 4,
+   "decision": "OT",
+   "joue": true,
    "sommaire": null
   },
   {

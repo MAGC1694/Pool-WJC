@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-07T22:48:52.937589+01:00",
+ "recupere_le": "2026-12-07T23:52:03.769617+01:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -42,8 +42,8 @@
    "ronde": "preliminaire",
    "equipe1": "DEN",
    "equipe2": "AUT",
-   "buts1": null,
-   "buts2": null,
+   "buts1": 6,
+   "buts2": 3,
    "decision": "REG",
    "debut": "2026-12-07T16:00"
   },
@@ -51,9 +51,9 @@
    "ronde": "preliminaire",
    "equipe1": "SLO",
    "equipe2": "HUN",
-   "buts1": null,
-   "buts2": null,
-   "decision": "REG",
+   "buts1": 3,
+   "buts2": 4,
+   "decision": "OT",
    "debut": "2026-12-07T19:30"
   },
   {
