@@ -5,22 +5,20 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-06T23:59:10+00:00",
+ "mis_a_jour": "2026-12-07T00:01:32+00:00",
  "sources": {
   "joueurs": {
-   "statut": "attente",
+   "statut": "ok",
    "source": "Feuilles de match",
    "donnees_du": null,
-   "corrections_manuelles": 23,
-   "manquantes": 1,
-   "matchs_manquants": [
-    "SLO-KAZ"
-   ]
+   "corrections_manuelles": 48,
+   "manquantes": 0,
+   "matchs_manquants": []
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-07T00:59:10.501734+01:00"
+   "donnees_du": "2026-12-07T01:01:32.376730+01:00"
   }
  },
  "bareme": {
@@ -32,6 +30,84 @@
   "L": 0
  },
  "classement": [
+  {
+   "participant": "Testeur Alpha",
+   "points": 4,
+   "pts_joueurs": 1,
+   "buts": 0,
+   "passes": 1,
+   "pts_equipe": 3,
+   "meilleur": {
+    "joueur": "Alisher Sarkenov",
+    "pays": "KAZ",
+    "points": 1
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Alisher Sarkenov",
+     "pays": "KAZ",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 1,
+     "points": 1,
+     "mj": 1,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "David Waschnig",
+     "pays": "AUT",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 1,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Domán Szongoth",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 1,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "DEN",
+    "nom": "Danemark",
+    "mj": 1,
+    "W": 1,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 3,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
   {
    "participant": "Testeur Bravo",
    "points": 4,
@@ -107,97 +183,19 @@
     "statut": "actif"
    },
    "rang": 1,
-   "egalite": false,
-   "departage": null
-  },
-  {
-   "participant": "Testeur Alpha",
-   "points": 3,
-   "pts_joueurs": 0,
-   "buts": 0,
-   "passes": 0,
-   "pts_equipe": 3,
-   "meilleur": {
-    "joueur": "Alisher Sarkenov",
-    "pays": "KAZ",
-    "points": 0
-   },
-   "actifs": 4,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Alisher Sarkenov",
-     "pays": "KAZ",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "David Waschnig",
-     "pays": "AUT",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Domán Szongoth",
-     "pays": "HUN",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "DEN",
-    "nom": "Danemark",
-    "mj": 1,
-    "W": 1,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 0,
-    "points": 3,
-    "statut": "actif"
-   },
-   "rang": 2,
-   "egalite": false,
+   "egalite": true,
    "departage": null
   },
   {
    "participant": "Testeur Charlie",
-   "points": 1,
-   "pts_joueurs": 1,
+   "points": 2,
+   "pts_joueurs": 2,
    "buts": 0,
-   "passes": 1,
+   "passes": 2,
    "pts_equipe": 0,
    "meilleur": {
-    "joueur": "Mykola Kosarev",
-    "pays": "UKR",
+    "joueur": "Svit Habjanič",
+    "pays": "SLO",
     "points": 1
    },
    "actifs": 4,
@@ -225,10 +223,10 @@
      "debut": null,
      "fin": null,
      "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
+     "passes": 1,
+     "points": 1,
+     "mj": 1,
+     "trouve": true,
      "statut": "actif",
      "blesse": false,
      "note": "",
@@ -263,7 +261,7 @@
     "statut": "actif"
    },
    "rang": 3,
-   "egalite": true,
+   "egalite": false,
    "departage": null
   },
   {
@@ -340,8 +338,8 @@
     "points": 0,
     "statut": "actif"
    },
-   "rang": 3,
-   "egalite": true,
+   "rang": 4,
+   "egalite": false,
    "departage": null
   }
  ],
@@ -427,6 +425,20 @@
  ],
  "joueurs_repeches": [
   {
+   "joueur": "Alisher Sarkenov",
+   "pays": "KAZ",
+   "trouve": true,
+   "mj": 1,
+   "buts": 0,
+   "passes": 1,
+   "points": 1,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Alpha"
+   ]
+  },
+  {
    "joueur": "Leon Kolarik",
    "pays": "AUT",
    "trouve": true,
@@ -469,17 +481,17 @@
    ]
   },
   {
-   "joueur": "Alisher Sarkenov",
-   "pays": "KAZ",
-   "trouve": false,
-   "mj": 0,
+   "joueur": "Svit Habjanič",
+   "pays": "SLO",
+   "trouve": true,
+   "mj": 1,
    "buts": 0,
-   "passes": 0,
-   "points": 0,
+   "passes": 1,
+   "points": 1,
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Testeur Alpha"
+    "Testeur Charlie"
    ]
   },
   {
@@ -552,20 +564,6 @@
    "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
-   ]
-  },
-  {
-   "joueur": "Svit Habjanič",
-   "pays": "SLO",
-   "trouve": false,
-   "mj": 0,
-   "buts": 0,
-   "passes": 0,
-   "points": 0,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Charlie"
    ]
   }
  ],
@@ -780,7 +778,257 @@
    "buts2": 7,
    "decision": "REG",
    "joue": true,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "01:02",
+     "equipe": "SLO",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Tim Kostomaj Valencak",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Ian Petronijevic Lepsa",
+       "pays": "SLO",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "09:00",
+     "equipe": "SLO",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Martin Bizjak",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Aljaz Gregoric",
+       "pays": "SLO",
+       "repeche": false
+      },
+      {
+       "nom": "Jost Kuralt",
+       "pays": "SLO",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "16:53",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Ilya Gromov",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Matvey Umerenkov",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Darkhan Khafarov",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "21:15",
+     "equipe": "KAZ",
+     "type": "PP2",
+     "buteur": {
+      "nom": "Bexultan Makysh",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Timur Mindubayev",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Damir Britikov",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "23:00",
+     "equipe": "KAZ",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Ilya Gromov",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Vladislav Anufriyev",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Svyatoslav Evplov",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "31:53",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Zhakhanger Tleukhan",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Damir Britikov",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Mikhail Kolenko",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "35:49",
+     "equipe": "SLO",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Ian Petronijevic Lepsa",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Oskar Konobelj",
+       "pays": "SLO",
+       "repeche": false
+      },
+      {
+       "nom": "Svit Habjanič",
+       "pays": "SLO",
+       "repeche": true
+      }
+     ]
+    },
+    {
+     "temps": "37:04",
+     "equipe": "SLO",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Ian Petronijevic Lepsa",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Mark Groznik",
+       "pays": "SLO",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "47:20",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Zhakhanger Tleukhan",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Artur Glukhikh",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Ruslan Tussupbekov",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "47:43",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Korney Korneyev",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Bexultan Makysh",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Alisher Sarkenov",
+       "pays": "KAZ",
+       "repeche": true
+      }
+     ]
+    },
+    {
+     "temps": "54:14",
+     "equipe": "SLO",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Joc Bukovec",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Bert Smukavec",
+       "pays": "SLO",
+       "repeche": false
+      },
+      {
+       "nom": "Svit Ravnik",
+       "pays": "SLO",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "58:31",
+     "equipe": "KAZ",
+     "type": "EN",
+     "buteur": {
+      "nom": "Korney Korneyev",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Bexultan Makysh",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    }
+   ]
   },
   {
    "ronde": "preliminaire",
@@ -868,8 +1116,6 @@
   }
  ],
  "avertissements": [
-  "Statistiques des joueurs : source indisponible, données du cache utilisées (https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027 : 403 Client Error: Forbidden for url: https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027)",
-  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Alisher Sarkenov (KAZ)",
-  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Svit Habjanič (SLO)"
+  "Statistiques des joueurs : source indisponible, données du cache utilisées (https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027 : 403 Client Error: Forbidden for url: https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027)"
  ]
 }
