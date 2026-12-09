@@ -5,22 +5,20 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-09T11:19:44+00:00",
+ "mis_a_jour": "2026-12-09T12:37:08+00:00",
  "sources": {
   "joueurs": {
-   "statut": "attente",
+   "statut": "ok",
    "source": "Feuilles de match",
    "donnees_du": null,
-   "corrections_manuelles": 58,
-   "manquantes": 1,
-   "matchs_manquants": [
-    "SLO-HUN"
-   ]
+   "corrections_manuelles": 66,
+   "manquantes": 0,
+   "matchs_manquants": []
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-09T12:19:44.195577+01:00"
+   "donnees_du": "2026-12-09T13:37:08.197205+01:00"
   }
  },
  "bareme": {
@@ -32,6 +30,84 @@
   "L": 0
  },
  "classement": [
+  {
+   "participant": "Testeur Alpha",
+   "points": 11,
+   "pts_joueurs": 5,
+   "buts": 1,
+   "passes": 4,
+   "pts_equipe": 6,
+   "meilleur": {
+    "joueur": "Alisher Sarkenov",
+    "pays": "KAZ",
+    "points": 3
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Alisher Sarkenov",
+     "pays": "KAZ",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 3,
+     "points": 3,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "David Waschnig",
+     "pays": "AUT",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Domán Szongoth",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 1,
+     "points": 2,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "DEN",
+    "nom": "Danemark",
+    "mj": 2,
+    "W": 2,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 6,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": false,
+   "departage": null
+  },
   {
    "participant": "Testeur Bravo",
    "points": 9,
@@ -106,33 +182,33 @@
     "points": 6,
     "statut": "actif"
    },
-   "rang": 1,
+   "rang": 2,
    "egalite": false,
    "departage": null
   },
   {
-   "participant": "Testeur Alpha",
-   "points": 9,
-   "pts_joueurs": 3,
-   "buts": 0,
-   "passes": 3,
-   "pts_equipe": 6,
+   "participant": "Testeur Charlie",
+   "points": 7,
+   "pts_joueurs": 7,
+   "buts": 2,
+   "passes": 5,
+   "pts_equipe": 0,
    "meilleur": {
-    "joueur": "Alisher Sarkenov",
-    "pays": "KAZ",
-    "points": 3
+    "joueur": "Svit Habjanič",
+    "pays": "SLO",
+    "points": 4
    },
    "actifs": 4,
    "choix": [
     {
      "ronde": 1,
-     "joueur": "Alisher Sarkenov",
-     "pays": "KAZ",
+     "joueur": "Domán Szongoth",
+     "pays": "HUN",
      "debut": null,
      "fin": null,
-     "buts": 0,
-     "passes": 3,
-     "points": 3,
+     "buts": 1,
+     "passes": 1,
+     "points": 2,
      "mj": 2,
      "trouve": true,
      "statut": "actif",
@@ -142,13 +218,13 @@
     },
     {
      "ronde": 2,
-     "joueur": "David Waschnig",
-     "pays": "AUT",
+     "joueur": "Svit Habjanič",
+     "pays": "SLO",
      "debut": null,
      "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
+     "buts": 1,
+     "passes": 3,
+     "points": 4,
      "mj": 2,
      "trouve": true,
      "statut": "actif",
@@ -158,14 +234,14 @@
     },
     {
      "ronde": 3,
-     "joueur": "Domán Szongoth",
-     "pays": "HUN",
+     "joueur": "Mykola Kosarev",
+     "pays": "UKR",
      "debut": null,
      "fin": null,
      "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 1,
+     "passes": 1,
+     "points": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -174,19 +250,19 @@
     }
    ],
    "equipe": {
-    "code": "DEN",
-    "nom": "Danemark",
+    "code": "AUT",
+    "nom": "Autriche",
     "mj": 2,
-    "W": 2,
+    "W": 0,
     "OTW": 0,
     "OTL": 0,
-    "L": 0,
-    "points": 6,
+    "L": 2,
+    "points": 0,
     "statut": "actif"
    },
-   "rang": 2,
+   "rang": 3,
    "egalite": false,
-   "departage": "buts"
+   "departage": null
   },
   {
    "participant": "Testeur Delta",
@@ -243,7 +319,7 @@
      "buts": 0,
      "passes": 0,
      "points": 0,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -260,84 +336,6 @@
     "OTL": 0,
     "L": 1,
     "points": 2,
-    "statut": "actif"
-   },
-   "rang": 3,
-   "egalite": false,
-   "departage": null
-  },
-  {
-   "participant": "Testeur Charlie",
-   "points": 2,
-   "pts_joueurs": 2,
-   "buts": 0,
-   "passes": 2,
-   "pts_equipe": 0,
-   "meilleur": {
-    "joueur": "Svit Habjanič",
-    "pays": "SLO",
-    "points": 1
-   },
-   "actifs": 4,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Domán Szongoth",
-     "pays": "HUN",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "Svit Habjanič",
-     "pays": "SLO",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 1,
-     "points": 1,
-     "mj": 1,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Mykola Kosarev",
-     "pays": "UKR",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 1,
-     "points": 1,
-     "mj": 2,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "AUT",
-    "nom": "Autriche",
-    "mj": 2,
-    "W": 0,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 2,
-    "points": 0,
     "statut": "actif"
    },
    "rang": 4,
@@ -427,6 +425,20 @@
  ],
  "joueurs_repeches": [
   {
+   "joueur": "Svit Habjanič",
+   "pays": "SLO",
+   "trouve": true,
+   "mj": 2,
+   "buts": 1,
+   "passes": 3,
+   "points": 4,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Charlie"
+   ]
+  },
+  {
    "joueur": "Linus Rörth",
    "pays": "DEN",
    "trouve": true,
@@ -469,6 +481,21 @@
    ]
   },
   {
+   "joueur": "Domán Szongoth",
+   "pays": "HUN",
+   "trouve": true,
+   "mj": 2,
+   "buts": 1,
+   "passes": 1,
+   "points": 2,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Alpha",
+    "Testeur Charlie"
+   ]
+  },
+  {
    "joueur": "Leon Kolarik",
    "pays": "AUT",
    "trouve": true,
@@ -487,20 +514,6 @@
    "pays": "UKR",
    "trouve": true,
    "mj": 2,
-   "buts": 0,
-   "passes": 1,
-   "points": 1,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Charlie"
-   ]
-  },
-  {
-   "joueur": "Svit Habjanič",
-   "pays": "SLO",
-   "trouve": true,
-   "mj": 1,
    "buts": 0,
    "passes": 1,
    "points": 1,
@@ -540,25 +553,10 @@
    ]
   },
   {
-   "joueur": "Domán Szongoth",
-   "pays": "HUN",
-   "trouve": true,
-   "mj": 1,
-   "buts": 0,
-   "passes": 0,
-   "points": 0,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Alpha",
-    "Testeur Charlie"
-   ]
-  },
-  {
    "joueur": "Kamill Drexler",
    "pays": "HUN",
    "trouve": true,
-   "mj": 1,
+   "mj": 2,
    "buts": 0,
    "passes": 0,
    "points": 0,
@@ -1322,7 +1320,162 @@
    "buts2": 4,
    "decision": "OT",
    "joue": true,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "07:14",
+     "equipe": "HUN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Levente Szenasi",
+      "pays": "HUN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Bence Kovacs",
+       "pays": "HUN",
+       "repeche": false
+      },
+      {
+       "nom": "Mark Osztoics",
+       "pays": "HUN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "32:21",
+     "equipe": "SLO",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Svit Habjanič",
+      "pays": "SLO",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Aljaz Hrobat Plemelj",
+       "pays": "SLO",
+       "repeche": false
+      },
+      {
+       "nom": "Jaka Rakovic",
+       "pays": "SLO",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "33:58",
+     "equipe": "SLO",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Ian Petronijevic Lepsa",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Aljaz Hrobat Plemelj",
+       "pays": "SLO",
+       "repeche": false
+      },
+      {
+       "nom": "Svit Habjanič",
+       "pays": "SLO",
+       "repeche": true
+      }
+     ]
+    },
+    {
+     "temps": "45:22",
+     "equipe": "SLO",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Ian Petronijevic Lepsa",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Aljaz Hrobat Plemelj",
+       "pays": "SLO",
+       "repeche": false
+      },
+      {
+       "nom": "Svit Habjanič",
+       "pays": "SLO",
+       "repeche": true
+      }
+     ]
+    },
+    {
+     "temps": "53:25",
+     "equipe": "HUN",
+     "type": "PP2",
+     "buteur": {
+      "nom": "Domán Szongoth",
+      "pays": "HUN",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Ferenc Karsai",
+       "pays": "HUN",
+       "repeche": false
+      },
+      {
+       "nom": "Miklos Gyulai",
+       "pays": "HUN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "54:50",
+     "equipe": "HUN",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Gergely Rapos",
+      "pays": "HUN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Domán Szongoth",
+       "pays": "HUN",
+       "repeche": true
+      },
+      {
+       "nom": "Ferenc Karsai",
+       "pays": "HUN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "61:51",
+     "equipe": "HUN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Bence Kovacs",
+      "pays": "HUN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Levente Szenasi",
+       "pays": "HUN",
+       "repeche": false
+      },
+      {
+       "nom": "Dominik Nagy",
+       "pays": "HUN",
+       "repeche": false
+      }
+     ]
+    }
+   ]
   },
   {
    "ronde": "preliminaire",
