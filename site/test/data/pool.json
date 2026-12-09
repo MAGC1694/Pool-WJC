@@ -5,22 +5,20 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-09T18:31:53+00:00",
+ "mis_a_jour": "2026-12-09T18:39:37+00:00",
  "sources": {
   "joueurs": {
-   "statut": "attente",
+   "statut": "ok",
    "source": "Feuilles de match",
    "donnees_du": null,
-   "corrections_manuelles": 66,
-   "manquantes": 1,
-   "matchs_manquants": [
-    "AUT-SLO"
-   ]
+   "corrections_manuelles": 69,
+   "manquantes": 0,
+   "matchs_manquants": []
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-09T19:31:53.697442+01:00"
+   "donnees_du": "2026-12-09T19:39:37.018643+01:00"
   }
  },
  "bareme": {
@@ -34,10 +32,10 @@
  "classement": [
   {
    "participant": "Testeur Alpha",
-   "points": 11,
-   "pts_joueurs": 5,
-   "buts": 1,
-   "passes": 4,
+   "points": 13,
+   "pts_joueurs": 7,
+   "buts": 2,
+   "passes": 5,
    "pts_equipe": 6,
    "meilleur": {
     "joueur": "Alisher Sarkenov",
@@ -68,10 +66,10 @@
      "pays": "AUT",
      "debut": null,
      "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 2,
+     "buts": 1,
+     "passes": 1,
+     "points": 2,
+     "mj": 3,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -107,6 +105,84 @@
     "statut": "actif"
    },
    "rang": 1,
+   "egalite": false,
+   "departage": null
+  },
+  {
+   "participant": "Testeur Bravo",
+   "points": 11,
+   "pts_joueurs": 5,
+   "buts": 4,
+   "passes": 1,
+   "pts_equipe": 6,
+   "meilleur": {
+    "joueur": "Leon Kolarik",
+    "pays": "AUT",
+    "points": 3
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Mads Kongsbak Klyvø",
+     "pays": "DEN",
+     "debut": null,
+     "fin": null,
+     "buts": 2,
+     "passes": 0,
+     "points": 2,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Leon Kolarik",
+     "pays": "AUT",
+     "debut": null,
+     "fin": null,
+     "buts": 2,
+     "passes": 1,
+     "points": 3,
+     "mj": 3,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Artem Chaika",
+     "pays": "UKR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "KAZ",
+    "nom": "Kazakhstan",
+    "mj": 2,
+    "W": 2,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 6,
+    "statut": "actif"
+   },
+   "rang": 2,
    "egalite": false,
    "departage": null
   },
@@ -149,7 +225,7 @@
      "buts": 1,
      "passes": 3,
      "points": 4,
-     "mj": 2,
+     "mj": 3,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -184,94 +260,16 @@
     "points": 3,
     "statut": "actif"
    },
-   "rang": 2,
-   "egalite": false,
-   "departage": null
-  },
-  {
-   "participant": "Testeur Bravo",
-   "points": 9,
-   "pts_joueurs": 3,
-   "buts": 2,
-   "passes": 1,
-   "pts_equipe": 6,
-   "meilleur": {
-    "joueur": "Mads Kongsbak Klyvø",
-    "pays": "DEN",
-    "points": 2
-   },
-   "actifs": 4,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Mads Kongsbak Klyvø",
-     "pays": "DEN",
-     "debut": null,
-     "fin": null,
-     "buts": 2,
-     "passes": 0,
-     "points": 2,
-     "mj": 2,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "Leon Kolarik",
-     "pays": "AUT",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 1,
-     "points": 1,
-     "mj": 2,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Artem Chaika",
-     "pays": "UKR",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 2,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "KAZ",
-    "nom": "Kazakhstan",
-    "mj": 2,
-    "W": 2,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 0,
-    "points": 6,
-    "statut": "actif"
-   },
    "rang": 3,
    "egalite": false,
    "departage": null
   },
   {
    "participant": "Testeur Delta",
-   "points": 5,
-   "pts_joueurs": 3,
-   "buts": 1,
-   "passes": 2,
+   "points": 7,
+   "pts_joueurs": 5,
+   "buts": 2,
+   "passes": 3,
    "pts_equipe": 2,
    "meilleur": {
     "joueur": "Linus Rörth",
@@ -286,10 +284,10 @@
      "pays": "AUT",
      "debut": null,
      "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 2,
+     "buts": 1,
+     "passes": 1,
+     "points": 2,
+     "mj": 3,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -430,7 +428,7 @@
    "joueur": "Svit Habjanič",
    "pays": "SLO",
    "trouve": true,
-   "mj": 2,
+   "mj": 3,
    "buts": 1,
    "passes": 3,
    "points": 4,
@@ -438,6 +436,20 @@
    "blesse": false,
    "choisi_par": [
     "Testeur Charlie"
+   ]
+  },
+  {
+   "joueur": "Leon Kolarik",
+   "pays": "AUT",
+   "trouve": true,
+   "mj": 3,
+   "buts": 2,
+   "passes": 1,
+   "points": 3,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Bravo"
    ]
   },
   {
@@ -483,6 +495,21 @@
    ]
   },
   {
+   "joueur": "David Waschnig",
+   "pays": "AUT",
+   "trouve": true,
+   "mj": 3,
+   "buts": 1,
+   "passes": 1,
+   "points": 2,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Alpha",
+    "Testeur Delta"
+   ]
+  },
+  {
    "joueur": "Domán Szongoth",
    "pays": "HUN",
    "trouve": true,
@@ -495,20 +522,6 @@
    "choisi_par": [
     "Testeur Alpha",
     "Testeur Charlie"
-   ]
-  },
-  {
-   "joueur": "Leon Kolarik",
-   "pays": "AUT",
-   "trouve": true,
-   "mj": 2,
-   "buts": 0,
-   "passes": 1,
-   "points": 1,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Bravo"
    ]
   },
   {
@@ -537,21 +550,6 @@
    "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
-   ]
-  },
-  {
-   "joueur": "David Waschnig",
-   "pays": "AUT",
-   "trouve": true,
-   "mj": 2,
-   "buts": 0,
-   "passes": 0,
-   "points": 0,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Alpha",
-    "Testeur Delta"
    ]
   },
   {
@@ -1491,7 +1489,80 @@
    "buts2": 1,
    "decision": "REG",
    "joue": true,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "07:56",
+     "equipe": "AUT",
+     "type": "PP2",
+     "buteur": {
+      "nom": "Leon Kolarik",
+      "pays": "AUT",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Nico Uschan",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Konstantin Hutzinger",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "53:01",
+     "equipe": "AUT",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Leon Kolarik",
+      "pays": "AUT",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Paul Oberhauser",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "David Waschnig",
+       "pays": "AUT",
+       "repeche": true
+      }
+     ]
+    },
+    {
+     "temps": "58:13",
+     "equipe": "SLO",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Oskar Rogl",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Tim Kostomaj Valencak",
+       "pays": "SLO",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "59:03",
+     "equipe": "AUT",
+     "type": "EN",
+     "buteur": {
+      "nom": "David Waschnig",
+      "pays": "AUT",
+      "repeche": true
+     },
+     "passes": []
+    }
+   ]
   },
   {
    "ronde": "preliminaire",
