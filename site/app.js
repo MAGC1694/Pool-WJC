@@ -34,7 +34,22 @@
   }
   const enDirect = () => new Set((etat.donnees?.horaire || []).filter((m) => statutMatch(m) === "direct")
     .flatMap((m) => [m.equipe1, m.equipe2]));
-  const code = (c) => (c ? `<span class="code">${esc(c)}</span>` : "");
+  // IDEE-017 : petit drapeau devant le code du pays (images dans img/drapeaux/, nommées par code IIHF).
+  // Pays absent de la liste : le code seul s'affiche. L'aperçu autonome fournit window.POOL_DRAPEAUX (data URI).
+  const DRAPEAUX = new Set(("AUT BLR CAN CHN CZE DEN EST FIN FRA GBR GER HUN ITA JPN KAZ KOR LAT LTU NED NOR " +
+    "POL ROU RUS SLO SUI SVK SWE UKR USA").split(" "));
+  // Chemin relatif à app.js (marche aussi depuis /test/). Adresse inutilisable (aperçu about:srcdoc) : chemin simple.
+  const BASE_DRAPEAUX = (() => {
+    try { return new URL("img/drapeaux/", document.currentScript?.src || location.href).href; }
+    catch { return "img/drapeaux/"; }
+  })();
+  const drapeau = (c) => {
+    const src = window.POOL_DRAPEAUX?.[c] || (DRAPEAUX.has(c) ? `${BASE_DRAPEAUX}${c}.svg` : "");
+    return src ? `<img class="drapeau" src="${src}" alt="" width="18" height="13" loading="lazy" onerror="this.remove()">` : "";
+  };
+  // IDEE-017 : point rouge clignotant au bout d'un nom ; remplace l'étiquette « En direct » sur téléphone.
+  const rond = (actif) => (actif ? '<span class="rond-direct" title="En direct" aria-label="En direct"></span>' : "");
+  const code = (c) => (c ? `<span class="code">${drapeau(c)}<span class="code__txt">${esc(c)}</span></span>` : "");
   const dateCourte = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("fr-CA", { day: "numeric", month: "short" });
 
   function tempsEcoule(iso) {
@@ -155,8 +170,8 @@
       const gagne = (b1, b2) => (st === "termine" && b1 > b2 ? " tk__gagne" : "");
       return `<button type="button" class="tk tk--${st}" data-onglet="horaire" title="${esc(m.nom1)} contre ${esc(m.nom2)}">
         ${etiquette}
-        <span class="tk__eq${gagne(m.buts1, m.buts2)}">${esc(m.equipe1)}</span><span class="tk__sc${gagne(m.buts1, m.buts2)}">${score(m.buts1)}</span>
-        <span class="tk__eq${gagne(m.buts2, m.buts1)}">${esc(m.equipe2)}</span><span class="tk__sc${gagne(m.buts2, m.buts1)}">${score(m.buts2)}</span>
+        <span class="tk__eq${gagne(m.buts1, m.buts2)}">${drapeau(m.equipe1)}${esc(m.equipe1)}</span><span class="tk__sc${gagne(m.buts1, m.buts2)}">${score(m.buts1)}</span>
+        <span class="tk__eq${gagne(m.buts2, m.buts1)}">${drapeau(m.equipe2)}${esc(m.equipe2)}</span><span class="tk__sc${gagne(m.buts2, m.buts1)}">${score(m.buts2)}</span>
       </button>`;
     }).join("");
     $("#ticker").hidden = !choix.length;
@@ -204,7 +219,7 @@
       const pastille = nbDirect ? ` <span class="pastille-direct" title="${nbDirect} choix en train de jouer">En direct · ${nbDirect}</span>` : "";
       const equipe = p.equipe ? `${esc(p.equipe.nom)} <span class="pts-equipe">· ${p.pts_equipe} pts</span>` : "—";
       // Sous-ligne affichée sur téléphone : choix en direct, sinon meilleur pointeur, sinon équipe
-      const sousLigne = nbDirect ? `<i class="point-direct"></i>${nbDirect} choix en direct`
+      const sousLigne = nbDirect ? `<i class="point-direct point-direct--anime"></i>${nbDirect} choix en direct`
         : p.meilleur.points > 0 ? `${esc(p.meilleur.joueur)} · ${p.meilleur.points} pt${p.meilleur.points > 1 ? "s" : ""}`
         : p.equipe ? `${esc(p.equipe.nom)} · ${p.pts_equipe} pt${p.pts_equipe > 1 ? "s" : ""}` : "";
       return `
@@ -231,7 +246,7 @@
       return `
         <div class="choix">
           <span class="choix__ronde">R${c.ronde}</span>
-          <span class="choix__nom ${c.statut === "elimine" ? "elimine-texte" : ""}"><strong>${esc(c.joueur)}</strong>${code(c.pays)}${absent}<span class="choix__mini">${c.buts} B · ${c.passes} A · ${c.mj} MJ</span>${hist}</span>
+          <span class="choix__nom ${c.statut === "elimine" ? "elimine-texte" : ""}"><strong>${esc(c.joueur)}</strong>${rond(direct.has(c.pays))}${code(c.pays)}${absent}<span class="choix__mini">${c.buts} B · ${c.passes} A · ${c.mj} MJ</span>${hist}</span>
           <span class="choix__stat choix__stat--mj">${c.mj} <small>MJ</small></span>
           <span class="choix__stat choix__stat--b"><b>${c.buts}</b> B</span>
           <span class="choix__stat choix__stat--a"><b>${c.passes}</b> A</span>
@@ -243,7 +258,7 @@
     const ligneEquipe = e ? `
         <div class="choix choix--equipe">
           <span class="choix__ronde">ÉQ</span>
-          <span class="choix__nom"><strong>${esc(e.nom)}</strong>${code(e.code)}<span class="choix__mini">${e.W} W · ${e.OTW} OTW · ${e.OTL} OTL · ${e.L} L</span></span>
+          <span class="choix__nom"><strong>${esc(e.nom)}</strong>${rond(direct.has(e.code))}${code(e.code)}<span class="choix__mini">${e.W} W · ${e.OTW} OTW · ${e.OTL} OTL · ${e.L} L</span></span>
           <span class="choix__stat choix__stat--mj">${e.mj} <small>MJ</small></span>
           <span class="choix__stat choix__stat--b" title="Victoires en temps réglementaire / en prolongation ou tirs de barrage"><b>${e.W}</b> W · <b>${e.OTW}</b> OTW</span>
           <span class="choix__stat choix__stat--a" title="Défaites en prolongation ou tirs de barrage / en temps réglementaire"><b>${e.OTL}</b> OTL · <b>${e.L}</b> L</span>
@@ -258,7 +273,7 @@
     const direct = enDirect();
     $("#table-equipes tbody").innerHTML = d.equipes.length ? d.equipes.map((e) => `
       <tr>
-        <td><strong>${esc(e.nom)}</strong>${code(e.code)}</td>
+        <td><span class="eq-nom">${drapeau(e.code)}<strong>${esc(e.nom)}</strong>${rond(direct.has(e.code))}</span><span class="code"><span class="code__txt">${esc(e.code)}</span></span></td>
         <td class="num chiffre opt">${e.mj}</td><td class="num chiffre">${e.W}</td><td class="num chiffre">${e.OTW}</td>
         <td class="num chiffre">${e.OTL}</td><td class="num chiffre">${e.L}</td>
         <td class="num chiffre opt">${e.bp}</td><td class="num chiffre opt">${e.bc}</td>

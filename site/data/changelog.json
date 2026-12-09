@@ -2,6 +2,22 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.5.1",
+      "date": "2026-12-09",
+      "nouveautes": [
+        "Petits drapeaux devant les codes de pays : Horaire, bandeau des matchs, Classement, Équipes, Joueurs et sommaire des buts",
+        "Dans l'onglet Équipes, le drapeau est placé devant le nom du pays",
+        "Sur téléphone, un point rouge qui clignote au bout du nom remplace l'étiquette « En direct » dans le Classement et l'onglet Équipes"
+      ],
+      "sections": {
+        "Modifié": [
+          "Un petit drapeau s'affiche devant chaque code de pays ; le code reste affiché, car certains drapeaux se ressemblent à petite taille (IDEE-017).",
+          "Sur téléphone, l'Horaire montre le drapeau à côté du nom de l'équipe, et l'onglet Équipes le montre devant le nom du pays.",
+          "Sur téléphone, dans le Classement et l'onglet Équipes, un point rouge clignotant au bout du nom remplace l'étiquette « En direct » ; le tableau des équipes tient maintenant en entier, même sur un petit écran."
+        ]
+      }
+    },
+    {
       "version": "1.5.0",
       "date": "2026-12-06",
       "nouveautes": [
