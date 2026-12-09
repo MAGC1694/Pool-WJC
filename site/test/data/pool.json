@@ -5,22 +5,23 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-09T20:58:38+00:00",
+ "mis_a_jour": "2026-12-09T22:29:14+00:00",
  "sources": {
   "joueurs": {
    "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 69,
-   "manquantes": 1,
+   "manquantes": 2,
    "matchs_manquants": [
-    "DEN-KAZ"
+    "DEN-KAZ",
+    "UKR-HUN"
    ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-09T21:58:38.254676+01:00"
+   "donnees_du": "2026-12-09T23:29:14.803767+01:00"
   }
  },
  "bareme": {
@@ -44,7 +45,7 @@
     "pays": "KAZ",
     "points": 3
    },
-   "actifs": 4,
+   "actifs": 3,
    "choix": [
     {
      "ronde": 1,
@@ -73,7 +74,7 @@
      "points": 2,
      "mj": 3,
      "trouve": true,
-     "statut": "actif",
+     "statut": "elimine",
      "blesse": false,
      "note": "",
      "historique": []
@@ -122,7 +123,7 @@
     "pays": "AUT",
     "points": 3
    },
-   "actifs": 4,
+   "actifs": 3,
    "choix": [
     {
      "ronde": 1,
@@ -151,7 +152,7 @@
      "points": 3,
      "mj": 3,
      "trouve": true,
-     "statut": "actif",
+     "statut": "elimine",
      "blesse": false,
      "note": "",
      "historique": []
@@ -189,96 +190,18 @@
    "departage": null
   },
   {
-   "participant": "Testeur Charlie",
-   "points": 10,
-   "pts_joueurs": 7,
-   "buts": 2,
-   "passes": 5,
-   "pts_equipe": 3,
-   "meilleur": {
-    "joueur": "Svit Habjanič",
-    "pays": "SLO",
-    "points": 4
-   },
-   "actifs": 4,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Domán Szongoth",
-     "pays": "HUN",
-     "debut": null,
-     "fin": null,
-     "buts": 1,
-     "passes": 1,
-     "points": 2,
-     "mj": 2,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "Svit Habjanič",
-     "pays": "SLO",
-     "debut": null,
-     "fin": null,
-     "buts": 1,
-     "passes": 3,
-     "points": 4,
-     "mj": 3,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Mykola Kosarev",
-     "pays": "UKR",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 1,
-     "points": 1,
-     "mj": 2,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "AUT",
-    "nom": "Autriche",
-    "mj": 3,
-    "W": 1,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 2,
-    "points": 3,
-    "statut": "actif"
-   },
-   "rang": 3,
-   "egalite": false,
-   "departage": null
-  },
-  {
    "participant": "Testeur Delta",
-   "points": 7,
+   "points": 10,
    "pts_joueurs": 5,
    "buts": 2,
    "passes": 3,
-   "pts_equipe": 2,
+   "pts_equipe": 5,
    "meilleur": {
     "joueur": "Linus Rörth",
     "pays": "DEN",
     "points": 3
    },
-   "actifs": 4,
+   "actifs": 3,
    "choix": [
     {
      "ronde": 1,
@@ -291,7 +214,7 @@
      "points": 2,
      "mj": 3,
      "trouve": true,
-     "statut": "actif",
+     "statut": "elimine",
      "blesse": false,
      "note": "",
      "historique": []
@@ -332,17 +255,95 @@
    "equipe": {
     "code": "HUN",
     "nom": "Hongrie",
-    "mj": 2,
-    "W": 0,
+    "mj": 3,
+    "W": 1,
     "OTW": 1,
     "OTL": 0,
     "L": 1,
-    "points": 2,
+    "points": 5,
     "statut": "actif"
+   },
+   "rang": 3,
+   "egalite": false,
+   "departage": null
+  },
+  {
+   "participant": "Testeur Charlie",
+   "points": 10,
+   "pts_joueurs": 7,
+   "buts": 2,
+   "passes": 5,
+   "pts_equipe": 3,
+   "meilleur": {
+    "joueur": "Svit Habjanič",
+    "pays": "SLO",
+    "points": 4
+   },
+   "actifs": 2,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Domán Szongoth",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 1,
+     "points": 2,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Svit Habjanič",
+     "pays": "SLO",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 3,
+     "points": 4,
+     "mj": 3,
+     "trouve": true,
+     "statut": "elimine",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Mykola Kosarev",
+     "pays": "UKR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 1,
+     "points": 1,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "AUT",
+    "nom": "Autriche",
+    "mj": 3,
+    "W": 1,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 2,
+    "points": 3,
+    "statut": "elimine"
    },
    "rang": 4,
    "egalite": false,
-   "departage": null
+   "departage": "équipe"
   }
  ],
  "equipes": [
@@ -373,6 +374,19 @@
    "statut": "actif"
   },
   {
+   "code": "HUN",
+   "nom": "Hongrie",
+   "mj": 3,
+   "W": 1,
+   "OTW": 1,
+   "OTL": 0,
+   "L": 1,
+   "bp": 9,
+   "bc": 10,
+   "points": 5,
+   "statut": "actif"
+  },
+  {
    "code": "AUT",
    "nom": "Autriche",
    "mj": 3,
@@ -383,32 +397,19 @@
    "bp": 7,
    "bc": 9,
    "points": 3,
-   "statut": "actif"
+   "statut": "elimine"
   },
   {
    "code": "UKR",
    "nom": "Ukraine",
-   "mj": 2,
+   "mj": 3,
    "W": 1,
    "OTW": 0,
    "OTL": 0,
-   "L": 1,
-   "bp": 2,
-   "bc": 4,
-   "points": 3,
-   "statut": "actif"
-  },
-  {
-   "code": "HUN",
-   "nom": "Hongrie",
-   "mj": 2,
-   "W": 0,
-   "OTW": 1,
-   "OTL": 0,
-   "L": 1,
+   "L": 2,
    "bp": 5,
-   "bc": 7,
-   "points": 2,
+   "bc": 8,
+   "points": 3,
    "statut": "actif"
   },
   {
@@ -422,7 +423,7 @@
    "bp": 9,
    "bc": 14,
    "points": 1,
-   "statut": "actif"
+   "statut": "elimine"
   }
  ],
  "joueurs_repeches": [
@@ -434,7 +435,7 @@
    "buts": 1,
    "passes": 3,
    "points": 4,
-   "statut": "actif",
+   "statut": "elimine",
    "blesse": false,
    "choisi_par": [
     "Testeur Charlie"
@@ -448,7 +449,7 @@
    "buts": 2,
    "passes": 1,
    "points": 3,
-   "statut": "actif",
+   "statut": "elimine",
    "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
@@ -504,7 +505,7 @@
    "buts": 1,
    "passes": 1,
    "points": 2,
-   "statut": "actif",
+   "statut": "elimine",
    "blesse": false,
    "choisi_par": [
     "Testeur Alpha",
@@ -569,8 +570,8 @@
    ]
   }
  ],
- "matchs_joues": 8,
- "matchs_total": 10,
+ "matchs_joues": 9,
+ "matchs_total": 12,
  "horaire": [
   {
    "ronde": "preliminaire",
@@ -1588,6 +1589,20 @@
    "equipe2": "HUN",
    "nom1": "Ukraine",
    "nom2": "Hongrie",
+   "buts1": 3,
+   "buts2": 4,
+   "decision": "REG",
+   "joue": true,
+   "sommaire": null
+  },
+  {
+   "ronde": "demi",
+   "ronde_nom": "Demi-finale",
+   "debut": "2026-12-11T15:00+00:00",
+   "equipe1": "KAZ",
+   "equipe2": "HUN",
+   "nom1": "Kazakhstan",
+   "nom2": "Hongrie",
    "buts1": null,
    "buts2": null,
    "decision": null,
@@ -1597,11 +1612,25 @@
   {
    "ronde": "demi",
    "ronde_nom": "Demi-finale",
-   "debut": "2026-12-11T15:00+00:00",
+   "debut": "2026-12-11T18:30+00:00",
    "equipe1": "DEN",
    "equipe2": "UKR",
    "nom1": "Danemark",
    "nom2": "Ukraine",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false,
+   "sommaire": null
+  },
+  {
+   "ronde": "classement",
+   "ronde_nom": "Série de classement",
+   "debut": "2026-12-12T11:30+00:00",
+   "equipe1": "AUT",
+   "equipe2": "SLO",
+   "nom1": "Autriche",
+   "nom2": "Slovénie",
    "buts1": null,
    "buts2": null,
    "decision": null,

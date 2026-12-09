@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-09T21:58:38.254430+01:00",
+ "recupere_le": "2026-12-09T23:29:14.803372+01:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -78,10 +78,37 @@
    "ronde": "preliminaire",
    "equipe1": "UKR",
    "equipe2": "HUN",
+   "buts1": 3,
+   "buts2": 4,
+   "decision": "REG",
+   "debut": "2026-12-09T19:30"
+  },
+  {
+   "ronde": "classement",
+   "equipe1": "SLO",
+   "equipe2": "AUT",
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-09T19:30"
+   "debut": "2026-12-11T12:30"
+  },
+  {
+   "ronde": "classement",
+   "equipe1": "AUT",
+   "equipe2": "SLO",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-12T12:30"
+  },
+  {
+   "ronde": "demi",
+   "equipe1": "KAZ",
+   "equipe2": "HUN",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-11T16:00"
   },
   {
    "ronde": "demi",
@@ -90,7 +117,7 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-11T16:00"
+   "debut": "2026-12-11T19:30"
   },
   {
    "ronde": "demi",
