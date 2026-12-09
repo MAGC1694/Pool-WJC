@@ -5,20 +5,22 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-09T13:06:49+00:00",
+ "mis_a_jour": "2026-12-09T15:07:24+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 66,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "AUT-SLO"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-09T14:06:49.966778+01:00"
+   "donnees_du": "2026-12-09T16:07:24.735721+01:00"
   }
  },
  "bareme": {
@@ -109,6 +111,84 @@
    "departage": null
   },
   {
+   "participant": "Testeur Charlie",
+   "points": 10,
+   "pts_joueurs": 7,
+   "buts": 2,
+   "passes": 5,
+   "pts_equipe": 3,
+   "meilleur": {
+    "joueur": "Svit Habjanič",
+    "pays": "SLO",
+    "points": 4
+   },
+   "actifs": 4,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Domán Szongoth",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 1,
+     "points": 2,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Svit Habjanič",
+     "pays": "SLO",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 3,
+     "points": 4,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Mykola Kosarev",
+     "pays": "UKR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 1,
+     "points": 1,
+     "mj": 2,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "AUT",
+    "nom": "Autriche",
+    "mj": 3,
+    "W": 1,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 2,
+    "points": 3,
+    "statut": "actif"
+   },
+   "rang": 2,
+   "egalite": false,
+   "departage": null
+  },
+  {
    "participant": "Testeur Bravo",
    "points": 9,
    "pts_joueurs": 3,
@@ -180,84 +260,6 @@
     "OTL": 0,
     "L": 0,
     "points": 6,
-    "statut": "actif"
-   },
-   "rang": 2,
-   "egalite": false,
-   "departage": null
-  },
-  {
-   "participant": "Testeur Charlie",
-   "points": 7,
-   "pts_joueurs": 7,
-   "buts": 2,
-   "passes": 5,
-   "pts_equipe": 0,
-   "meilleur": {
-    "joueur": "Svit Habjanič",
-    "pays": "SLO",
-    "points": 4
-   },
-   "actifs": 4,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Domán Szongoth",
-     "pays": "HUN",
-     "debut": null,
-     "fin": null,
-     "buts": 1,
-     "passes": 1,
-     "points": 2,
-     "mj": 2,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "Svit Habjanič",
-     "pays": "SLO",
-     "debut": null,
-     "fin": null,
-     "buts": 1,
-     "passes": 3,
-     "points": 4,
-     "mj": 2,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Mykola Kosarev",
-     "pays": "UKR",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 1,
-     "points": 1,
-     "mj": 2,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "AUT",
-    "nom": "Autriche",
-    "mj": 2,
-    "W": 0,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 2,
-    "points": 0,
     "statut": "actif"
    },
    "rang": 3,
@@ -371,6 +373,19 @@
    "statut": "actif"
   },
   {
+   "code": "AUT",
+   "nom": "Autriche",
+   "mj": 3,
+   "W": 1,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 2,
+   "bp": 7,
+   "bc": 9,
+   "points": 3,
+   "statut": "actif"
+  },
+  {
    "code": "UKR",
    "nom": "Ukraine",
    "mj": 2,
@@ -399,27 +414,14 @@
   {
    "code": "SLO",
    "nom": "Slovénie",
-   "mj": 2,
+   "mj": 3,
    "W": 0,
    "OTW": 0,
    "OTL": 1,
-   "L": 1,
-   "bp": 8,
-   "bc": 11,
-   "points": 1,
-   "statut": "actif"
-  },
-  {
-   "code": "AUT",
-   "nom": "Autriche",
-   "mj": 2,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
    "L": 2,
-   "bp": 4,
-   "bc": 8,
-   "points": 0,
+   "bp": 9,
+   "bc": 14,
+   "points": 1,
    "statut": "actif"
   }
  ],
@@ -567,7 +569,7 @@
    ]
   }
  ],
- "matchs_joues": 6,
+ "matchs_joues": 7,
  "matchs_total": 9,
  "horaire": [
   {
@@ -1485,10 +1487,10 @@
    "equipe2": "SLO",
    "nom1": "Autriche",
    "nom2": "Slovénie",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 3,
+   "buts2": 1,
+   "decision": "REG",
+   "joue": true,
    "sommaire": null
   },
   {
