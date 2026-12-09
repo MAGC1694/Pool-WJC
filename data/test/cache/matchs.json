@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-09T19:39:37.018356+01:00",
+ "recupere_le": "2026-12-09T20:46:13.755839+01:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -69,8 +69,8 @@
    "ronde": "preliminaire",
    "equipe1": "DEN",
    "equipe2": "KAZ",
-   "buts1": null,
-   "buts2": null,
+   "buts1": 4,
+   "buts2": 3,
    "decision": "REG",
    "debut": "2026-12-09T16:00"
   },
@@ -82,6 +82,15 @@
    "buts2": null,
    "decision": "REG",
    "debut": "2026-12-09T19:30"
+  },
+  {
+   "ronde": "demi",
+   "equipe1": "DEN",
+   "equipe2": "UKR",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-11T16:00"
   },
   {
    "ronde": "demi",

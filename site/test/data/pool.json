@@ -5,20 +5,22 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-09T18:39:37+00:00",
+ "mis_a_jour": "2026-12-09T19:46:13+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 69,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "DEN-KAZ"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-09T19:39:37.018643+01:00"
+   "donnees_du": "2026-12-09T20:46:13.756094+01:00"
   }
  },
  "bareme": {
@@ -32,11 +34,11 @@
  "classement": [
   {
    "participant": "Testeur Alpha",
-   "points": 13,
+   "points": 16,
    "pts_joueurs": 7,
    "buts": 2,
    "passes": 5,
-   "pts_equipe": 6,
+   "pts_equipe": 9,
    "meilleur": {
     "joueur": "Alisher Sarkenov",
     "pays": "KAZ",
@@ -96,12 +98,12 @@
    "equipe": {
     "code": "DEN",
     "nom": "Danemark",
-    "mj": 2,
-    "W": 2,
+    "mj": 3,
+    "W": 3,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 6,
+    "points": 9,
     "statut": "actif"
    },
    "rang": 1,
@@ -174,11 +176,11 @@
    "equipe": {
     "code": "KAZ",
     "nom": "Kazakhstan",
-    "mj": 2,
+    "mj": 3,
     "W": 2,
     "OTW": 0,
     "OTL": 0,
-    "L": 0,
+    "L": 1,
     "points": 6,
     "statut": "actif"
    },
@@ -347,26 +349,26 @@
   {
    "code": "DEN",
    "nom": "Danemark",
-   "mj": 2,
-   "W": 2,
+   "mj": 3,
+   "W": 3,
    "OTW": 0,
    "OTL": 0,
    "L": 0,
-   "bp": 10,
-   "bc": 4,
-   "points": 6,
+   "bp": 14,
+   "bc": 7,
+   "points": 9,
    "statut": "actif"
   },
   {
    "code": "KAZ",
    "nom": "Kazakhstan",
-   "mj": 2,
+   "mj": 3,
    "W": 2,
    "OTW": 0,
    "OTL": 0,
-   "L": 0,
-   "bp": 10,
-   "bc": 5,
+   "L": 1,
+   "bp": 13,
+   "bc": 9,
    "points": 6,
    "statut": "actif"
   },
@@ -567,8 +569,8 @@
    ]
   }
  ],
- "matchs_joues": 7,
- "matchs_total": 9,
+ "matchs_joues": 8,
+ "matchs_total": 10,
  "horaire": [
   {
    "ronde": "preliminaire",
@@ -1572,10 +1574,10 @@
    "equipe2": "KAZ",
    "nom1": "Danemark",
    "nom2": "Kazakhstan",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 4,
+   "buts2": 3,
+   "decision": "REG",
+   "joue": true,
    "sommaire": null
   },
   {
@@ -1586,6 +1588,20 @@
    "equipe2": "HUN",
    "nom1": "Ukraine",
    "nom2": "Hongrie",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false,
+   "sommaire": null
+  },
+  {
+   "ronde": "demi",
+   "ronde_nom": "Demi-finale",
+   "debut": "2026-12-11T15:00+00:00",
+   "equipe1": "DEN",
+   "equipe2": "UKR",
+   "nom1": "Danemark",
+   "nom2": "Ukraine",
    "buts1": null,
    "buts2": null,
    "decision": null,
