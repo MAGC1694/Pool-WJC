@@ -222,6 +222,20 @@ def test_statuts_sans_quarts():
     assert st["AUT"] == "actif" and st["HUN"] == "actif"        # jouent encore le bronze
 
 
+def test_statuts_releg_encore_a_jouer():
+    """IDEE-026 : hors course aux médailles avec un match à venir → pas « elimine » avant son dernier match."""
+    cfg = {**CFG_BASE, "tournoi": {**CFG_BASE["tournoi"], "nb_matchs_preliminaires": 1, "nb_equipes_qualifiees": 4}}
+    demis = [P.Match("preliminaire", "DEN", "UKR", 3, 1),
+             P.Match("demi", "DEN", "KAZ"), P.Match("demi", "HUN", "UKR")]
+    serie = [P.Match("classement", "SLO", "AUT", 2, 1), P.Match("classement", "AUT", "SLO")]
+    st = P.statuts_equipes(demis + serie, cfg)
+    assert st["AUT"] == "hors_course" and st["SLO"] == "hors_course"
+    assert st["DEN"] == "actif"
+    serie[1] = P.Match("classement", "AUT", "SLO", 3, 2)
+    st = P.statuts_equipes(demis + serie, cfg)
+    assert st["AUT"] == "elimine" and st["SLO"] == "elimine"
+
+
 def test_blesse(tmp_path):
     """IDEE-008 : un joueur listé dans « blesses » est marqué blessé, même écrit sans accent."""
     lignes = [{"Nom": "A", "R1": "Ann Ün (CAN)", "R2": "Cal Trois (CAN)", "Éq": "CAN"}]
