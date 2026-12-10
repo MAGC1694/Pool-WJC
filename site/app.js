@@ -7,7 +7,8 @@
   const URL_CHANGELOG = document.currentScript && document.currentScript.src
     ? new URL("data/changelog.json", document.currentScript.src).href : "data/changelog.json";
   const RAFRAICHIR_MS = 5 * 60 * 1000;
-  // IDEE-008 : pas de badge tant qu'une équipe est en lice ; seulement Éliminé, médailles et Blessé
+  // IDEE-008 : pas de badge tant qu'une équipe est en lice ; seulement Éliminé, médailles et Blessé.
+  // IDEE-026 : « hors_course » (encore un match de relégation ou de classement) n'a pas de badge non plus
   const STATUTS = { elimine: "Éliminé", or: "Or", argent: "Argent", bronze: "Bronze" };
 
   const etat = { donnees: null, tri: { cle: "rang", sens: 1 }, ouverts: new Set(), filtre: "", sommaires: new Set() };

@@ -906,7 +906,7 @@ def fiches_equipes(matchs: list[Match], cfg: dict) -> dict[str, dict]:
 
 
 def statuts_equipes(matchs: list[Match], cfg: dict) -> dict[str, str]:
-    """actif | elimine | or | argent | bronze — déduit du parcours, puis forçages de la config."""
+    """actif | hors_course | elimine | or | argent | bronze — déduit du parcours, puis forçages de la config."""
     equipes = {e for m in matchs for e in (m.equipe1, m.equipe2)} | set(cfg["tournoi"].get("equipes", []))
     statut = {e: "actif" for e in equipes}
     prelim = [m for m in matchs if m.ronde == "preliminaire"]
@@ -927,6 +927,12 @@ def statuts_equipes(matchs: list[Match], cfg: dict) -> dict[str, str]:
         elif m.ronde == "finale":
             statut[m.gagnant], statut[m.perdant] = "or", "argent"
         # perdant d'une demi-finale : reste « actif » (il joue encore le match de bronze)
+    # IDEE-026 : hors de la course aux médailles mais encore un match à l'horaire (relégation, classement) :
+    # pas de badge ni de noms grisés (ses joueurs accumulent encore des points) ; « elimine » après son dernier match
+    a_jouer = {e for m in matchs if not m.joue for e in (m.equipe1, m.equipe2)}
+    for e, s in statut.items():
+        if s == "elimine" and e in a_jouer:
+            statut[e] = "hors_course"
     statut.update({normaliser_code(k) or k: v for k, v in cfg.get("statut_equipes_force", {}).items()})
     return statut
 
