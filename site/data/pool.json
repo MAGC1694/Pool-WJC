@@ -1,11 +1,11 @@
 {
- "version": "1.6.2",
+ "version": "1.7.0",
  "tournoi": {
   "nom": "Championnat mondial junior 2027 — Edmonton / Red Deer",
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-10T14:52:58+00:00",
+ "mis_a_jour": "2026-12-10T14:58:02+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -17,7 +17,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-10T08:52:58.312620-06:00"
+   "donnees_du": "2026-12-10T08:58:02.693212-06:00"
   }
  },
  "bareme": {
@@ -2262,6 +2262,863 @@
    "sommaire": null
   }
  ],
+ "hof": {
+  "editions": [
+   {
+    "annee": 2026,
+    "lieu": "Minnesota",
+    "source": "Excel du pool 2026",
+    "logo": "img/hof/2026.png",
+    "couleurs": {
+     "fond1": "#14306a",
+     "fond2": "#c8102e",
+     "accent": "#4aa8e8"
+    },
+    "participants": 21,
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "William Roy",
+      "inscrit": "William Roy",
+      "points": 111,
+      "medaille": "or",
+      "trash_bowl": false
+     },
+     {
+      "rang": 2,
+      "nom": "Louis B.",
+      "inscrit": "Louis B.",
+      "points": 106,
+      "medaille": "argent",
+      "trash_bowl": false
+     },
+     {
+      "rang": 3,
+      "nom": "Alex Gagnon",
+      "inscrit": "Alex Gagnon",
+      "points": 105,
+      "medaille": "bronze",
+      "trash_bowl": false
+     },
+     {
+      "rang": 4,
+      "nom": "Cazounet",
+      "inscrit": "Charly Cazes",
+      "points": 102,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 4,
+      "nom": "Paul-Raph",
+      "inscrit": "Paul-Raph",
+      "points": 102,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 6,
+      "nom": "Fred Arsenault",
+      "inscrit": "Fred Arsenault",
+      "points": 100,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 7,
+      "nom": "Alex Charbonneau",
+      "inscrit": "Alex Charbonneau",
+      "points": 98,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 7,
+      "nom": "Val Morin",
+      "inscrit": "Val Morin",
+      "points": 98,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 9,
+      "nom": "Mathieu DL",
+      "inscrit": "Mathieu DL",
+      "points": 97,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 9,
+      "nom": "Mike",
+      "inscrit": "Mike",
+      "points": 97,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 11,
+      "nom": "Noah Iracà",
+      "inscrit": "Noah Iracà",
+      "points": 96,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 12,
+      "nom": "Gab Carrière",
+      "inscrit": "Gab Carrière",
+      "points": 94,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 13,
+      "nom": "Antoine Brisson",
+      "inscrit": "Antoine Brisson",
+      "points": 93,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 13,
+      "nom": "Éli",
+      "inscrit": "Éli",
+      "points": 93,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 15,
+      "nom": "Anthony Jennis",
+      "inscrit": "Anthony Jennis",
+      "points": 92,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 15,
+      "nom": "Hakimo",
+      "inscrit": "Hakimo",
+      "points": 92,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 17,
+      "nom": "Charles-Oli D.",
+      "inscrit": "Charles-Oli D.",
+      "points": 91,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 17,
+      "nom": "Marc-Antoine",
+      "inscrit": "Marc-Antoine",
+      "points": 91,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 19,
+      "nom": "F-A Levasseur",
+      "inscrit": "F-A Levasseur",
+      "points": 87,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 19,
+      "nom": "Mikka Iracà",
+      "inscrit": "Mikka Iracà",
+      "points": 87,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 21,
+      "nom": "Ponik",
+      "inscrit": "Ponik",
+      "points": 84,
+      "medaille": null,
+      "trash_bowl": true
+     }
+    ]
+   },
+   {
+    "annee": 2025,
+    "lieu": "Ottawa",
+    "source": "Capture du classement final 2025",
+    "logo": "img/hof/2025.png",
+    "couleurs": {
+     "fond1": "#ce202e",
+     "fond2": "#79242f",
+     "accent": "#ff5a5f"
+    },
+    "participants": 22,
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "Alexandre Doucet",
+      "inscrit": "Alexandre D.",
+      "points": 94,
+      "medaille": "or",
+      "trash_bowl": false
+     },
+     {
+      "rang": 2,
+      "nom": "Ponik",
+      "inscrit": "Ponik",
+      "points": 90,
+      "medaille": "argent",
+      "trash_bowl": false
+     },
+     {
+      "rang": 3,
+      "nom": "Mathieu DL",
+      "inscrit": "Mathieu DL",
+      "points": 89,
+      "medaille": "bronze",
+      "trash_bowl": false
+     },
+     {
+      "rang": 4,
+      "nom": "Marc-Antoine",
+      "inscrit": "Marc",
+      "points": 87,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 5,
+      "nom": "Louis B.",
+      "inscrit": "Louis B.",
+      "points": 76,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 6,
+      "nom": "F-A Levasseur",
+      "inscrit": "F-A Levasseur",
+      "points": 75,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 6,
+      "nom": "Hakimo",
+      "inscrit": "Hakim",
+      "points": 75,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 8,
+      "nom": "Laurence",
+      "inscrit": "Laurence",
+      "points": 73,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 9,
+      "nom": "Antoine Brisson",
+      "inscrit": "Antoine Brisson",
+      "points": 70,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 9,
+      "nom": "William Roy",
+      "inscrit": "William Roy",
+      "points": 70,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 11,
+      "nom": "Gab Carrière",
+      "inscrit": "Gab Carrière",
+      "points": 69,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 11,
+      "nom": "Mike",
+      "inscrit": "Mik Lapointe",
+      "points": 69,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 13,
+      "nom": "Alex Charbonneau",
+      "inscrit": "Alexandre C.",
+      "points": 66,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 14,
+      "nom": "Fred Arsenault",
+      "inscrit": "Fred Arsenault",
+      "points": 65,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 15,
+      "nom": "Val Morin",
+      "inscrit": "Val Morin",
+      "points": 59,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 16,
+      "nom": "Paul-Raph",
+      "inscrit": "Paul-Raph",
+      "points": 58,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 17,
+      "nom": "Éli",
+      "inscrit": "Éli",
+      "points": 57,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 18,
+      "nom": "Jean-Simon",
+      "inscrit": "Jean-Simon",
+      "points": 52,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 19,
+      "nom": "Anthony Jennis",
+      "inscrit": "Anthony Jennis",
+      "points": 51,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 19,
+      "nom": "Mikka Iracà",
+      "inscrit": "Mikka",
+      "points": 51,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 21,
+      "nom": "Cazounet",
+      "inscrit": "Cazounet",
+      "points": 49,
+      "medaille": null,
+      "trash_bowl": true
+     },
+     {
+      "rang": 21,
+      "nom": "Charles-Oli D.",
+      "inscrit": "Charles-Olivier",
+      "points": 49,
+      "medaille": null,
+      "trash_bowl": true
+     }
+    ]
+   },
+   {
+    "annee": 2024,
+    "lieu": "Göteborg",
+    "source": "Excel du pool 2024 (barème différent : gardiens inclus, points décimaux)",
+    "logo": "img/hof/2024.png",
+    "couleurs": {
+     "fond1": "#0f2f6e",
+     "fond2": "#1c56b0",
+     "accent": "#f6c800"
+    },
+    "participants": 8,
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "Anthony Jennis",
+      "inscrit": "Anthony Jenis",
+      "points": 127.7,
+      "medaille": "or",
+      "trash_bowl": false
+     },
+     {
+      "rang": 2,
+      "nom": "Fred Arsenault",
+      "inscrit": "Arsenschnaille, Frederouchnik",
+      "points": 126.4,
+      "medaille": "argent",
+      "trash_bowl": false
+     },
+     {
+      "rang": 3,
+      "nom": "Cazounet",
+      "inscrit": "Charles-Antoine Cazes",
+      "points": 116.7,
+      "medaille": "bronze",
+      "trash_bowl": false
+     },
+     {
+      "rang": 4,
+      "nom": "Antoine Brisson",
+      "inscrit": "Antoine Brisson",
+      "points": 112.2,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 5,
+      "nom": "Gab Carrière",
+      "inscrit": "Gabriel Carrière",
+      "points": 111.7,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 6,
+      "nom": "Marc-Antoine",
+      "inscrit": "Marc-A",
+      "points": 111.2,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 7,
+      "nom": "Alex Charbonneau",
+      "inscrit": "Alexandre Charbonneau",
+      "points": 105.3,
+      "medaille": null,
+      "trash_bowl": false
+     },
+     {
+      "rang": 8,
+      "nom": "Alexandre Doucet",
+      "inscrit": "Alexandre Doucet",
+      "points": 97.7,
+      "medaille": null,
+      "trash_bowl": true
+     }
+    ]
+   }
+  ],
+  "medailles": [
+   {
+    "nom": "Anthony Jennis",
+    "participations": 3,
+    "or": 1,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025,
+     2024
+    ],
+    "recompenses": [
+     {
+      "annee": 2024,
+      "type": "or"
+     }
+    ],
+    "rang": 1
+   },
+   {
+    "nom": "William Roy",
+    "participations": 2,
+    "or": 1,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [
+     {
+      "annee": 2026,
+      "type": "or"
+     }
+    ],
+    "rang": 1
+   },
+   {
+    "nom": "Alexandre Doucet",
+    "participations": 2,
+    "or": 1,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 1,
+    "annees": [
+     2025,
+     2024
+    ],
+    "recompenses": [
+     {
+      "annee": 2024,
+      "type": "trash"
+     },
+     {
+      "annee": 2025,
+      "type": "or"
+     }
+    ],
+    "rang": 1
+   },
+   {
+    "nom": "Fred Arsenault",
+    "participations": 3,
+    "or": 0,
+    "argent": 1,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025,
+     2024
+    ],
+    "recompenses": [
+     {
+      "annee": 2024,
+      "type": "argent"
+     }
+    ],
+    "rang": 4
+   },
+   {
+    "nom": "Louis B.",
+    "participations": 2,
+    "or": 0,
+    "argent": 1,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [
+     {
+      "annee": 2026,
+      "type": "argent"
+     }
+    ],
+    "rang": 4
+   },
+   {
+    "nom": "Ponik",
+    "participations": 2,
+    "or": 0,
+    "argent": 1,
+    "bronze": 0,
+    "trash_bowl": 1,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [
+     {
+      "annee": 2025,
+      "type": "argent"
+     },
+     {
+      "annee": 2026,
+      "type": "trash"
+     }
+    ],
+    "rang": 4
+   },
+   {
+    "nom": "Cazounet",
+    "participations": 3,
+    "or": 0,
+    "argent": 0,
+    "bronze": 1,
+    "trash_bowl": 1,
+    "annees": [
+     2026,
+     2025,
+     2024
+    ],
+    "recompenses": [
+     {
+      "annee": 2024,
+      "type": "bronze"
+     },
+     {
+      "annee": 2025,
+      "type": "trash"
+     }
+    ],
+    "rang": 7
+   },
+   {
+    "nom": "Mathieu DL",
+    "participations": 2,
+    "or": 0,
+    "argent": 0,
+    "bronze": 1,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [
+     {
+      "annee": 2025,
+      "type": "bronze"
+     }
+    ],
+    "rang": 7
+   },
+   {
+    "nom": "Alex Gagnon",
+    "participations": 1,
+    "or": 0,
+    "argent": 0,
+    "bronze": 1,
+    "trash_bowl": 0,
+    "annees": [
+     2026
+    ],
+    "recompenses": [
+     {
+      "annee": 2026,
+      "type": "bronze"
+     }
+    ],
+    "rang": 7
+   },
+   {
+    "nom": "Alex Charbonneau",
+    "participations": 3,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025,
+     2024
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Antoine Brisson",
+    "participations": 3,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025,
+     2024
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Gab Carrière",
+    "participations": 3,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025,
+     2024
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Marc-Antoine",
+    "participations": 3,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025,
+     2024
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Éli",
+    "participations": 2,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "F-A Levasseur",
+    "participations": 2,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Hakimo",
+    "participations": 2,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Mike",
+    "participations": 2,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Mikka Iracà",
+    "participations": 2,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Paul-Raph",
+    "participations": 2,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Val Morin",
+    "participations": 2,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Charles-Oli D.",
+    "participations": 2,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 1,
+    "annees": [
+     2026,
+     2025
+    ],
+    "recompenses": [
+     {
+      "annee": 2025,
+      "type": "trash"
+     }
+    ],
+    "rang": null
+   },
+   {
+    "nom": "Jean-Simon",
+    "participations": 1,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2025
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Laurence",
+    "participations": 1,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2025
+    ],
+    "recompenses": [],
+    "rang": null
+   },
+   {
+    "nom": "Noah Iracà",
+    "participations": 1,
+    "or": 0,
+    "argent": 0,
+    "bronze": 0,
+    "trash_bowl": 0,
+    "annees": [
+     2026
+    ],
+    "recompenses": [],
+    "rang": null
+   }
+  ]
+ },
  "avertissements": [
   "Statistiques des joueurs : source indisponible, données du cache utilisées (https://www.eliteprospects.com/league/wjc-20/stats/2026-2027 : 403 Client Error: Forbidden for url: https://www.eliteprospects.com/league/wjc-20/stats/2026-2027)"
  ]
