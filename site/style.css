@@ -400,9 +400,6 @@ h1 { letter-spacing: .005em; }
 .podium-2 .rang-pastille { background: #c9d0da; color: #111; }
 .podium-3 .rang-pastille { background: #d38c50; color: #111; }
 .ligne-participant[class*="podium-"] .rang { color: inherit; font-size: inherit; }
-.ligne-participant[class*="podium-"] td:first-child { box-shadow: none; }
-.ligne-participant[class*="podium-"] { background: transparent; }
-.ligne-participant[class*="podium-"]:hover, .ligne-participant[class*="podium-"].ouverte { background: rgba(206, 32, 46, .08); }
 .points { font-size: 26px; }
 .sous-ligne { display: none; }
 .point-direct { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--rouge-vif); margin-right: 5px; }
