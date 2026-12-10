@@ -15,9 +15,12 @@ point = _pdj.read_text(encoding="utf-8") if _pdj.exists() else "null"
 # IDEE-017 : drapeaux intégrés en data URI (l'aperçu est un seul fichier).
 drapeaux = {f.stem: "data:image/svg+xml;base64," + base64.b64encode(f.read_bytes()).decode()
             for f in sorted((site / "img" / "drapeaux").glob("*.svg"))}
+# IDEE-006 : logos des éditions du HOF (insérés par app.js) intégrés en data URI
+images = {f"img/hof/{f.name}": "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()
+          for f in sorted((site / "img" / "hof").glob("*.png"))}
 html = re.sub(r'<link rel="stylesheet" href="style.css[^"]*">', lambda m: f"<style>\n{css}\n</style>", html)
 html = re.sub(r'<script src="app.js[^"]*"></script>', lambda m: 
-                    f"<script>window.POOL_DATA = {json.dumps(json.loads(data), ensure_ascii=False)};\nwindow.POOL_CHANGELOG = {(site / 'data' / 'changelog.json').read_text(encoding='utf-8')};\nwindow.POOL_DRAPEAUX = {json.dumps(drapeaux)};\nwindow.POOL_POINT = {point};</script>\n<script>\n{js}\n</script>", html)
+                    f"<script>window.POOL_DATA = {json.dumps(json.loads(data), ensure_ascii=False)};\nwindow.POOL_CHANGELOG = {(site / 'data' / 'changelog.json').read_text(encoding='utf-8')};\nwindow.POOL_DRAPEAUX = {json.dumps(drapeaux)};\nwindow.POOL_POINT = {point};\nwindow.POOL_IMAGES = {json.dumps(images)};</script>\n<script>\n{js}\n</script>", html)
 import base64
 for img in sorted((site / "img").glob("*.png")) if (site / "img").exists() else []:
     b64 = base64.b64encode(img.read_bytes()).decode()

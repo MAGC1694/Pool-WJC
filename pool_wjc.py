@@ -1206,6 +1206,7 @@ def palmares(cfg: dict, classement: list[dict], matchs: list[Match], statuts: di
     if finale_jouee and classement:
         rangs = rang_final_equipes(matchs, statuts)
         auto = {"annee": annee, "lieu": cfg["tournoi"].get("lieu", ""), "auto": True,
+                "logo": cfg["tournoi"].get("logo", ""), "couleurs": cfg["tournoi"].get("couleurs", {}),
                 "source": "Classement final du pool (ajouté automatiquement)",
                 "classement": [{"nom": c["participant"], "points": c["points"],
                                 "rang_equipe": rangs.get((c.get("equipe") or {}).get("code"))} for c in classement]}
@@ -1221,6 +1222,7 @@ def palmares(cfg: dict, classement: list[dict], matchs: list[Match], statuts: di
     for e in sorted(donnees["editions"], key=lambda e: -e["annee"]):
         cl = classer_edition(e["classement"], noms)
         editions.append({"annee": e["annee"], "lieu": e.get("lieu", ""), "source": e.get("source", ""),
+                         "logo": e.get("logo", ""), "couleurs": e.get("couleurs", {}),
                          "participants": len(cl), "classement": cl})
         for l in cl:
             t = tableau.setdefault(l["nom"], {"nom": l["nom"], "participations": 0, "or": 0, "argent": 0,

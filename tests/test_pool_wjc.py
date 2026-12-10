@@ -319,8 +319,8 @@ def test_hof_editions_passees():
     assert podium(2026) == [("William Roy", "or"), ("Louis B.", "argent"), ("Alex Gagnon", "bronze")]
     assert podium(2024)[0] == ("Anthony Jennis", "or")           # surnom « Anthony Jenis » régularisé
     trash25 = {l["nom"] for l in par_annee[2025]["classement"] if l["trash_bowl"]}
-    assert trash25 == {"Charly Cazes", "Charles-Oli D."}         # Trash Bowl 2025 partagé (49 pts)
-    cazes = next(t for t in hof["medailles"] if t["nom"] == "Charly Cazes")
+    assert trash25 == {"Cazounet", "Charles-Oli D."}         # Trash Bowl 2025 partagé (49 pts)
+    cazes = next(t for t in hof["medailles"] if t["nom"] == "Cazounet")
     assert (cazes["participations"], cazes["bronze"], cazes["trash_bowl"]) == (3, 1, 1)
     assert [t["nom"] for t in hof["medailles"][:1]] == ["Anthony Jennis"]
 
