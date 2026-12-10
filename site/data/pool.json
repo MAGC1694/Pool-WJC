@@ -1,11 +1,11 @@
 {
- "version": "1.10.2",
+ "version": "1.10.3",
  "tournoi": {
   "nom": "Championnat mondial junior 2027 — Edmonton / Red Deer",
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-10T18:58:50+00:00",
+ "mis_a_jour": "2026-12-10T19:43:10+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -17,7 +17,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-10T12:58:50.884663-06:00"
+   "donnees_du": "2026-12-10T13:43:10.673193-06:00"
   }
  },
  "bareme": {

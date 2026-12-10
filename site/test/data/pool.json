@@ -1,11 +1,11 @@
 {
- "version": "1.10.2",
+ "version": "1.10.3",
  "tournoi": {
   "nom": "TEST — Mondial junior Division I A (Budapest)",
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-10T18:58:51+00:00",
+ "mis_a_jour": "2026-12-10T19:43:11+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -18,7 +18,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-10T19:58:51.718904+01:00"
+   "donnees_du": "2026-12-10T20:43:11.698427+01:00"
   }
  },
  "bareme": {
