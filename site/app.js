@@ -283,7 +283,7 @@
     const direct = enDirect();
     $("#table-classement tbody").innerHTML = lignes.length ? lignes.map((p) => {
       const ouvert = etat.ouverts.has(p.participant);
-      const dep = p.departage ? `<span class="departage">devant au bris d'égalité (${esc(p.departage)})</span>` : "";
+      const dep = p.departage ? `<span class="departage">départagé au bris d'égalité (${esc(p.departage)})</span>` : "";
       const podium = p.rang <= 3 ? ` podium-${p.rang}` : "";
       const nbDirect = p.choix.filter((c) => direct.has(c.pays)).length + (p.equipe && direct.has(p.equipe.code) ? 1 : 0);
       const pastille = nbDirect ? ` <span class="pastille-direct" title="${nbDirect} choix en train de jouer">En direct · ${nbDirect}</span>` : "";
@@ -294,7 +294,7 @@
         : p.equipe ? `${esc(p.equipe.nom)} · ${p.pts_equipe} pt${p.pts_equipe > 1 ? "s" : ""}` : "";
       return `
       <tr class="ligne-participant${podium}${ouvert ? " ouverte" : ""}" data-p="${esc(p.participant)}" tabindex="0" aria-expanded="${ouvert}">
-        <td class="rang rang--${p.rang}"><span class="rang-pastille">${p.rang}</span>${p.egalite ? '<span class="egal" title="Égalité parfaite">É</span>' : ""}</td>
+        <td class="rang rang--${p.rang}"><span class="rang-pastille">${p.rang}</span>${p.egalite ? '<span class="egal" title="Égalité">É</span>' : ""}</td>
         <td><span class="nom">${esc(p.participant)}</span>${pastille}${dep}<span class="sous-ligne">${sousLigne}</span></td>
         <td class="num points">${p.points}</td>
         <td class="num chiffre opt">${p.buts}</td>
@@ -509,7 +509,7 @@
     $("#pied").innerHTML = `
       <strong>Barème</strong> — But ${b.but} pt · Passe ${b.passe} pt · Équipe : victoire ${b.W} pts, victoire en prol./TB ${b.OTW} pts,
       défaite en prol./TB ${b.OTL} pt, défaite ${b.L} pt (ronde préliminaire et éliminatoire).<br>
-      <strong>Bris d'égalité</strong> — 1) buts des joueurs choisis · 2) points de l'équipe nationale · 3) meilleur pointeur de l'alignement.<br>
+      <strong>Égalités</strong> — Pendant le tournoi, les participants à égalité de points partagent le même rang. À la fin du tournoi, le bris d'égalité est le meilleur classement final de l'équipe nationale choisie ; si l'égalité persiste, la position est partagée.<br>
       Un joueur remplacé (blessure, retranchement) conserve les points obtenus avant la date du remplacement.<br>
       <span class="mention">Pool amical, non affilié à l'IIHF. Logo © IIHF.</span>
       ${d.version ? ` · <button type="button" class="lien-version" id="ouvrir-nouveautes" title="Voir les nouveautés">v${esc(d.version)}</button>` : ""}`;
