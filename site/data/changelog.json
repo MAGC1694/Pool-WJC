@@ -2,6 +2,23 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.9.0",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "Le pool s'installe comme une application sur votre téléphone, avec l'icône du Mondial junior 2027",
+        "Un petit bandeau propose l'installation une seule fois ; sur iPhone, il explique comment faire",
+        "Le lien « Installer l'application » en bas de page le rouvre au besoin",
+        "Sans connexion, l'application affiche le dernier classement chargé"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Application installable : icône sur l'écran d'accueil, ouverture en plein écran, toujours à jour comme le site (IDEE-032 ; application web, sans App Store ni Google Play).",
+          "Bandeau « Installer l'application » : bouton direct sur Android, mode d'emploi sur iPhone ; affiché une fois, refermable.",
+          "Page de test : application distincte « Pool TEST », icône marquée TEST."
+        ]
+      }
+    },
+    {
       "version": "1.8.0",
       "date": "2026-12-10",
       "nouveautes": [

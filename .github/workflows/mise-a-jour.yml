@@ -31,6 +31,8 @@ on:
       - ".github/workflows/mise-a-jour.yml"
       - "data/test/**"
       - "site/test/index.html"
+      - "site/test/manifest.webmanifest"
+      - "site/test/img/**"
 
 permissions:
   contents: write    # pour enregistrer le cache et l'historique dans le dépôt

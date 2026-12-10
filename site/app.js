@@ -592,7 +592,7 @@
   // ─── IDEE-032 : application installable ───
   // Bandeau proposé une seule fois (mémorisé dans le navigateur), refermable ; le lien
   // « Installer l'application » du bas de page le rouvre au besoin.
-  const CLE_INSTALLER = "pool-wjc-installer-vu";
+  const CLE_INSTALLER = "pool-wjc-installer-vu:" + location.pathname; // page de test : bandeau distinct
   const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   let invite = null; // événement beforeinstallprompt (Chrome, Edge, Samsung Internet)
@@ -637,9 +637,10 @@
     }
   });
   // Service worker : nécessaire à l'installation ; « réseau d'abord » (voir sw.js).
-  const manifeste = document.querySelector('link[rel="manifest"]');
-  if ("serviceWorker" in navigator && manifeste && location.protocol === "https:") {
-    navigator.serviceWorker.register(new URL("sw.js", manifeste.href)).catch(() => {});
+  // Un seul service worker, à la racine du site (à côté d'app.js) : il couvre aussi /test/.
+  const scriptApp = document.querySelector('script[src*="app.js"]');
+  if ("serviceWorker" in navigator && scriptApp && location.protocol === "https:") {
+    navigator.serviceWorker.register(new URL("sw.js", scriptApp.src)).catch(() => {});
   }
 
   charger();
