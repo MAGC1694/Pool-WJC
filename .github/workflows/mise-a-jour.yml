@@ -17,6 +17,7 @@ on:
     paths:
       - "data/selections.xlsx"
       - "data/manuel/**"
+      - "data/palmares/**"
       - "config/**"
       - "site/index.html"
       - "site/style.css"

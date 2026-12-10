@@ -149,6 +149,7 @@
     rendreEquipes(d);
     rendreJoueurs(d);
     rendreHoraire(d);
+    rendreHof(d);
     rendrePied(d);
   }
 
@@ -423,6 +424,70 @@
     }).join("");
     return `<div class="sommaire"><ol class="sommaire__liste">${lignes}</ol>
       <p class="sommaire__legende"><span class="repeche">En rouge</span> : joueurs repêchés dans le pool.</p></div>`;
+  }
+
+  // ─── IDEE-006 : Hall of Fame ───
+  // Podium et Trash Bowl de chaque édition (la plus récente en premier), puis le tableau des médailles.
+  const nombre = (n) => Number(n).toLocaleString("fr-CA");
+  const NOMS_MEDAILLES = { or: "Or", argent: "Argent", bronze: "Bronze" };
+  function rendreHof(d) {
+    const hof = d.hof;
+    document.querySelectorAll('[data-onglet="hof"]').forEach((b) => (b.hidden = !hof));
+    if (!hof) return;
+    const nomHof = (l) => `<span class="hof__nom">${esc(l.nom)}</span>${l.inscrit && l.inscrit !== l.nom
+      ? `<span class="hof__inscrit">inscrit sous « ${esc(l.inscrit)} »</span>` : ""}`;
+    const editions = hof.editions.map((e) => {
+      const podium = e.classement.filter((l) => l.medaille).map((l) => `
+        <li class="hof__ligne hof__ligne--${l.medaille}">
+          <span class="hof__medaille" title="${NOMS_MEDAILLES[l.medaille]}">${l.rang}</span>
+          <span class="hof__qui">${nomHof(l)}</span>
+          <span class="hof__pts">${nombre(l.points)}<small> pts</small></span>
+        </li>`).join("");
+      const derniers = e.classement.filter((l) => l.trash_bowl);
+      const trash = derniers.length ? `
+        <li class="hof__ligne hof__ligne--trash">
+          <span class="hof__medaille hof__medaille--trash" title="Trash Bowl : dernière place">TB</span>
+          <span class="hof__qui"><span class="hof__etiquette">Trash Bowl${derniers.length > 1 ? " · partagé" : ""}</span>
+            ${derniers.map(nomHof).join('<span class="hof__et">et</span>')}</span>
+          <span class="hof__pts">${nombre(derniers[0].points)}<small> pts</small></span>
+        </li>` : "";
+      const complet = e.classement.map((l) => `<tr${l.medaille ? ` class="hof__cl--${l.medaille}"` : ""}>
+        <td class="num">${l.rang}</td><td>${esc(l.nom)}${l.inscrit !== l.nom ? ` <small>(${esc(l.inscrit)})</small>` : ""}</td>
+        <td class="num">${nombre(l.points)}</td></tr>`).join("");
+      return `
+      <article class="hof__edition">
+        <header class="hof__entete">
+          <span class="hof__annee">${esc(e.annee)}</span>
+          <span class="hof__lieu">${esc(e.lieu)}<small>${e.participants} participants</small></span>
+        </header>
+        <ol class="hof__podium">${podium}${trash}</ol>
+        <details class="hof__complet"><summary>Classement complet</summary>
+          <table class="hof__table-complet">${complet}</table>
+          ${e.source ? `<p class="hof__source">Source : ${esc(e.source)}</p>` : ""}
+        </details>
+      </article>`;
+    }).join("");
+    const cellule = (n, cl) => `<td class="num hof__compte${n ? ` hof__compte--${cl}` : ""}">${n ? `<span>${n}</span>` : "·"}</td>`;
+    const tableau = hof.medailles.map((t) => `
+      <tr${t.or + t.argent + t.bronze ? "" : ' class="hof__sans"'}>
+        <td class="num">${t.rang ?? ""}</td>
+        <td><span class="hof__nom">${esc(t.nom)}</span><span class="hof__annees">${t.annees.slice().sort().join(" · ")}</span></td>
+        <td class="num chiffre">${t.participations}</td>
+        ${cellule(t.or, "or")}${cellule(t.argent, "argent")}${cellule(t.bronze, "bronze")}${cellule(t.trash_bowl, "trash")}
+      </tr>`).join("");
+    $("#hof").innerHTML = `
+      <h2 class="hof__titre">Hall of Fame</h2>
+      <p class="hof__intro">Les podiums et le Trash Bowl (dernière place) de chaque édition du pool. L'édition en cours s'ajoute à la fin du tournoi.</p>
+      <div class="hof__editions">${editions}</div>
+      <h2 class="hof__titre">Tableau des médailles</h2>
+      <p class="hof__intro">Classé par or, puis argent, puis bronze. Chaque participant est inscrit sous son nom actuel, peu importe le surnom utilisé cette année-là.</p>
+      <div class="table-cadre">
+        <table class="table hof__tableau">
+          <thead><tr><th class="num">#</th><th>Participant</th><th class="num" title="Nombre de participations">Part.</th>
+            <th class="num">Or</th><th class="num">Arg.</th><th class="num">Br.</th><th class="num" title="Trash Bowl (dernière place)">TB</th></tr></thead>
+          <tbody>${tableau}</tbody>
+        </table>
+      </div>`;
   }
 
   function rendrePied(d) {

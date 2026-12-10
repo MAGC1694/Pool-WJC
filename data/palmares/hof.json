@@ -1,0 +1,93 @@
+{
+  "_aide": "Hall of Fame (IDEE-006). Une entrée par édition passée : le classement final complet, avec le nom tel qu'inscrit cette année-là. « noms » ramène chaque surnom au nom officiel affiché (nom le plus récent ; remplacé par le nom du pool 2027 à l'arrivée du vrai Excel). L'édition en cours s'ajoute toute seule quand la finale du tournoi est jouée. Sources : Excel 2024, capture du classement final 2025, Excel 2026.",
+  "noms": {
+    "Marc-A": "Marc-Antoine",
+    "Marc": "Marc-Antoine",
+    "Charles-Antoine Cazes": "Charly Cazes",
+    "Cazounet": "Charly Cazes",
+    "Arsenschnaille, Frederouchnik": "Fred Arsenault",
+    "Anthony Jenis": "Anthony Jennis",
+    "Gabriel Carrière": "Gab Carrière",
+    "Alexandre Charbonneau": "Alex Charbonneau",
+    "Alexandre C.": "Alex Charbonneau",
+    "Alexandre D.": "Alexandre Doucet",
+    "Hakim": "Hakimo",
+    "Mik Lapointe": "Mike",
+    "Mikka": "Mikka Iracà",
+    "Charles-Olivier": "Charles-Oli D."
+  },
+  "editions": [
+    {
+      "annee": 2026,
+      "lieu": "Minneapolis–Saint Paul",
+      "source": "Excel du pool 2026",
+      "classement": [
+        {"nom": "William Roy", "points": 111},
+        {"nom": "Louis B.", "points": 106},
+        {"nom": "Alex Gagnon", "points": 105},
+        {"nom": "Paul-Raph", "points": 102},
+        {"nom": "Charly Cazes", "points": 102},
+        {"nom": "Fred Arsenault", "points": 100},
+        {"nom": "Alex Charbonneau", "points": 98},
+        {"nom": "Val Morin", "points": 98},
+        {"nom": "Mathieu DL", "points": 97},
+        {"nom": "Mike", "points": 97},
+        {"nom": "Noah Iracà", "points": 96},
+        {"nom": "Gab Carrière", "points": 94},
+        {"nom": "Éli", "points": 93},
+        {"nom": "Antoine Brisson", "points": 93},
+        {"nom": "Hakimo", "points": 92},
+        {"nom": "Anthony Jennis", "points": 92},
+        {"nom": "Marc-Antoine", "points": 91},
+        {"nom": "Charles-Oli D.", "points": 91},
+        {"nom": "F-A Levasseur", "points": 87},
+        {"nom": "Mikka Iracà", "points": 87},
+        {"nom": "Ponik", "points": 84}
+      ]
+    },
+    {
+      "annee": 2025,
+      "lieu": "Ottawa",
+      "source": "Capture du classement final 2025",
+      "classement": [
+        {"nom": "Alexandre D.", "points": 94},
+        {"nom": "Ponik", "points": 90},
+        {"nom": "Mathieu DL", "points": 89},
+        {"nom": "Marc", "points": 87},
+        {"nom": "Louis B.", "points": 76},
+        {"nom": "Hakim", "points": 75},
+        {"nom": "F-A Levasseur", "points": 75},
+        {"nom": "Laurence", "points": 73},
+        {"nom": "Antoine Brisson", "points": 70},
+        {"nom": "William Roy", "points": 70},
+        {"nom": "Mik Lapointe", "points": 69},
+        {"nom": "Gab Carrière", "points": 69},
+        {"nom": "Alexandre C.", "points": 66},
+        {"nom": "Fred Arsenault", "points": 65},
+        {"nom": "Val Morin", "points": 59},
+        {"nom": "Paul-Raph", "points": 58},
+        {"nom": "Éli", "points": 57},
+        {"nom": "Jean-Simon", "points": 52},
+        {"nom": "Mikka", "points": 51},
+        {"nom": "Anthony Jennis", "points": 51},
+        {"nom": "Charles-Olivier", "points": 49},
+        {"nom": "Cazounet", "points": 49}
+      ]
+    },
+    {
+      "annee": 2024,
+      "lieu": "Göteborg",
+      "source": "Excel du pool 2024 (barème différent : gardiens inclus, points décimaux)",
+      "classement": [
+        {"nom": "Anthony Jenis", "points": 127.7},
+        {"nom": "Arsenschnaille, Frederouchnik", "points": 126.4},
+        {"nom": "Charles-Antoine Cazes", "points": 116.7},
+        {"nom": "Antoine Brisson", "points": 112.2},
+        {"nom": "Gabriel Carrière", "points": 111.7},
+        {"nom": "Marc-A", "points": 111.2},
+        {"nom": "Alexandre Charbonneau", "points": 105.3},
+        {"nom": "Alexandre Doucet", "points": 97.7}
+      ]
+    }
+  ]
+}

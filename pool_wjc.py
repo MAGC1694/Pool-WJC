@@ -1152,6 +1152,96 @@ def horaire(cfg: dict, matchs: list[Match], repeches: set[str] | None = None) ->
     return sorted(res, key=lambda x: (x["debut"] or "9999", x["equipe1"]))
 
 
+# ════════════════════════════════════════════════════════════════════════════
+# 11. HALL OF FAME (IDEE-006)
+# ════════════════════════════════════════════════════════════════════════════
+
+MEDAILLES = {1: "or", 2: "argent", 3: "bronze"}
+
+
+def rang_final_equipes(matchs: list[Match], statuts: dict[str, str]) -> dict[str, int]:
+    """Rang final approximatif de chaque équipe, pour le bris d'égalité du HOF :
+    or 1, argent 2, bronze 3, perdant du match de bronze 4, perdant d'un quart 5, les autres 9."""
+    rangs = {e: 9 for e in statuts}
+    for m in matchs:
+        if m.joue and m.ronde == "quart":
+            rangs[m.perdant] = 5
+        if m.joue and m.ronde == "bronze":
+            rangs[m.perdant] = 4
+    for e, s in statuts.items():
+        if s in ("or", "argent", "bronze"):
+            rangs[e] = {"or": 1, "argent": 2, "bronze": 3}[s]
+    return rangs
+
+
+def classer_edition(lignes: list[dict], noms: dict[str, str]) -> list[dict]:
+    """Classe une édition : points, puis meilleur rang final de l'équipe choisie (si connu).
+    Égalité parfaite = même rang (médaille partagée). Trash Bowl = tous les participants au plus bas total."""
+    def cle(l):
+        return (-l["points"], l.get("rang_equipe") or 99)
+    tri = sorted(lignes, key=lambda l: (cle(l), normaliser(l["nom"])))
+    bas = min((l["points"] for l in tri), default=None)
+    res = []
+    for i, l in enumerate(tri):
+        rang = res[-1]["rang"] if i and cle(l) == cle(tri[i - 1]) else i + 1
+        res.append({"rang": rang, "nom": noms.get(l["nom"], l["nom"]), "inscrit": l["nom"], "points": l["points"],
+                    "medaille": MEDAILLES.get(rang), "trash_bowl": len(tri) > 1 and l["points"] == bas})
+    return res
+
+
+def palmares(cfg: dict, classement: list[dict], matchs: list[Match], statuts: dict[str, str],
+             avert: list) -> dict | None:
+    """Podiums, Trash Bowl et tableau des médailles. L'édition en cours s'ajoute toute seule (et est
+    enregistrée dans le fichier du HOF) dès que la finale du tournoi est jouée."""
+    if not cfg.get("fichier_hof"):
+        return None
+    f = chemin_projet(cfg, cfg["fichier_hof"])
+    if not f.exists():
+        avert.append(f"Hall of Fame : fichier introuvable ({cfg['fichier_hof']}).")
+        return None
+    donnees = json.loads(f.read_text(encoding="utf-8"))
+    noms = donnees.get("noms", {})
+    annee = int(cfg["tournoi"]["date_fin"][:4])
+    finale_jouee = any(m.joue and m.ronde == "finale" for m in matchs)
+    if finale_jouee and classement:
+        rangs = rang_final_equipes(matchs, statuts)
+        auto = {"annee": annee, "lieu": cfg["tournoi"].get("lieu", ""), "auto": True,
+                "source": "Classement final du pool (ajouté automatiquement)",
+                "classement": [{"nom": c["participant"], "points": c["points"],
+                                "rang_equipe": rangs.get((c.get("equipe") or {}).get("code"))} for c in classement]}
+        anciennes = [e for e in donnees["editions"] if e["annee"] != annee]
+        if any(e["annee"] == annee and not e.get("auto") for e in donnees["editions"]):
+            auto = None   # édition saisie à la main : on ne l'écrase pas
+        if auto:
+            donnees["editions"] = sorted(anciennes + [auto], key=lambda e: -e["annee"])
+            texte = json.dumps(donnees, ensure_ascii=False, indent=2) + "\n"
+            if texte != f.read_text(encoding="utf-8"):
+                f.write_text(texte, encoding="utf-8")
+    editions, tableau = [], {}
+    for e in sorted(donnees["editions"], key=lambda e: -e["annee"]):
+        cl = classer_edition(e["classement"], noms)
+        editions.append({"annee": e["annee"], "lieu": e.get("lieu", ""), "source": e.get("source", ""),
+                         "participants": len(cl), "classement": cl})
+        for l in cl:
+            t = tableau.setdefault(l["nom"], {"nom": l["nom"], "participations": 0, "or": 0, "argent": 0,
+                                              "bronze": 0, "trash_bowl": 0, "annees": []})
+            t["participations"] += 1
+            t["annees"].append(e["annee"])
+            if l["medaille"]:
+                t[l["medaille"]] += 1
+            t["trash_bowl"] += l["trash_bowl"]
+    medailles = sorted(tableau.values(), key=lambda t: (-t["or"], -t["argent"], -t["bronze"],
+                                                        -t["participations"], t["trash_bowl"], normaliser(t["nom"])))
+    for i, t in enumerate(medailles):
+        cle = (t["or"], t["argent"], t["bronze"])
+        prec = medailles[i - 1] if i else None
+        if not any(cle):
+            t["rang"] = None   # sans médaille : pas de rang au tableau
+        else:
+            t["rang"] = prec["rang"] if prec and (prec["or"], prec["argent"], prec["bronze"]) == cle else i + 1
+    return {"editions": editions, "medailles": medailles}
+
+
 def diagnostic(cfg: dict) -> None:
     """Affiche ce que chaque source renvoie, sans rien écrire."""
     session = creer_session(cfg)
@@ -1201,6 +1291,9 @@ def main(argv: list[str] | None = None) -> int:
     resultat = calculer(cfg, participants, index, matchs, historique, avert)
     repeches = {" ".join(sorted(normaliser(j["joueur"]).split())) + f"|{j['pays']}" for j in resultat["joueurs_repeches"]}
     resultat["horaire"] = horaire(cfg, matchs, repeches)
+    hof = palmares(cfg, resultat["classement"], matchs, statuts_equipes(matchs, cfg), avert)
+    if hof:
+        resultat["hof"] = hof
     sortie = {
         "version": (RACINE / "VERSION").read_text(encoding="utf-8").strip() if (RACINE / "VERSION").exists() else "",
         "tournoi": {k: cfg["tournoi"][k] for k in ("nom", "date_debut", "date_fin")},

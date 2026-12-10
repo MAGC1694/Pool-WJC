@@ -306,3 +306,48 @@ def test_point_du_jour_format():
                 assert s["titre"] and isinstance(s["texte"], list)
             for sc in j.get("scores", []):
                 assert len(sc) == 4
+
+
+# ── IDEE-006 : Hall of Fame ─────────────────────────────────────────────────
+
+def test_hof_editions_passees():
+    cfg = P.charger_config(P.RACINE / "config" / "config.json")
+    hof = P.palmares(cfg, [], [], {}, [])
+    par_annee = {e["annee"]: e for e in hof["editions"]}
+    assert set(par_annee) == {2024, 2025, 2026}
+    podium = lambda a: [(l["nom"], l["medaille"]) for l in par_annee[a]["classement"] if l["medaille"]]
+    assert podium(2026) == [("William Roy", "or"), ("Louis B.", "argent"), ("Alex Gagnon", "bronze")]
+    assert podium(2024)[0] == ("Anthony Jennis", "or")           # surnom « Anthony Jenis » régularisé
+    trash25 = {l["nom"] for l in par_annee[2025]["classement"] if l["trash_bowl"]}
+    assert trash25 == {"Charly Cazes", "Charles-Oli D."}         # Trash Bowl 2025 partagé (49 pts)
+    cazes = next(t for t in hof["medailles"] if t["nom"] == "Charly Cazes")
+    assert (cazes["participations"], cazes["bronze"], cazes["trash_bowl"]) == (3, 1, 1)
+    assert [t["nom"] for t in hof["medailles"][:1]] == ["Anthony Jennis"]
+
+
+def test_hof_bris_egalite_equipe_puis_partage():
+    lignes = [{"nom": "A", "points": 50, "rang_equipe": 5}, {"nom": "B", "points": 50, "rang_equipe": 1},
+              {"nom": "C", "points": 40, "rang_equipe": 2}, {"nom": "D", "points": 40, "rang_equipe": 2},
+              {"nom": "E", "points": 10}, {"nom": "F", "points": 10}]
+    cl = {l["nom"]: l for l in P.classer_edition(lignes, {})}
+    assert cl["B"]["medaille"] == "or" and cl["A"]["medaille"] == "argent"   # meilleure équipe devant
+    assert cl["C"]["medaille"] == cl["D"]["medaille"] == "bronze"           # même rang d'équipe : partagé
+    assert cl["E"]["trash_bowl"] and cl["F"]["trash_bowl"]
+
+
+def test_hof_edition_en_cours_ajoutee_apres_la_finale(tmp_path):
+    f = tmp_path / "hof.json"
+    f.write_text(json.dumps({"noms": {"Marc": "Marc-Antoine"}, "editions": []}), encoding="utf-8")
+    cfg = {"fichier_hof": str(f), "tournoi": {"date_fin": "2027-01-05", "lieu": "Edmonton"}}
+    classement = [{"participant": "Marc", "points": 90, "equipe": {"code": "SWE"}},
+                  {"participant": "Julie", "points": 90, "equipe": {"code": "CAN"}},
+                  {"participant": "Léo", "points": 70, "equipe": {"code": "USA"}}]
+    sans_finale = [P.Match("demi", "CAN", "USA", 3, 2)]
+    assert P.palmares(cfg, classement, sans_finale, {}, [])["editions"] == []
+    matchs = sans_finale + [P.Match("finale", "CAN", "SWE", 4, 1), P.Match("bronze", "USA", "FIN", 2, 1)]
+    statuts = {"CAN": "or", "SWE": "argent", "USA": "bronze", "FIN": "elimine"}
+    hof = P.palmares(cfg, classement, matchs, statuts, [])
+    ed = hof["editions"][0]
+    assert ed["annee"] == 2027
+    assert [(l["nom"], l["medaille"]) for l in ed["classement"]] == [("Julie", "or"), ("Marc-Antoine", "argent"), ("Léo", "bronze")]
+    assert json.loads(f.read_text(encoding="utf-8"))["editions"][0]["auto"] is True   # enregistrée pour la suite
