@@ -143,7 +143,7 @@
 
   function rendreTout() {
     const d = etat.donnees;
-    $("#titre-tournoi").textContent = d.tournoi.nom;
+    // IDEE-035 : la bannière est écrite dans la page ; le nom complet ne sert qu'au titre de l'onglet.
     document.title = `Pool — ${d.tournoi.nom}`;
     rendreEtat(d);
     rendreTuiles(d);
