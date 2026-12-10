@@ -2,6 +2,22 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.6.0",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "Nouveau : « Le point du jour », une boîte en haut du Classement qui raconte la journée de la veille",
+        "Joueur du jour, nation du jour, meilleure et pire journée des participants, le flop, et le classement avec les gains de la veille",
+        "« Mes prédictions » : chaque jour, Claude prédit l'or, l'argent, le bronze et les bas-fonds du pool (et peut changer d'avis)",
+        "Touchez la boîte pour la lire ; les jours précédents restent accessibles en bas"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Le point du jour : un court récit de la veille, publié le matin une fois toutes les feuilles de match entrées, et approuvé par l'administrateur avant publication (IDEE-029).",
+          "Mes prédictions : podium et bas-fonds du pool prédits par Claude, mis à jour chaque jour avec ses raisons."
+        ]
+      }
+    },
+    {
       "version": "1.5.3",
       "date": "2026-12-10",
       "nouveautes": [
