@@ -1,7 +1,7 @@
 ronde,equipe1,equipe2,temps,equipe,type,buteur,passe1,passe2
 preliminaire,UKR,AUT,09:36,AUT,EQ,Paul Sintschnig (AUT),Leon Kolarik (AUT),Maximilian Petritsch (AUT)
-preliminaire,UKR,AUT,33:31,UKR,PP1,Arsenii Vorotieliak (UKR),Mykola Kosarev (UKR),Viktor Melnychenko (UKR)
-preliminaire,UKR,AUT,51:39,UKR,EQ,Arsenii Vorotieliak (UKR),Mykhailo Haponenko (UKR),Volodymyr Naumenko (UKR)
+preliminaire,UKR,AUT,33:31,UKR,PP1,Arsenii Voroteliak (UKR),Mykola Kosarev (UKR),Viktor Melnychenko (UKR)
+preliminaire,UKR,AUT,51:39,UKR,EQ,Arsenii Voroteliak (UKR),Mykhailo Haponenko (UKR),Volodymyr Naumenko (UKR)
 preliminaire,HUN,DEN,17:59,DEN,EQ,Oliver Green (DEN),Martinus Uggerhoj Schioldan (DEN),Ian Glinski (DEN)
 preliminaire,HUN,DEN,41:33,DEN,PP1,William Bundgaard (DEN),Oliver Larsen (DEN),
 preliminaire,HUN,DEN,44:32,DEN,PP1,Lucas Cilan (DEN),Linus Rörth (DEN),Martinus Uggerhoj Schioldan (DEN)
@@ -42,3 +42,10 @@ preliminaire,AUT,SLO,07:56,AUT,PP2,Leon Kolarik (AUT),Nico Uschan (AUT),Konstant
 preliminaire,AUT,SLO,53:01,AUT,PP1,Leon Kolarik (AUT),Paul Oberhauser (AUT),David Waschnig (AUT)
 preliminaire,AUT,SLO,58:13,SLO,EQ,Oskar Rogl (SLO),Tim Kostomaj Valencak (SLO),
 preliminaire,AUT,SLO,59:03,AUT,EN,David Waschnig (AUT),,
+preliminaire,UKR,HUN,09:16,UKR,EQ,Artur Kirieiev (UKR),Klym Luchkin (UKR),Hlib Petrov (UKR)
+preliminaire,UKR,HUN,27:04,UKR,PP1,Yaroslav Panasenko (UKR),Arsenii Voroteliak (UKR),Daniil Kuraiev (UKR)
+preliminaire,UKR,HUN,32:42,HUN,PP1,Miklos Gyulai (HUN),Ferenc Karsai (HUN),Gergely Rapos (HUN)
+preliminaire,UKR,HUN,34:48,HUN,PP2,Domán Szongoth (HUN),Ferenc Karsai (HUN),Miklos Gyulai (HUN)
+preliminaire,UKR,HUN,41:02,HUN,EQ,Gergely Rapos (HUN),Zsombor Pallos (HUN),Levente Karo (HUN)
+preliminaire,UKR,HUN,50:06,HUN,PP1,Marcell Mayer (HUN),Levente Szenasi (HUN),Bendeguz Ven (HUN)
+preliminaire,UKR,HUN,55:57,UKR,EQ,Artem Chaika (UKR),Saveli Sukhytskyi (UKR),Vladyslav Hotsko (UKR)
