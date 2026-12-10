@@ -76,7 +76,7 @@
     }
   }
 
-  // ─── IDEE-029 : le point du jour ───
+  // ─── IDEE-029 : le Daily report (fichier point_du_jour.json) ───
   // Textes écrits par Claude et approuvés par l'administrateur ; échappés quand même, **gras** seulement.
   const enrichir = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   const dateLongue = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString("fr-CA", { weekday: "long", day: "numeric", month: "long" });
@@ -117,10 +117,10 @@
       .map((x) => `<button type="button" data-jour-point="${esc(x.date)}">${esc(dateLongue(x.date))}</button>`).join("")}</p>` : "";
     boite.innerHTML = `
       <summary>
-        <span class="pdj__surtitre">Le point du jour <small>${esc(dateLongue(j.date))}</small></span>
+        <span class="pdj__surtitre">Daily report <small>${esc(dateLongue(j.date))}</small></span>
         <span class="pdj__titre">${esc(j.titre)}</span>
         ${j.chapeau ? `<span class="pdj__chapeau">${enrichir(j.chapeau)}</span>` : ""}
-        <span class="pdj__lire">Lire le point du jour</span>
+        <span class="pdj__lire">Lire le Daily report</span>
       </summary>
       <div class="pdj__corps">
         ${scores ? `<div class="pdj__scores">${scores}</div>` : ""}

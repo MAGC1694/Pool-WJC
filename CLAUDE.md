@@ -100,7 +100,8 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
   3. Ajouter aux TOTAUX CUMULÉS de data/…/manuel/stats_joueurs.csv (« Prénom Nom (PAYS) », nom identique au choix
      du participant), ajouter une ligne à feuilles_traitees.csv, commit « chore(data): … » directement sur main
      (données, pas de code : pas d'aperçu requis).
-  4. Résumer : tableau des buts, points des joueurs repêchés, classement.
+  4. Résumer : tableau des buts, points des joueurs repêchés, classement. Si la journée est maintenant complète,
+     enchaîner aussitôt sur le Daily report (session « Daily report »).
   Test de Budapest : data/test/manuel/ ; vrai pool : data/manuel/.
 - « Feuilles de match : va chercher toi-même les matchs terminés pas encore traités sur <lien du tournoi> »
   (adoptée le 2026-12-07, à évaluer au bilan du 13 déc., IDEE-003). Requiert le Chrome de l'administrateur
@@ -116,13 +117,18 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
      montrer l'écart à l'administrateur.
   6. Puis étapes 2b à 4 de la procédure ci-dessus (buts.csv, stats_joueurs.csv, feuilles_traitees.csv,
      tests, commit « chore(data): … » sur main, résumé).
+  7. Si la journée est maintenant complète : rédiger aussitôt le Daily report (session « Daily report ») et le
+     soumettre à l'approbation.
   Ne pas lancer de mise à jour manuelle du site après le push : le push déclenche déjà le workflow
   (deux exécutions simultanées entrent en conflit). Si le site ne se met pas à jour, vérifier
   githubstatus.com (pannes de GitHub Actions fréquentes ; les données restent en sécurité sur main).
   Repli : si Chrome n'est pas disponible ou que la feuille ne s'ouvre pas, demander le PDF à l'administrateur.
-- « Point du jour » (IDEE-029, adopté le 2026-12-10) : le matin, SEULEMENT quand toutes les feuilles de match de la
-  veille sont dans feuilles_traitees.csv (sinon le dire et s'arrêter).
-  1. Faits de la veille, calculés et non devinés : scores, buts.csv des matchs de la veille, points du jour de chaque
+- « Daily report » (IDEE-029, adopté le 2026-12-10, révisé le 2026-12-10) : à produire SUR-LE-CHAMP, à n'importe quelle
+  heure, dès que toutes les feuilles de match d'une journée sont dans feuilles_traitees.csv. Une session « Feuilles de
+  match » qui entre la dernière feuille d'une journée enchaîne donc directement sur le Daily report de cette journée.
+  Le mot « Daily report » seul : faire celui de la dernière journée complète pas encore publiée (s'il manque des
+  feuilles, le dire et s'arrêter). Fichier technique : point_du_jour.json (nom inchangé).
+  1. Faits de la journée, calculés et non devinés : scores, buts.csv des matchs de la journée, points du jour de chaque
      participant (joueurs + équipe, barème de config), classement avant / après.
   2. Rédiger une entrée « jours » dans site/…/data/point_du_jour.json (test : site/test/data/ ; vrai pool : site/data/) :
      titre, chapeau, scores, sections (joueur du jour, nation du jour, meilleure journée, pire journée en encadré,
@@ -131,7 +137,7 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
      Ton : sérieux avec des passages taquins ; mordant permis pour la pire journée, sur les choix et les résultats,
      jamais sur la personne. Seul **gras** est permis dans le texte.
   3. Montrer le texte à l'administrateur dans la conversation et ATTENDRE son approbation (« OK » ou corrections).
-  4. Après le « OK » : commit « chore(data): point du jour AAAA-MM-JJ » sur main (données : pas de version).
+  4. Après le « OK » : commit « chore(data): Daily report AAAA-MM-JJ » sur main (données : pas de version).
 - « Idée : … » → fiche au Roadmap + 2 à 4 questions (section 3). Aucun code.
 - « On travaille sur IDEE-00X » → branche, aperçu, attendre « OK », publier (section 6).
 - « Bogue : … » → fiche de type correction, puis même chemin qu'une idée (aperçu, « OK »).
