@@ -55,6 +55,8 @@
     "tentatives": 4,
     "min_joueurs_valides": 60,
     "delai_resultat_heures": 2.75,
+    "veille_minutes": 10,
+    "veille_heures": 4,
     "feuille_stats_csv": "",
     "feuille_resultats_csv": ""
   },

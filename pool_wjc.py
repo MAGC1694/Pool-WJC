@@ -14,6 +14,7 @@ Utilisation :
     python pool_wjc.py                  # mise à jour complète (réseau + calcul + JSON)
     python pool_wjc.py --hors-ligne     # aucun appel réseau : cache + fichiers manuels
     python pool_wjc.py --diagnostic     # teste les sources et affiche ce qui est reçu
+    python pool_wjc.py --veille         # IDEE-024 : attend le score des matchs « Résultat en attente »
     python pool_wjc.py --config config/config.demo.json --hors-ligne   # démo
 
 Tout ce qui est propre à une année (URL, fichiers, barème) est dans config/config.json.
@@ -1268,17 +1269,95 @@ def diagnostic(cfg: dict) -> None:
             print("  ÉCHEC :", e)
 
 
+# ════════════════════════════════════════════════════════════════════════════
+# 12. VEILLE DES RÉSULTATS (IDEE-024)
+# ════════════════════════════════════════════════════════════════════════════
+# Wikipédia publie parfois le score bien après la fin du match, et GitHub ne lance la mise à jour
+# qu'environ une fois l'heure. La veille (workflow veille-resultats.yml, séparé de la mise à jour pour
+# ne jamais la bloquer) revérifie Wikipédia à intervalle fixe pour les matchs « Résultat en attente » ;
+# dès qu'un score arrive, elle relance la mise à jour normale, puis s'arrête.
+
+def matchs_a_veiller(cfg: dict, quand: datetime | None = None) -> list[dict]:
+    """Matchs du site publié (pool.json) en « Résultat en attente » encore dans la fenêtre de veille :
+    sans score, entre la fin prévue (début + delai_resultat_heures) et la fin prévue + veille_heures."""
+    f = chemin_projet(cfg, cfg["sortie"])
+    if not f.exists():
+        return []
+    quand = quand or datetime.now(timezone.utc)
+    src = cfg["sources"]
+    fin_prevue = timedelta(hours=src.get("delai_resultat_heures", 3))
+    fenetre = timedelta(hours=src.get("veille_heures", 4))
+    res = []
+    for m in json.loads(f.read_text(encoding="utf-8")).get("horaire", []):
+        if m.get("joue") or not m.get("debut"):
+            continue
+        fin = datetime.fromisoformat(m["debut"]) + fin_prevue
+        if fin <= quand < fin + fenetre:
+            res.append({**m, "veille_jusqu_a": fin + fenetre})
+    return res
+
+
+def _cle_horaire(m: dict) -> str:
+    return f"{m['ronde']}|{'-'.join(sorted((m['equipe1'], m['equipe2'])))}"
+
+
+def veiller(cfgs: list[dict], session=None, dormir=None, horloge=None) -> list[str]:
+    """Boucle de veille. Renvoie les matchs dont le score vient d'arriver sur Wikipédia (liste vide :
+    plus rien à veiller, ou fenêtre de veille écoulée sans score)."""
+    import time
+    dormir = dormir or time.sleep
+    horloge = horloge or (lambda: datetime.now(timezone.utc))
+    session = session or creer_session(cfgs[0])
+    intervalle = min(c["sources"].get("veille_minutes", 10) for c in cfgs)
+    while True:
+        quand = horloge()
+        a_veiller = [(c, m) for c in cfgs for m in matchs_a_veiller(c, quand)]
+        if not a_veiller:
+            log.info("Veille : aucun match en attente de résultat")
+            return []
+        log.info("Veille : %s", ", ".join(f"{m['equipe1']}-{m['equipe2']}" for _, m in a_veiller))
+        # On attend AVANT de vérifier : la mise à jour qui vient de lancer la veille a déjà lu Wikipédia.
+        # (Évite aussi une boucle rapide mise à jour ↔ veille si la mise à jour n'arrivait pas à lire Wikipédia.)
+        fin = max(m["veille_jusqu_a"] for _, m in a_veiller)
+        attente = min(timedelta(minutes=intervalle), fin - quand)
+        dormir(max(attente.total_seconds(), 0))
+        arrives, pages = [], {}
+        for c, m in a_veiller:
+            page = c["sources"]["matchs_wikipedia_page"]
+            if page not in pages:
+                try:
+                    pages[page] = {w.cle(): w for w in recuperer_matchs_wikipedia(session, c)}
+                except (SourceIndisponible, KeyError, ValueError) as e:
+                    log.warning("Veille : Wikipédia indisponible (%s), nouvel essai au prochain tour", e)
+                    pages[page] = {}
+            w = pages[page].get(_cle_horaire(m))
+            if w and w.joue:
+                arrives.append(f"{m['equipe1']}-{m['equipe2']} {w.buts1}-{w.buts2}")
+        if arrives:
+            log.info("Veille : score arrivé (%s), mise à jour à lancer", ", ".join(arrives))
+            return arrives
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Mise à jour du pool WJC")
     ap.add_argument("--config", default=str(RACINE / "config" / "config.json"))
     ap.add_argument("--hors-ligne", action="store_true", help="n'interroge aucun site (cache + manuel)")
     ap.add_argument("--diagnostic", action="store_true", help="teste les sources et quitte")
+    ap.add_argument("--veille", action="store_true",
+                    help="IDEE-024 : attend le score des matchs « Résultat en attente » (toutes les --config)")
+    ap.add_argument("--config-veille", action="append", default=[],
+                    help="autre config à veiller en même temps (ex. la page de test)")
     ap.add_argument("-v", "--verbeux", action="store_true")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbeux else logging.INFO,
                         format="%(asctime)s %(levelname)-7s %(message)s", datefmt="%H:%M:%S")
 
     cfg = charger_config(Path(args.config))
+    if args.veille:
+        cfgs = [cfg] + [charger_config(Path(c)) for c in args.config_veille]
+        arrives = veiller(cfgs)
+        print("resultat_arrive=" + ("oui" if arrives else "non"))
+        return 0
     if args.diagnostic:
         diagnostic(cfg)
         return 0

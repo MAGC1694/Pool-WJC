@@ -40,6 +40,7 @@ permissions:
   contents: write    # pour enregistrer le cache et l'historique dans le dépôt
   pages: write
   id-token: write
+  actions: write     # IDEE-024 : lancer la veille des résultats
 
 concurrency:
   group: pool-wjc
@@ -99,6 +100,14 @@ jobs:
           if ! git rev-parse -q --verify "refs/tags/$V" >/dev/null; then
             git tag -a "$V" -m "Version ${V#v}" && git push origin "$V"
           fi
+
+      # IDEE-024 : la veille (workflow séparé) attend le score des matchs « Résultat en attente »
+      # et relance cette mise à jour dès qu'il arrive. Elle s'arrête d'elle-même s'il n'y a rien à veiller.
+      - name: Lancer la veille des résultats
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run veille-resultats.yml --ref main --repo "$GITHUB_REPOSITORY"
 
       # IDEE-010 : numéro unique dans l'adresse du script et du style à chaque publication,
       # pour que les navigateurs et le cache de GitHub ne servent jamais une vieille version.

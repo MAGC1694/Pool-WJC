@@ -1,0 +1,49 @@
+# IDEE-024 : veille des résultats.
+# Lancée par la mise à jour (mise-a-jour.yml) après chaque publication. Si un match est en
+# « Résultat en attente », elle revérifie Wikipédia aux 10 minutes, pendant au plus 4 heures
+# après la fin prévue du match. Dès qu'un score arrive, elle relance la mise à jour normale, puis s'arrête.
+# Séparée de la mise à jour (groupe de concurrence à part) : elle ne bloque jamais une publication
+# (feuilles de match, blessés, remplacements). S'il n'y a rien à veiller, elle s'arrête en moins d'une minute.
+name: Veille des résultats
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write     # pour relancer la mise à jour quand le score arrive
+
+concurrency:
+  group: veille-resultats
+  cancel-in-progress: true   # une nouvelle veille (après une mise à jour) remplace l'ancienne
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300   # fenêtre de 4 h + marge (maximum GitHub : 6 h)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Dépendances
+        run: pip install -r requirements.txt
+
+      - name: Attendre le score des matchs en attente
+        id: veille
+        run: |
+          ARGS=""
+          # TEST Budapest — à retirer avec la page de test (IDEE-002)
+          if [ -f config/config.test-budapest.json ] && [ -f site/test/data/pool.json ]; then
+            ARGS="--config-veille config/config.test-budapest.json"
+          fi
+          python pool_wjc.py --veille $ARGS | tee -a "$GITHUB_OUTPUT"
+
+      - name: Relancer la mise à jour
+        if: steps.veille.outputs.resultat_arrive == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run mise-a-jour.yml --ref main --repo "$GITHUB_REPOSITORY"

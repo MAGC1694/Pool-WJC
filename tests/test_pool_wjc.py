@@ -375,3 +375,82 @@ def test_hof_page_de_test_sans_ajout(tmp_path):
     matchs = [P.Match("finale", "KAZ", "SLO", 3, 2)]
     hof = P.palmares(cfg, [{"participant": "Test", "points": 5, "equipe": {"code": "KAZ"}}], matchs, {"KAZ": "or"}, [])
     assert hof["editions"] == [] and json.loads(f.read_text(encoding="utf-8"))["editions"] == []
+
+
+# ── IDEE-024 : veille des résultats ──
+
+def _cfg_veille(tmp_path, horaire):
+    from datetime import datetime as _dt  # noqa: F401
+    sortie = tmp_path / "pool.json"
+    sortie.write_text(json.dumps({"horaire": horaire}), encoding="utf-8")
+    return {"_racine": tmp_path, "sortie": str(sortie),
+            "sources": {"delai_resultat_heures": 2.75, "veille_minutes": 10, "veille_heures": 4,
+                        "matchs_wikipedia_page": "Page test"}}
+
+
+def _m(debut, joue=False, e1="DEN", e2="UKR"):
+    return {"ronde": "demi", "equipe1": e1, "equipe2": e2, "debut": debut, "joue": joue}
+
+
+def test_matchs_a_veiller_fenetre(tmp_path):
+    from datetime import datetime, timezone
+    cfg = _cfg_veille(tmp_path, [_m("2026-12-11T15:00+00:00"), _m("2026-12-11T12:00+00:00", joue=True, e1="KAZ", e2="HUN"),
+                                 _m(None, e1="AUT", e2="SLO")])
+    t = lambda h, mi=0: datetime(2026, 12, 11, h, mi, tzinfo=timezone.utc)
+    assert P.matchs_a_veiller(cfg, t(17, 44)) == []            # avant la fin prévue (15:00 + 2 h 45)
+    assert [m["equipe1"] for m in P.matchs_a_veiller(cfg, t(17, 45))] == ["DEN"]
+    assert [m["equipe1"] for m in P.matchs_a_veiller(cfg, t(21, 44))] == ["DEN"]
+    assert P.matchs_a_veiller(cfg, t(21, 45)) == []            # 4 h après la fin prévue : on abandonne
+
+
+class _Horloge:
+    def __init__(self, depart):
+        self.t = depart
+
+    def __call__(self):
+        return self.t
+
+    def dormir(self, secondes):
+        from datetime import timedelta
+        self.t += timedelta(seconds=secondes)
+
+
+def test_veiller_relance_des_que_le_score_arrive(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    cfg = _cfg_veille(tmp_path, [_m("2026-12-11T15:00+00:00")])
+    h = _Horloge(datetime(2026, 12, 11, 18, 0, tzinfo=timezone.utc))
+    appels = []
+
+    def wiki(session, c):
+        appels.append(h())
+        score = (4, 2) if len(appels) >= 3 else (None, None)
+        return [P.Match("demi", "UKR", "DEN", *score)]
+    monkeypatch.setattr(P, "recuperer_matchs_wikipedia", wiki)
+    assert P.veiller([cfg], session=object(), dormir=h.dormir, horloge=h) == ["DEN-UKR 4-2"]
+    assert [a.strftime("%H:%M") for a in appels] == ["18:10", "18:20", "18:30"]   # aux 10 minutes
+
+
+def test_veiller_abandonne_apres_4_heures_et_survit_a_une_panne(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    cfg = _cfg_veille(tmp_path, [_m("2026-12-11T15:00+00:00")])
+    h = _Horloge(datetime(2026, 12, 11, 21, 0, tzinfo=timezone.utc))   # fin de la veille à 21:45
+    appels = []
+
+    def wiki(session, c):
+        appels.append(h())
+        if len(appels) == 1:
+            raise P.SourceIndisponible("panne")
+        return [P.Match("demi", "DEN", "UKR")]
+    monkeypatch.setattr(P, "recuperer_matchs_wikipedia", wiki)
+    assert P.veiller([cfg], session=object(), dormir=h.dormir, horloge=h) == []
+    assert [a.strftime("%H:%M") for a in appels] == ["21:10", "21:20", "21:30", "21:40", "21:45"]
+
+
+def test_veiller_rien_a_faire_sans_attendre(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    cfg = _cfg_veille(tmp_path, [_m("2026-12-11T15:00+00:00", joue=True)])
+    monkeypatch.setattr(P, "recuperer_matchs_wikipedia", lambda s, c: pytest.fail("aucun appel attendu"))
+    dodo = []
+    assert P.veiller([cfg], session=object(), dormir=dodo.append,
+                     horloge=lambda: datetime(2026, 12, 11, 18, 0, tzinfo=timezone.utc)) == []
+    assert dodo == []
