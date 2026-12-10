@@ -601,7 +601,7 @@
   const estMobile = /android|mobi/i.test(navigator.userAgent) || estIOS;
   // IDEE-034 : navigateur intégré de Messenger, Facebook ou Instagram (installation impossible)
   const estIntegre = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(navigator.userAgent);
-  const guide = new URL((location.pathname.includes("/test/") ? "../" : "") + "installer/", location.href).href;
+  const guide = new URL("installer/", location.href).href; // page de test : son propre guide (/test/installer/)
   const lienGuide = ` <a class="installer__guide" href="${guide}">Guide illustré</a>`;
   function versChrome() {
     return "intent://" + location.host + location.pathname + location.search +

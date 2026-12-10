@@ -34,6 +34,7 @@ on:
       - "site/test/index.html"
       - "site/test/manifest.webmanifest"
       - "site/test/img/**"
+      - "site/test/installer/**"
 
 permissions:
   contents: write    # pour enregistrer le cache et l'historique dans le dépôt
@@ -104,7 +105,7 @@ jobs:
       - name: Estampiller les fichiers du site
         run: |
           V="${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}"
-          sed -i -E "s/\?v=[A-Za-z0-9-]+\"/?v=${V}\"/g" site/index.html site/test/index.html site/installer/index.html
+          sed -i -E "s/\?v=[A-Za-z0-9-]+\"/?v=${V}\"/g" site/index.html site/test/index.html site/installer/index.html site/test/installer/index.html
           grep -o 'app.js?v=[^"]*' site/index.html
 
       - uses: actions/configure-pages@v5
