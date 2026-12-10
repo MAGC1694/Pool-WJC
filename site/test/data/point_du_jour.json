@@ -1,5 +1,5 @@
 {
-  "_aide": "IDEE-029 : le point du jour. Écrit par Claude (session « Point du jour »), approuvé par l'administrateur avant publication. Un élément par jour dans « jours » ; le plus récent s'affiche. Texte : **gras** permis, rien d'autre.",
+  "_aide": "IDEE-029 : le Daily report. Écrit par Claude (session « Daily report »), approuvé par l'administrateur avant publication. Un élément par jour dans « jours » ; le plus récent s'affiche. Texte : **gras** permis, rien d'autre.",
   "jours": [
     {
       "date": "2026-12-09",
