@@ -2,6 +2,19 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.5.2",
+      "date": "2026-12-09",
+      "nouveautes": [
+        "Une équipe qui joue encore un match de relégation ou de classement n'est plus marquée « Éliminé » avant ce match",
+        "Ses joueurs restent affichés normalement (plus en gris) : leurs buts et passes dans ce match comptent"
+      ],
+      "sections": {
+        "Corrigé": [
+          "Le badge « Éliminé » et les noms grisés n'apparaissent plus tant qu'une équipe sortie de la course aux médailles a encore un match à l'horaire (relégation, classement) ; elle passe à « Éliminé » après son dernier match. Elle n'est pas comptée dans « Équipes en lice pour une médaille » (IDEE-026)."
+        ]
+      }
+    },
+    {
       "version": "1.5.1",
       "date": "2026-12-09",
       "nouveautes": [
