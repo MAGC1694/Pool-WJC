@@ -2,6 +2,19 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.10.2",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "Nouvel en-tête en bannière, aux couleurs du logo officiel 2027",
+        "Sur téléphone, la bannière s'adapte et reste lisible"
+      ],
+      "sections": {
+        "Modifié": [
+          "En-tête du site remplacé par une bannière : l'emblème IIHF à gauche, puis « 2027 », « Pool du Championnat mondial junior », « Canada » et « Edmonton – Red Deer », avec l'heure de mise à jour juste en dessous. La page de test porte une étiquette « TEST » (IDEE-035)."
+        ]
+      }
+    },
+    {
       "version": "1.10.1",
       "date": "2026-12-10",
       "nouveautes": [

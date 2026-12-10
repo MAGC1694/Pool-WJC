@@ -624,3 +624,49 @@ h1 { letter-spacing: .005em; }
 .installer--large { flex-wrap: wrap; }
 .installer--large .installer__texte { flex-basis: calc(100% - 100px); }
 .installer--large .installer__go { order: 5; flex-basis: 100%; padding: 11px; font-size: 1.1rem; }
+
+/* ── IDEE-035 : en-tête en bannière (inspirée du logo horizontal officiel 2027) ── */
+.banniere {
+  position: relative; overflow: hidden; padding-top: 22px; padding-bottom: 22px; align-items: center;
+  background:
+    radial-gradient(620px 260px at 12% 50%, rgba(206, 32, 46, .22), transparent 70%),
+    linear-gradient(90deg, rgba(121, 36, 47, .28), transparent 55%);
+  border-bottom: 1px solid rgba(255, 255, 255, .04);
+}
+.banniere .entete__marque { gap: 22px; }
+.banniere .entete__logo {
+  height: 150px; width: auto; background: none; padding: 0; border-radius: 0; box-shadow: none;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .55));
+}
+.banniere .entete__titre { display: flex; flex-direction: column; line-height: 1; }
+.banniere__annee {
+  font-family: var(--chiffres); font-weight: 800; font-size: clamp(30px, 4.4vw, 46px); color: var(--rouge-vif);
+  letter-spacing: .01em; line-height: .95;
+}
+.banniere__test {
+  display: inline-block; vertical-align: middle; font-size: .5em; letter-spacing: .14em; padding: 3px 8px 2px;
+  margin-right: 6px; border-radius: 6px; background: #e39a1c; color: #0b0c0d;
+}
+.banniere .surtitre { margin-top: 8px; font-size: 13px; letter-spacing: .26em; color: var(--doux); }
+.banniere h1 { margin: 2px 0 0; font-size: clamp(24px, 3.9vw, 40px); line-height: 1; color: #fff; }
+.banniere__pays {
+  margin-top: 6px; font-family: var(--chiffres); font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+  font-size: clamp(18px, 2.4vw, 26px); color: var(--rouge-vif);
+}
+.banniere__villes { margin-top: 4px; font-weight: 600; font-size: clamp(14px, 1.6vw, 18px); color: #d9dde2; }
+.banniere .entete__etat { align-self: flex-end; }
+@media (max-width: 760px) {
+  .banniere { padding: 16px 16px 12px; }
+  .banniere .entete__marque { gap: 14px; }
+  .banniere .entete__logo { height: 104px; padding: 0; }
+  .banniere__annee { font-size: 28px; }
+  .banniere .surtitre { margin-top: 5px; font-size: 11px; letter-spacing: .2em; }
+  .banniere h1 { font-size: 21px; }
+  .banniere__pays { font-size: 16px; margin-top: 4px; }
+  .banniere__villes { font-size: 13px; }
+  .banniere .entete__etat { align-self: auto; }
+}
+@media (max-width: 380px) {
+  .banniere .entete__logo { height: 88px; }
+  .banniere h1 { font-size: 18px; }
+}
