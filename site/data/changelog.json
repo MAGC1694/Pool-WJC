@@ -2,6 +2,19 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.9.1",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "Sur Android, le bandeau « Installer l'application » s'affiche maintenant à la première visite",
+        "Si le bouton « Installer » n'est pas encore offert, le bandeau explique comment faire avec le menu du navigateur"
+      ],
+      "sections": {
+        "Corrigé": [
+          "Bandeau d'installation absent sur Android (Chrome) quand le navigateur tardait à proposer l'installation (IDEE-033). Il s'affiche maintenant avec le mode d'emploi, puis passe au bouton « Installer » dès que possible."
+        ]
+      }
+    },
+    {
       "version": "1.9.0",
       "date": "2026-12-10",
       "nouveautes": [
