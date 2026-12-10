@@ -2,6 +2,19 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.10.3",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "Les résultats arrivent plus vite après la fin d'un match",
+        "Quand un match affiche « Résultat en attente », le site revérifie le score aux 10 minutes et se met à jour dès qu'il est connu"
+      ],
+      "sections": {
+        "Modifié": [
+          "Résultats plus rapides : quand un match est en « Résultat en attente », le site revérifie la source des scores aux 10 minutes, pendant au plus 4 heures, et se met à jour dès que le score arrive, au lieu d'attendre la mise à jour horaire (IDEE-024 ; veille dans un workflow séparé)."
+        ]
+      }
+    },
+    {
       "version": "1.10.2",
       "date": "2026-12-10",
       "nouveautes": [
