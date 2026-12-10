@@ -1226,15 +1226,19 @@ def palmares(cfg: dict, classement: list[dict], matchs: list[Match], statuts: di
                          "participants": len(cl), "classement": cl})
         for l in cl:
             t = tableau.setdefault(l["nom"], {"nom": l["nom"], "participations": 0, "or": 0, "argent": 0,
-                                              "bronze": 0, "trash_bowl": 0, "annees": []})
+                                              "bronze": 0, "trash_bowl": 0, "annees": [], "recompenses": []})
             t["participations"] += 1
             t["annees"].append(e["annee"])
             if l["medaille"]:
                 t[l["medaille"]] += 1
-            t["trash_bowl"] += l["trash_bowl"]
+                t["recompenses"].append({"annee": e["annee"], "type": l["medaille"]})
+            if l["trash_bowl"]:
+                t["trash_bowl"] += 1
+                t["recompenses"].append({"annee": e["annee"], "type": "trash"})
     medailles = sorted(tableau.values(), key=lambda t: (-t["or"], -t["argent"], -t["bronze"],
                                                         -t["participations"], t["trash_bowl"], normaliser(t["nom"])))
     for i, t in enumerate(medailles):
+        t["recompenses"].sort(key=lambda r: r["annee"])
         cle = (t["or"], t["argent"], t["bronze"])
         prec = medailles[i - 1] if i else None
         if not any(cle):

@@ -476,8 +476,8 @@
     const tableau = hof.medailles.map((t) => `
       <tr${t.or + t.argent + t.bronze ? "" : ' class="hof__sans"'}>
         <td class="num">${t.rang ?? ""}</td>
-        <td><span class="hof__nom">${esc(t.nom)}</span><span class="hof__annees">${t.annees.slice().sort().join(" · ")}</span></td>
-        <td class="num chiffre">${t.participations}</td>
+        <td><span class="hof__nom">${esc(t.nom)}</span>${(t.recompenses || []).length ? `<span class="hof__annees">${t.recompenses
+          .map((r) => `<span class="hof__annee-rec">${icone(r.type, "ic-hof--mini")}${esc(r.annee)}</span>`).join("")}</span>` : ""}</td>
         ${cellule(t.or, "or")}${cellule(t.argent, "argent")}${cellule(t.bronze, "bronze")}${cellule(t.trash_bowl, "trash")}
       </tr>`).join("");
     $("#hof").innerHTML = `
@@ -488,7 +488,7 @@
       <p class="hof__intro">Classé par or, puis argent, puis bronze. Chaque participant apparaît sous son nom actuel, peu importe le surnom utilisé cette année-là.</p>
       <div class="table-cadre">
         <table class="table hof__tableau">
-          <thead><tr><th class="num">#</th><th>Participant</th><th class="num" title="Nombre de participations">Part.</th>
+          <thead><tr><th class="num">#</th><th>Participant</th>
             <th class="num">${icone("or", "ic-hof--entete")}</th><th class="num">${icone("argent", "ic-hof--entete")}</th>
             <th class="num">${icone("bronze", "ic-hof--entete")}</th><th class="num">${icone("trash", "ic-hof--entete")}</th></tr></thead>
           <tbody>${tableau}</tbody>

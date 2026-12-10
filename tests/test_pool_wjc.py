@@ -322,6 +322,7 @@ def test_hof_editions_passees():
     assert trash25 == {"Cazounet", "Charles-Oli D."}         # Trash Bowl 2025 partagé (49 pts)
     cazes = next(t for t in hof["medailles"] if t["nom"] == "Cazounet")
     assert (cazes["participations"], cazes["bronze"], cazes["trash_bowl"]) == (3, 1, 1)
+    assert cazes["recompenses"] == [{"annee": 2024, "type": "bronze"}, {"annee": 2025, "type": "trash"}]
     assert [t["nom"] for t in hof["medailles"][:1]] == ["Anthony Jennis"]
 
 

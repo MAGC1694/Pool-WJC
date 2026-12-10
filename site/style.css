@@ -584,7 +584,9 @@ h1 { letter-spacing: .005em; }
 .hof__tableau td.num, .hof__tableau th.num { text-align: center; }
 .hof__tableau th .ic-hof { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6)); }
 .hof__tableau td:first-child { color: var(--doux); font-family: var(--chiffres); font-weight: 700; font-size: 17px; width: 40px; }
-.hof__annees { display: block; color: var(--doux); font-size: 12px; }
+.hof__annees { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--doux); font-size: 12px; margin-top: 2px; }
+.hof__annee-rec { display: inline-flex; align-items: center; gap: 3px; }
+.ic-hof--mini { width: 15px; height: 15px; filter: none; }
 .hof__pastille { display: inline-flex; align-items: center; gap: 2px; }
 .hof__pastille b { font-family: var(--chiffres); font-size: 16px; }
 .hof__zero { color: #4a5058; font-weight: 700; }
@@ -594,7 +596,6 @@ h1 { letter-spacing: .005em; }
   .hof__titre { font-size: 22px; }
   .hof__logo { height: 76px; }
   .hof__tableau td, .hof__tableau th { padding-left: 4px; padding-right: 4px; }
-  .hof__tableau .hof__annees { display: none; }
   .hof__tableau .hof__nom { font-size: 15px; }
   .hof__tableau .ic-hof { width: 22px; height: 22px; }
 }
