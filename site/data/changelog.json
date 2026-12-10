@@ -2,6 +2,25 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.7.0",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "Nouvel onglet « HOF » (Hall of Fame) : le podium et le Trash Bowl de chaque édition du pool, de 2024 à 2026",
+        "Chaque édition a sa carte, avec le logo et les couleurs du Mondial junior de cette année-là",
+        "Le tableau des médailles : or, argent, bronze et Trash Bowl de chaque participant, avec les années de ses médailles",
+        "Chacun apparaît sous son nom actuel, peu importe le surnom utilisé à l'époque (oui, Cazounet)",
+        "L'édition 2027 s'ajoutera toute seule au HOF après la finale du 5 janvier"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Onglet HOF : podiums or, argent, bronze avec les points, Trash Bowl (dernière place) et classement complet de chaque édition (IDEE-006).",
+          "Tableau des médailles classé par or, puis argent, puis bronze, avec les années des médailles sous chaque nom.",
+          "Bris d'égalité du podium pour les prochaines éditions : meilleur classement final de l'équipe nationale choisie, sinon médaille partagée. Trash Bowl à égalité : partagé.",
+          "L'édition en cours entre au HOF automatiquement quand la finale du tournoi est jouée (pas sur la page de test)."
+        ]
+      }
+    },
+    {
       "version": "1.6.2",
       "date": "2026-12-10",
       "nouveautes": [

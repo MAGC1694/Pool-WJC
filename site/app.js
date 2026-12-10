@@ -42,6 +42,10 @@
   const DRAPEAUX = new Set(("AUT BLR CAN CHN CZE DEN EST FIN FRA GBR GER HUN ITA JPN KAZ KOR LAT LTU NED NOR " +
     "POL ROU RUS SLO SUI SVK SWE UKR USA").split(" "));
   // Chemin relatif à app.js (marche aussi depuis /test/). Adresse inutilisable (aperçu about:srcdoc) : chemin simple.
+  const BASE_SITE = (() => {
+    try { return new URL("./", document.currentScript?.src || location.href).href; }
+    catch { return ""; }
+  })();
   const BASE_DRAPEAUX = (() => {
     try { return new URL("img/drapeaux/", document.currentScript?.src || location.href).href; }
     catch { return "img/drapeaux/"; }
@@ -432,7 +436,11 @@
   const nombre = (n) => Number(n).toLocaleString("fr-CA");
   const NOMS_MEDAILLES = { or: "Médaille d'or", argent: "Médaille d'argent", bronze: "Médaille de bronze", trash: "Trash Bowl" };
   const icone = (k, cl = "") => `<svg class="ic-hof ${cl}" viewBox="0 0 32 32" role="img" aria-label="${NOMS_MEDAILLES[k]}"><title>${NOMS_MEDAILLES[k]}</title><use href="#ic-${k}"/></svg>`;
-  const image = (chemin) => window.POOL_IMAGES?.[chemin] || chemin;
+  // Chemin relatif à app.js : les logos se trouvent aussi depuis la page /test/
+  const image = (chemin) => {
+    if (window.POOL_IMAGES?.[chemin]) return window.POOL_IMAGES[chemin];
+    try { return new URL(chemin, BASE_SITE).href; } catch { return chemin; }
+  };
   const couleur = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || "") ? c : "");
   function rendreHof(d) {
     const hof = d.hof;

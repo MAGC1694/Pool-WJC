@@ -352,3 +352,12 @@ def test_hof_edition_en_cours_ajoutee_apres_la_finale(tmp_path):
     assert ed["annee"] == 2027
     assert [(l["nom"], l["medaille"]) for l in ed["classement"]] == [("Julie", "or"), ("Marc-Antoine", "argent"), ("Léo", "bronze")]
     assert json.loads(f.read_text(encoding="utf-8"))["editions"][0]["auto"] is True   # enregistrée pour la suite
+
+
+def test_hof_page_de_test_sans_ajout(tmp_path):
+    f = tmp_path / "hof.json"
+    f.write_text(json.dumps({"noms": {}, "editions": []}), encoding="utf-8")
+    cfg = {"fichier_hof": str(f), "hof_ajout_auto": False, "tournoi": {"date_fin": "2026-12-12"}}
+    matchs = [P.Match("finale", "KAZ", "SLO", 3, 2)]
+    hof = P.palmares(cfg, [{"participant": "Test", "points": 5, "equipe": {"code": "KAZ"}}], matchs, {"KAZ": "or"}, [])
+    assert hof["editions"] == [] and json.loads(f.read_text(encoding="utf-8"))["editions"] == []

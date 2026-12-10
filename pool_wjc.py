@@ -1203,7 +1203,8 @@ def palmares(cfg: dict, classement: list[dict], matchs: list[Match], statuts: di
     noms = donnees.get("noms", {})
     annee = int(cfg["tournoi"]["date_fin"][:4])
     finale_jouee = any(m.joue and m.ronde == "finale" for m in matchs)
-    if finale_jouee and classement:
+    # « hof_ajout_auto »: false (page de test de Budapest) : on affiche le HOF sans y ajouter le tournoi en cours
+    if finale_jouee and classement and cfg.get("hof_ajout_auto", True):
         rangs = rang_final_equipes(matchs, statuts)
         auto = {"annee": annee, "lieu": cfg["tournoi"].get("lieu", ""), "auto": True,
                 "logo": cfg["tournoi"].get("logo", ""), "couleurs": cfg["tournoi"].get("couleurs", {}),

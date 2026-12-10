@@ -32,6 +32,8 @@
   "dossier_cache": "data/test/cache",
   "dossier_historique": "data/test/historique",
   "sortie": "site/test/data/pool.json",
+  "fichier_hof": "data/palmares/hof.json",
+  "hof_ajout_auto": false,
   "points": {
     "but": 1,
     "passe": 1,
