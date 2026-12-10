@@ -2,6 +2,18 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.10.1",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "La page de test a son propre guide « Installer l'app de TEST »"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Page de test : guide « Installer l'app de TEST » (…/test/installer/), identique au guide du pool, pour l'app distincte « Pool TEST ». Le lien « Guide illustré » du bandeau de la page de test y mène (IDEE-034)."
+        ]
+      }
+    },
+    {
       "version": "1.10.0",
       "date": "2026-12-10",
       "nouveautes": [
