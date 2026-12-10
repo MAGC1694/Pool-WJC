@@ -9,15 +9,15 @@ Leon Kolarik (AUT),2,1,3
 Maximilian Petritsch (AUT),0,2,2
 Artem Chaika (UKR),1,0,3
 David Waschnig (AUT),1,1,3
-William Bundgaard (DEN),2,1,2
+William Bundgaard (DEN),3,1,3
 Oliver Green (DEN),1,2,2
 Lucas Cilan (DEN),2,0,2
-Ian Glinski (DEN),0,2,1
+Ian Glinski (DEN),0,3,2
 Martinus Uggerhoj Schioldan (DEN),1,4,2
-Oliver Larsen (DEN),1,2,2
-Mikey Bergmann (DEN),0,1,1
-Linus Rörth (DEN),1,2,2
-Mads Kongsbak Klyvø (DEN),2,0,2
+Oliver Larsen (DEN),3,2,3
+Mikey Bergmann (DEN),0,2,2
+Linus Rörth (DEN),1,2,3
+Mads Kongsbak Klyvø (DEN),3,0,3
 Levente Szenasi (HUN),2,2,3
 Bendeguz Ven (HUN),0,2,2
 Domán Szongoth (HUN),2,1,3
@@ -33,16 +33,16 @@ Oskar Konobelj (SLO),0,1,1
 Mark Groznik (SLO),0,1,1
 Jost Kuralt (SLO),0,1,1
 Bert Smukavec (SLO),0,1,1
-Korney Korneyev (KAZ),3,1,2
+Korney Korneyev (KAZ),3,3,3
 Ilya Gromov (KAZ),2,0,1
 Zhakhanger Tleukhan (KAZ),2,0,1
-Bexultan Makysh (KAZ),2,3,2
-Damir Britikov (KAZ),0,2,1
-Alisher Sarkenov (KAZ),0,3,2
+Bexultan Makysh (KAZ),3,4,3
+Damir Britikov (KAZ),0,3,2
+Alisher Sarkenov (KAZ),1,3,3
 Ruslan Tussupbekov (KAZ),0,1,1
-Svyatoslav Evplov (KAZ),0,2,2
-Vladislav Anufriyev (KAZ),0,2,2
-Matvey Umerenkov (KAZ),0,1,1
+Svyatoslav Evplov (KAZ),0,3,3
+Vladislav Anufriyev (KAZ),0,3,3
+Matvey Umerenkov (KAZ),1,1,2
 Darkhan Khafarov (KAZ),0,1,1
 Timur Mindubayev (KAZ),0,1,1
 Artur Glukhikh (KAZ),0,1,1
@@ -51,7 +51,7 @@ Yegor Kravchenko (KAZ),1,0,1
 Andreas Kloeve (DEN),0,1,1
 Luca Fischer (AUT),1,1,1
 Kevin Mandl (AUT),0,1,1
-Emil Jakobsen (DEN),0,1,1
+Emil Jakobsen (DEN),0,2,2
 Paul Oberhauser (AUT),1,1,2
 Leon Buzek (AUT),0,1,1
 Lukas Zach-Kiesling (AUT),0,1,1
@@ -78,3 +78,4 @@ Levente Karo (HUN),0,1,1
 Marcell Mayer (HUN),1,0,1
 Saveli Sukhytskyi (UKR),0,1,1
 Vladyslav Hotsko (UKR),0,1,1
+Lasse Baerentsen (DEN),0,1,1
