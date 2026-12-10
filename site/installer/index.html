@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installer l'app – Pool du Mondial junior</title>
+  <meta name="description" content="Installez l'application du pool du Mondial junior sur votre téléphone, en quelques touchers.">
+  <meta name="theme-color" content="#0b0c0d">
+  <script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__invite=e;});</script>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../img/app/apple-touch-icon.png">
+  <link rel="icon" href="../img/logo-wjc-2027.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pool WJC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=dev">
+  <style>
+    /* IDEE-034 : page « Installer l'app » (guide illustré selon le téléphone) */
+    body { padding-bottom: 32px; }
+    .guide { max-width: 520px; margin: 0 auto; padding: 22px 16px; }
+    .guide__tete { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .guide__tete img { width: 64px; height: 64px; border-radius: 16px; box-shadow: var(--ombre); }
+    .guide__tete h1 { margin: 0; font: 800 1.9rem/1.05 var(--chiffres); text-transform: uppercase; letter-spacing: .01em; }
+    .guide__tete p { margin: 4px 0 0; color: var(--doux); }
+    .guide__appareil { margin: 0 0 14px; color: var(--doux); font-size: .92rem; }
+    .guide__appareil b { color: var(--texte); }
+    .etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: etape; }
+    .etape { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 14px;
+      background: var(--panneau); border: 1px solid var(--ligne); border-radius: var(--rayon); counter-increment: etape; }
+    .etape::before { content: counter(etape); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+      background: var(--rouge); color: #fff; font: 800 1.5rem var(--chiffres); }
+    .etape p { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+    .etape b { font-weight: 600; }
+    .ico { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; margin: 0 2px;
+      vertical-align: middle; border-radius: 8px; background: #fff; color: #111; font: 700 1.1rem/1 var(--corps); }
+    .ico svg { width: 20px; height: 20px; }
+    .ico--bleu { color: #1a73e8; }
+    .gros-bouton { display: block; width: 100%; margin: 6px 0 0; padding: 14px; border: 0; border-radius: 12px;
+      background: var(--rouge); color: #fff; text-align: center; text-decoration: none; cursor: pointer;
+      font: 800 1.25rem var(--chiffres); letter-spacing: .03em; text-transform: uppercase; }
+    .gros-bouton:hover { background: var(--rouge-vif); }
+    .note { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--ambre-pale); color: #f1d9b0; font-size: .92rem; }
+    .fini { padding: 18px; border-radius: var(--rayon); background: var(--vert-pale); border: 1px solid rgba(63,208,147,.35); }
+    .autres { margin-top: 26px; }
+    .autres summary { cursor: pointer; color: var(--doux); }
+    .autres nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .autres button { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--ligne); background: var(--panneau-2);
+      color: var(--texte); font: 500 .9rem var(--corps); cursor: pointer; }
+    .autres button[aria-pressed="true"] { border-color: var(--rouge); background: var(--rouge-pale); }
+    .retour { display: inline-block; margin-top: 22px; color: var(--doux); }
+  </style>
+</head>
+<body>
+  <main class="guide">
+    <header class="guide__tete">
+      <img src="../img/app/icone-192.png" alt="">
+      <div>
+        <h1>Installer l'app du pool</h1>
+        <p>Le classement en direct, d'un toucher sur votre écran d'accueil.</p>
+      </div>
+    </header>
+    <p class="guide__appareil" id="appareil"></p>
+    <div id="guide"></div>
+
+    <details class="autres">
+      <summary>Ce n'est pas votre téléphone ? Voir les autres guides</summary>
+      <nav id="choix"></nav>
+    </details>
+    <a class="retour" href="../">← Aller au pool sans installer</a>
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+    var ua = navigator.userAgent;
+    var estIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var estAndroid = /android/i.test(ua);
+    // Navigateur intégré de Messenger, Facebook ou Instagram : l'installation y est impossible.
+    var estIntegre = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(ua);
+    var installee = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    var invite = window.__invite || null;
+    var pool = new URL("../", location.href).href;
+
+    var I = {
+      partager: '<span class="ico ico--bleu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M7 11H5v10h14V11h-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',
+      ajouter: '<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>',
+      points: '<span class="ico">•••</span>',
+      menu: '<span class="ico">⋮</span>'
+    };
+    function chrome() {
+      return "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+    }
+    var GUIDES = {
+      "messenger-android": {
+        nom: "Android, lien ouvert dans Messenger",
+        html: '<ol class="etapes">' +
+          '<li class="etape"><div><p>Messenger ne permet pas d\'installer une app. Touchez ce bouton :</p><a class="gros-bouton" href="' + chrome() + '">Ouvrir dans Chrome</a></div></li>' +
+          '<li class="etape"><p>Dans Chrome, touchez <b>« Installer »</b> dans le bandeau en bas de l\'écran.</p></li>' +
+          '<li class="etape"><p>Confirmez avec <b>« Installer »</b>. L\'icône du pool apparaît sur votre écran d\'accueil.</p></li></ol>' +
+          '<p class="note">Le bouton ne fait rien ? Touchez ' + I.points + ' en haut à droite, puis <b>« Ouvrir dans Chrome »</b> (ou « Ouvrir dans le navigateur »).</p>'
+      },
+      "messenger-ios": {
+        nom: "iPhone, lien ouvert dans Messenger",
+        html: '<ol class="etapes">' +
+          '<li class="etape"><p>Messenger ne permet pas d\'installer une app. Touchez ' + I.points + ' en haut à droite, puis <b>« Ouvrir dans Safari »</b> (ou « Ouvrir dans le navigateur »).</p></li>' +
+          '<li class="etape"><p>Dans Safari, touchez ' + I.partager + ' <b>Partager</b>, en bas de l\'écran.</p></li>' +
+          '<li class="etape"><p>Faites défiler et touchez ' + I.ajouter + ' <b>« Sur l\'écran d\'accueil »</b>, puis <b>« Ajouter »</b>.</p></li></ol>' +
+          '<a class="gros-bouton" href="x-safari-' + location.href + '" style="margin-top:12px">Essayer d\'ouvrir Safari directement</a>' +
+          '<p class="note">Si le bouton rouge ne fait rien, suivez l\'étape 1 : c\'est Messenger qui bloque.</p>'
+      },
+      "android": {
+        nom: "Android (Chrome)",
+        html: function () {
+          return '<ol class="etapes">' +
+            (invite
+              ? '<li class="etape"><div><p>Touchez ce bouton :</p><button type="button" class="gros-bouton" id="installer-direct">Installer l\'app</button></div></li>'
+              : '<li class="etape"><p>Touchez le menu ' + I.menu + ' en haut à droite de Chrome.</p></li>' +
+                '<li class="etape"><p>Touchez <b>« Installer l\'application »</b> (ou <b>« Ajouter à l\'écran d\'accueil »</b>).</p></li>') +
+            '<li class="etape"><p>Confirmez avec <b>« Installer »</b>. L\'icône du pool apparaît sur votre écran d\'accueil.</p></li></ol>';
+        }
+      },
+      "ios": {
+        nom: "iPhone (Safari)",
+        html: '<ol class="etapes">' +
+          '<li class="etape"><p>Touchez ' + I.partager + ' <b>Partager</b>, en bas de l\'écran de Safari.</p></li>' +
+          '<li class="etape"><p>Faites défiler et touchez ' + I.ajouter + ' <b>« Sur l\'écran d\'accueil »</b>.</p></li>' +
+          '<li class="etape"><p>Touchez <b>« Ajouter »</b> en haut à droite. L\'icône du pool apparaît sur votre écran d\'accueil.</p></li></ol>' +
+          '<p class="note">Vous êtes dans Chrome sur iPhone ? Touchez ' + I.partager + ' en haut à droite, puis <b>« Ajouter à l\'écran d\'accueil »</b>.</p>'
+      },
+      "ordinateur": {
+        nom: "Ordinateur",
+        html: '<ol class="etapes">' +
+          '<li class="etape"><p>Ouvrez cette page sur votre téléphone : c\'est là que l\'app est la plus pratique.</p></li>' +
+          '<li class="etape"><p>Sur ordinateur, dans Chrome ou Edge, cliquez l\'icône d\'installation à droite de la barre d\'adresse.</p></li></ol>'
+      }
+    };
+
+    function cleAuto() {
+      if (estIntegre) return estIOS ? "messenger-ios" : "messenger-android";
+      if (estIOS) return "ios";
+      if (estAndroid) return "android";
+      return "ordinateur";
+    }
+    var cle = cleAuto();
+    function rendre() {
+      var g = GUIDES[cle];
+      document.getElementById("appareil").innerHTML = installee
+        ? "" : "Guide pour : <b>" + g.nom + "</b>" + (cle === cleAuto() ? " (détecté)" : "");
+      document.getElementById("guide").innerHTML = installee
+        ? '<div class="fini"><p><b>L\'app est installée.</b> Vous pouvez l\'ouvrir depuis votre écran d\'accueil.</p><a class="gros-bouton" href="' + pool + '">Voir le classement</a></div>'
+        : (typeof g.html === "function" ? g.html() : g.html);
+      document.getElementById("choix").innerHTML = Object.keys(GUIDES).map(function (k) {
+        return '<button type="button" data-cle="' + k + '" aria-pressed="' + (k === cle) + '">' + GUIDES[k].nom + "</button>";
+      }).join("");
+    }
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; if (cle === "android") rendre(); });
+    window.addEventListener("appinstalled", function () { installee = true; rendre(); });
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-cle]");
+      if (b) { cle = b.getAttribute("data-cle"); rendre(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      if (ev.target.closest("#installer-direct") && invite) {
+        invite.prompt();
+        invite.userChoice.then(function (c) { if (c.outcome === "accepted") { installee = true; } invite = null; rendre(); });
+      }
+    });
+    rendre();
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register(new URL("../sw.js", location.href)).catch(function () {});
+    }
+  })();
+  </script>
+</body>
+</html>
