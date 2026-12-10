@@ -524,3 +524,15 @@ h1 { letter-spacing: .005em; }
 .pdj__archives { margin-top: 14px; font-size: 13px; color: var(--doux); }
 .pdj__archives button { background: none; border: 0; padding: 0; margin-right: 12px; color: var(--doux); text-decoration: underline; cursor: pointer; font: inherit; }
 .pdj__archives button:hover { color: var(--texte); }
+
+/* IDEE-029 : sur téléphone, le Daily report fermé ne montre que le grand titre ; l'accroche apparaît une fois ouvert */
+@media (max-width: 760px) {
+  .pdj summary { padding: 10px 14px 10px; position: relative; padding-right: 40px; }
+  .pdj__surtitre, .pdj__surtitre small { font-size: 11px; }
+  .pdj__titre { font-size: 20px; margin: 2px 0 0; }
+  .pdj:not([open]) .pdj__chapeau, .pdj__lire { display: none; }
+  .pdj[open] .pdj__chapeau { margin-top: 6px; }
+  .pdj summary::after { content: "▾"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--corail); font-size: 18px; transition: transform .15s; }
+  .pdj[open] summary::after { transform: translateY(-50%) rotate(180deg); }
+}
