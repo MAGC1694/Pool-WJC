@@ -1060,10 +1060,16 @@ def calculer(cfg: dict, participants: list[Participant], index: dict[str, StatJo
             "choix": lignes, "equipe": equipe,
         })
 
-    # Tri + bris d'égalité : points ▸ buts des joueurs ▸ points de l'équipe ▸ meilleur pointeur
+    # Bris d'égalité (décision de l'administrateur, 10 déc. 2026) : aucun pendant le tournoi, les participants
+    # à égalité de points partagent le même rang. Une fois la finale jouée : meilleur classement final de
+    # l'équipe nationale choisie ; si l'égalité persiste, la position reste partagée.
+    finale_jouee = any(m.joue and m.ronde == "finale" for m in matchs)
+    rangs_eq = rang_final_equipes(matchs, statuts) if finale_jouee else {}
+
     def cle_tri(c):
-        return (c["points"], c["buts"], c["pts_equipe"], c["meilleur"]["points"])
-    classement.sort(key=lambda c: (tuple(-x for x in cle_tri(c)), c["participant"].lower()))
+        rang_eq = rangs_eq.get((c["equipe"] or {}).get("code")) or 99
+        return (c["points"], -rang_eq) if finale_jouee else (c["points"],)
+    classement.sort(key=lambda c: (tuple(-x for x in cle_tri(c)), normaliser(c["participant"])))
     for i, c in enumerate(classement):
         if i and cle_tri(c) == cle_tri(classement[i - 1]):
             c["rang"] = classement[i - 1]["rang"]
@@ -1073,9 +1079,7 @@ def calculer(cfg: dict, participants: list[Participant], index: dict[str, StatJo
         # Indique quel critère a départagé ce participant du précédent (affiché dans l'interface)
         c["departage"] = None
         if i and c["points"] == classement[i - 1]["points"] and not c["egalite"]:
-            prec = classement[i - 1]
-            c["departage"] = ("buts" if c["buts"] != prec["buts"] else
-                              "équipe" if c["pts_equipe"] != prec["pts_equipe"] else "meilleur pointeur")
+            c["departage"] = "classement final de l'équipe"
 
     for nom in sorted(introuvables):
         avert.append(f"Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : {nom}")

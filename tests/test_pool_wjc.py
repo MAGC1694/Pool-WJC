@@ -179,13 +179,27 @@ def test_bris_egalite_et_remplacement(tmp_path):
     assert (c["Alice"]["points"], c["Bruno"]["points"]) == (6, 3)
 
 
-def test_egalite_departagee_par_les_buts(tmp_path):
+def test_egalite_partagee_pendant_le_tournoi(tmp_path):
     lignes = [{"Nom": "A", "R1": "Ann Un (CAN)", "Éq": "LAT"}, {"Nom": "B", "R1": "Cal Trois (CAN)", "Éq": "LAT"}]
     cfg_path = _projet(tmp_path, lignes, stats=["Ann Un (CAN),3,0,1", "Cal Trois (CAN),1,2,1"])
     P.main(["--config", str(cfg_path), "--hors-ligne"])
     d = json.loads((tmp_path / "site" / "pool.json").read_text())
-    assert [x["participant"] for x in d["classement"]] == ["A", "B"]
-    assert d["classement"][1]["departage"] == "buts" and d["classement"][1]["rang"] == 2
+    assert [x["rang"] for x in d["classement"]] == [1, 1]          # pas de bris pendant le tournoi
+    assert all(x["egalite"] and x["departage"] is None for x in d["classement"])
+
+
+def test_egalite_brisee_par_l_equipe_apres_la_finale(tmp_path):
+    lignes = [{"Nom": "A", "R1": "Ann Un (CAN)", "Éq": "SWE"}, {"Nom": "B", "R1": "Cal Trois (CAN)", "Éq": "CAN"},
+              {"Nom": "C", "R1": "Cal Trois (CAN)", "Éq": "CAN"}]
+    # A : 7 + SWE 0 = 7 ; B et C : 4 + CAN 3 = 7 ; CAN gagne la finale
+    cfg_path = _projet(tmp_path, lignes, stats=["Ann Un (CAN),5,2,1", "Cal Trois (CAN),2,2,1"],
+                       resultats=["finale,CAN,SWE,3,2,REG"])
+    P.main(["--config", str(cfg_path), "--hors-ligne"])
+    d = json.loads((tmp_path / "site" / "pool.json").read_text())
+    c = {x["participant"]: x for x in d["classement"]}
+    assert {n: c[n]["points"] for n in c} == {"A": 7, "B": 7, "C": 7}
+    assert (c["B"]["rang"], c["C"]["rang"], c["A"]["rang"]) == (1, 1, 3)   # même équipe : position partagée
+    assert c["A"]["departage"] == "classement final de l'équipe" and not c["A"]["egalite"]
 
 
 def test_historique_instantanes(tmp_path):

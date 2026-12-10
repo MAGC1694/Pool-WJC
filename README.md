@@ -129,6 +129,6 @@ Pour une fréquence plus élevée pendant les matchs, ajoutez par exemple `- cro
 ## Barème et bris d'égalité
 - Joueurs : but = 1 pt, passe = 1 pt.
 - Équipe : victoire en temps réglementaire 3 pts, victoire en prolongation ou tirs de barrage 2 pts, défaite en prolongation ou tirs de barrage 1 pt, défaite en temps réglementaire 0 pt, sur tous les matchs y compris les rondes éliminatoires.
-- Égalité : 1) total de buts des joueurs choisis, 2) points de l'équipe nationale, 3) meilleur pointeur individuel de l'alignement. Une égalité parfaite donne le même rang (marqué « É »).
+- Égalité : aucun bris pendant le tournoi ; les participants à égalité de points partagent le même rang (marqué « É »). Une fois la finale jouée : meilleur classement final de l'équipe nationale choisie (or, argent, bronze, 4e, perdants des quarts, autres) ; si l'égalité persiste, la position reste partagée. Même règle pour le podium du Hall of Fame.
 
 Tout se règle dans `config.json` (`points`).
