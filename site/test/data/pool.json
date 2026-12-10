@@ -5,22 +5,20 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-10T00:12:35+00:00",
+ "mis_a_jour": "2026-12-10T00:13:57+00:00",
  "sources": {
   "joueurs": {
-   "statut": "attente",
+   "statut": "ok",
    "source": "Feuilles de match",
    "donnees_du": null,
-   "corrections_manuelles": 79,
-   "manquantes": 1,
-   "matchs_manquants": [
-    "DEN-KAZ"
-   ]
+   "corrections_manuelles": 80,
+   "manquantes": 0,
+   "matchs_manquants": []
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-10T01:12:35.144775+01:00"
+   "donnees_du": "2026-12-10T01:13:57.780151+01:00"
   }
  },
  "bareme": {
@@ -34,15 +32,15 @@
  "classement": [
   {
    "participant": "Testeur Alpha",
-   "points": 17,
-   "pts_joueurs": 8,
-   "buts": 3,
+   "points": 18,
+   "pts_joueurs": 9,
+   "buts": 4,
    "passes": 5,
    "pts_equipe": 9,
    "meilleur": {
     "joueur": "Alisher Sarkenov",
     "pays": "KAZ",
-    "points": 3
+    "points": 4
    },
    "actifs": 3,
    "choix": [
@@ -52,10 +50,10 @@
      "pays": "KAZ",
      "debut": null,
      "fin": null,
-     "buts": 0,
+     "buts": 1,
      "passes": 3,
-     "points": 3,
-     "mj": 2,
+     "points": 4,
+     "mj": 3,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -112,14 +110,14 @@
   },
   {
    "participant": "Testeur Bravo",
-   "points": 12,
-   "pts_joueurs": 6,
-   "buts": 5,
+   "points": 13,
+   "pts_joueurs": 7,
+   "buts": 6,
    "passes": 1,
    "pts_equipe": 6,
    "meilleur": {
-    "joueur": "Leon Kolarik",
-    "pays": "AUT",
+    "joueur": "Mads Kongsbak Klyvø",
+    "pays": "DEN",
     "points": 3
    },
    "actifs": 3,
@@ -130,10 +128,10 @@
      "pays": "DEN",
      "debut": null,
      "fin": null,
-     "buts": 2,
+     "buts": 3,
      "passes": 0,
-     "points": 2,
-     "mj": 2,
+     "points": 3,
+     "mj": 3,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -305,7 +303,7 @@
      "buts": 1,
      "passes": 2,
      "points": 3,
-     "mj": 2,
+     "mj": 3,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -427,6 +425,20 @@
  ],
  "joueurs_repeches": [
   {
+   "joueur": "Alisher Sarkenov",
+   "pays": "KAZ",
+   "trouve": true,
+   "mj": 3,
+   "buts": 1,
+   "passes": 3,
+   "points": 4,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Alpha"
+   ]
+  },
+  {
    "joueur": "Svit Habjanič",
    "pays": "SLO",
    "trouve": true,
@@ -438,6 +450,20 @@
    "blesse": false,
    "choisi_par": [
     "Testeur Charlie"
+   ]
+  },
+  {
+   "joueur": "Mads Kongsbak Klyvø",
+   "pays": "DEN",
+   "trouve": true,
+   "mj": 3,
+   "buts": 3,
+   "passes": 0,
+   "points": 3,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Bravo"
    ]
   },
   {
@@ -473,7 +499,7 @@
    "joueur": "Linus Rörth",
    "pays": "DEN",
    "trouve": true,
-   "mj": 2,
+   "mj": 3,
    "buts": 1,
    "passes": 2,
    "points": 3,
@@ -481,34 +507,6 @@
    "blesse": false,
    "choisi_par": [
     "Testeur Delta"
-   ]
-  },
-  {
-   "joueur": "Alisher Sarkenov",
-   "pays": "KAZ",
-   "trouve": true,
-   "mj": 2,
-   "buts": 0,
-   "passes": 3,
-   "points": 3,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Alpha"
-   ]
-  },
-  {
-   "joueur": "Mads Kongsbak Klyvø",
-   "pays": "DEN",
-   "trouve": true,
-   "mj": 2,
-   "buts": 2,
-   "passes": 0,
-   "points": 2,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Bravo"
    ]
   },
   {
@@ -1578,7 +1576,141 @@
    "buts2": 3,
    "decision": "REG",
    "joue": true,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "01:22",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Mads Kongsbak Klyvø",
+      "pays": "DEN",
+      "repeche": true
+     },
+     "passes": []
+    },
+    {
+     "temps": "07:06",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Oliver Larsen",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Emil Jakobsen",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "12:13",
+     "equipe": "KAZ",
+     "type": "",
+     "buteur": {
+      "nom": "Matvey Umerenkov",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Vladislav Anufriyev",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Svyatoslav Evplov",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "13:33",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "William Bundgaard",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Ian Glinski",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "Mikey Bergmann",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "23:39",
+     "equipe": "KAZ",
+     "type": "",
+     "buteur": {
+      "nom": "Alisher Sarkenov",
+      "pays": "KAZ",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Bexultan Makysh",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Korney Korneyev",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "26:45",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Oliver Larsen",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Lasse Baerentsen",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "51:53",
+     "equipe": "KAZ",
+     "type": "",
+     "buteur": {
+      "nom": "Bexultan Makysh",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Korney Korneyev",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Damir Britikov",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    }
+   ]
   },
   {
    "ronde": "preliminaire",
