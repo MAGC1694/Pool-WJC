@@ -510,7 +510,6 @@
       <strong>Barème</strong> — But ${b.but} pt · Passe ${b.passe} pt · Équipe : victoire ${b.W} pts, victoire en prol./TB ${b.OTW} pts,
       défaite en prol./TB ${b.OTL} pt, défaite ${b.L} pt (ronde préliminaire et éliminatoire).<br>
       <strong>Égalités</strong> — Pendant le tournoi, les participants à égalité de points partagent le même rang. À la fin du tournoi, le bris d'égalité est le meilleur classement final de l'équipe nationale choisie ; si l'égalité persiste, la position est partagée.<br>
-      Un joueur remplacé (blessure, retranchement) conserve les points obtenus avant la date du remplacement.<br>
       <span class="mention">Pool amical, non affilié à l'IIHF. Logo © IIHF.</span>
       ${d.version ? ` · <button type="button" class="lien-version" id="ouvrir-nouveautes" title="Voir les nouveautés">v${esc(d.version)}</button>` : ""}`;
   }

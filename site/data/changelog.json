@@ -2,6 +2,22 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.8.0",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "Pendant le tournoi, les participants à égalité de points partagent le même rang",
+        "À la fin du tournoi, une égalité est brisée par le meilleur classement final de l'équipe nationale choisie ; sinon, la position est partagée",
+        "Le bas de page explique la nouvelle règle des égalités"
+      ],
+      "sections": {
+        "Modifié": [
+          "Égalités : plus de bris pendant le tournoi (même total = même rang, marqué « É »). Une fois la finale jouée, le meilleur classement final de l'équipe nationale choisie départage ; si l'égalité persiste, la position est partagée. Remplace l'ancien bris par les buts, les points de l'équipe et le meilleur pointeur (IDEE-031).",
+          "La mention sous le nom d'un participant départagé dit « départagé au bris d'égalité » (elle disait « devant » même pour le participant classé derrière).",
+          "Bas de page : la phrase sur les joueurs remplacés est retirée pour l'instant."
+        ]
+      }
+    },
+    {
       "version": "1.7.0",
       "date": "2026-12-10",
       "nouveautes": [
