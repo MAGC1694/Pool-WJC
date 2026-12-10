@@ -2,6 +2,18 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.5.3",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "Dans le Classement, les lignes des 1re, 2e et 3e places sont de nouveau teintées or, argent et bronze sur toute leur largeur"
+      ],
+      "sections": {
+        "Corrigé": [
+          "Les lignes du podium (positions 1, 2 et 3) retrouvent leur léger fond or, argent ou bronze et leur bande colorée à gauche, perdus lors du nouveau design ; en cas d'égalité, toutes les lignes au même rang sont teintées (IDEE-028)."
+        ]
+      }
+    },
+    {
       "version": "1.5.2",
       "date": "2026-12-09",
       "nouveautes": [
