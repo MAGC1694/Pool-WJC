@@ -599,3 +599,23 @@ h1 { letter-spacing: .005em; }
   .hof__tableau .hof__nom { font-size: 15px; }
   .hof__tableau .ic-hof { width: 22px; height: 22px; }
 }
+
+/* ─── IDEE-032 : bandeau « Installer l'application » ─── */
+.installer { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: 16px;
+  width: min(460px, calc(100% - 20px)); display: flex; align-items: center; gap: 12px;
+  padding: 10px 10px 10px 12px; border-radius: 14px; background: #15191f; border: 1px solid #2a313b;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .55); animation: installer-entree .35s ease-out; }
+.installer[hidden] { display: none; }
+.installer img { border-radius: 10px; flex: none; }
+.installer__texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: .86rem; line-height: 1.3; }
+.installer__texte strong { white-space: nowrap; font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem; letter-spacing: .02em; }
+.installer__texte span { color: #b9b3ae; }
+.installer__texte b { color: var(--texte); font-weight: 600; }
+.installer__ios { width: 1.05em; height: 1.05em; vertical-align: -.15em; color: #4ea3ff; }
+.installer__go { flex: none; border: 0; border-radius: 9px; padding: 8px 14px; background: var(--rouge); color: #fff;
+  font: 700 .95rem "Barlow Condensed", sans-serif; letter-spacing: .03em; text-transform: uppercase; cursor: pointer; }
+.installer__go:hover { background: var(--rouge-vif); }
+.installer__x { flex: none; align-self: flex-start; border: 0; background: none; color: #8d8782; font-size: 1.3rem;
+  line-height: 1; padding: 2px 4px; cursor: pointer; }
+@keyframes installer-entree { from { opacity: 0; transform: translate(-50%, 12px); } }
+@media (max-width: 760px) { .installer { bottom: calc(72px + env(safe-area-inset-bottom)); } }

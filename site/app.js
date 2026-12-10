@@ -511,7 +511,8 @@
       défaite en prol./TB ${b.OTL} pt, défaite ${b.L} pt (ronde préliminaire et éliminatoire).<br>
       <strong>Égalités</strong> — Pendant le tournoi, les participants à égalité de points partagent le même rang. À la fin du tournoi, le bris d'égalité est le meilleur classement final de l'équipe nationale choisie ; si l'égalité persiste, la position est partagée.<br>
       <span class="mention">Pool amical, non affilié à l'IIHF. Logo © IIHF.</span>
-      ${d.version ? ` · <button type="button" class="lien-version" id="ouvrir-nouveautes" title="Voir les nouveautés">v${esc(d.version)}</button>` : ""}`;
+      ${d.version ? ` · <button type="button" class="lien-version" id="ouvrir-nouveautes" title="Voir les nouveautés">v${esc(d.version)}</button>` : ""}
+      ${installee() ? "" : ` · <button type="button" class="lien-version" id="ouvrir-installer">Installer l'application</button>`}`;
   }
 
   // ─── Interactions ───
@@ -587,6 +588,60 @@
     if (ev.target.closest("#ouvrir-nouveautes")) ouvrirNouveautes();
     if (ev.target.closest("#fermer-nouveautes") || ev.target.id === "nouveautes") $("#nouveautes").close();
   });
+
+  // ─── IDEE-032 : application installable ───
+  // Bandeau proposé une seule fois (mémorisé dans le navigateur), refermable ; le lien
+  // « Installer l'application » du bas de page le rouvre au besoin.
+  const CLE_INSTALLER = "pool-wjc-installer-vu:" + location.pathname; // page de test : bandeau distinct
+  const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let invite = null; // événement beforeinstallprompt (Chrome, Edge, Samsung Internet)
+  function installee() {
+    return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  }
+  function dejaVu() { try { return localStorage.getItem(CLE_INSTALLER) === "1"; } catch (e) { return false; } }
+  function marquerVu() { try { localStorage.setItem(CLE_INSTALLER, "1"); } catch (e) { /* stockage indisponible */ } }
+  function montrerInstaller() {
+    const b = $("#installer");
+    if (!b || installee()) return;
+    const aide = $("#installer-aide"), go = $("#installer-go");
+    if (invite) {
+      aide.textContent = "Le pool en un geste, depuis votre écran d'accueil.";
+      go.hidden = false;
+    } else if (estIOS) {
+      aide.innerHTML = "Touchez <b>Partager</b> <svg class=\"installer__ios\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M7.5 7.5L12 3l4.5 4.5M7 11H5v10h14V11h-2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> puis <b>« Sur l'écran d'accueil »</b>.";
+      go.hidden = true;
+    } else {
+      aide.innerHTML = "Dans le menu du navigateur, choisissez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.";
+      go.hidden = true;
+    }
+    b.hidden = false;
+  }
+  function fermerInstaller() { const b = $("#installer"); if (b) b.hidden = true; marquerVu(); }
+  window.addEventListener("beforeinstallprompt", (ev) => {
+    ev.preventDefault();
+    invite = ev;
+    if (!dejaVu()) setTimeout(montrerInstaller, 4000);
+  });
+  window.addEventListener("appinstalled", () => { fermerInstaller(); etat.donnees && rendreTout(); });
+  if (estIOS && !installee() && !dejaVu()) setTimeout(montrerInstaller, 4000);
+  document.addEventListener("click", async (ev) => {
+    if (ev.target.closest("#ouvrir-installer")) montrerInstaller();
+    if (ev.target.closest("#installer-x")) fermerInstaller();
+    if (ev.target.closest("#installer-go") && invite) {
+      invite.prompt();
+      const choix = await invite.userChoice.catch(() => null);
+      invite = null;
+      fermerInstaller();
+      if (choix && choix.outcome !== "accepted") marquerVu();
+    }
+  });
+  // Service worker : nécessaire à l'installation ; « réseau d'abord » (voir sw.js).
+  // Un seul service worker, à la racine du site (à côté d'app.js) : il couvre aussi /test/.
+  const scriptApp = document.querySelector('script[src*="app.js"]');
+  if ("serviceWorker" in navigator && scriptApp && location.protocol === "https:") {
+    navigator.serviceWorker.register(new URL("sw.js", scriptApp.src)).catch(() => {});
+  }
 
   charger();
   setInterval(charger, RAFRAICHIR_MS);
