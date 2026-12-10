@@ -595,7 +595,10 @@
   const CLE_INSTALLER = "pool-wjc-installer-vu:" + location.pathname; // page de test : bandeau distinct
   const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  let invite = null; // événement beforeinstallprompt (Chrome, Edge, Samsung Internet)
+  // Événement beforeinstallprompt (Chrome, Edge, Samsung Internet) ; capté tôt dans <head>
+  // (window.__invite) au cas où il arrive avant le chargement de ce script.
+  let invite = window.__invite || null;
+  const estMobile = /android|mobi/i.test(navigator.userAgent) || estIOS;
   function installee() {
     return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   }
@@ -611,6 +614,9 @@
     } else if (estIOS) {
       aide.innerHTML = "Touchez <b>Partager</b> <svg class=\"installer__ios\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M7.5 7.5L12 3l4.5 4.5M7 11H5v10h14V11h-2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> puis <b>« Sur l'écran d'accueil »</b>.";
       go.hidden = true;
+    } else if (/android/i.test(navigator.userAgent)) {
+      aide.innerHTML = "Touchez le menu <b>⋮</b> du navigateur, puis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.";
+      go.hidden = true;
     } else {
       aide.innerHTML = "Dans le menu du navigateur, choisissez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.";
       go.hidden = true;
@@ -621,10 +627,15 @@
   window.addEventListener("beforeinstallprompt", (ev) => {
     ev.preventDefault();
     invite = ev;
-    if (!dejaVu()) setTimeout(montrerInstaller, 4000);
+    const b = $("#installer");
+    if (b && !b.hidden) montrerInstaller(); // bandeau déjà ouvert : passer au bouton « Installer »
+    else if (!dejaVu()) setTimeout(montrerInstaller, 1500);
   });
   window.addEventListener("appinstalled", () => { fermerInstaller(); etat.donnees && rendreTout(); });
-  if (estIOS && !installee() && !dejaVu()) setTimeout(montrerInstaller, 4000);
+  // Sur téléphone, le bandeau s'affiche même si le navigateur n'a pas (encore) signalé
+  // l'installation : il montre alors le mode d'emploi, puis le bouton dès que possible.
+  if (estMobile && !installee() && !dejaVu()) setTimeout(montrerInstaller, 4000);
+  else if (!installee() && !dejaVu()) setTimeout(() => invite && montrerInstaller(), 4000);
   document.addEventListener("click", async (ev) => {
     if (ev.target.closest("#ouvrir-installer")) montrerInstaller();
     if (ev.target.closest("#installer-x")) fermerInstaller();
