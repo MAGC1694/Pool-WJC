@@ -2,6 +2,18 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.6.2",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "Sur téléphone, le Daily report fermé ne montre plus que son grand titre : touchez-le pour le lire"
+      ],
+      "sections": {
+        "Modifié": [
+          "Sur téléphone, le Daily report fermé est plus compact : seulement la date et le grand titre, avec une flèche ; l'accroche et le texte s'affichent une fois ouvert. Rien ne change à l'ordinateur (IDEE-029)."
+        ]
+      }
+    },
+    {
       "version": "1.6.1",
       "date": "2026-12-10",
       "nouveautes": [
