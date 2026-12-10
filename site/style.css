@@ -488,3 +488,39 @@ h1 { letter-spacing: .005em; }
 #table-equipes .rond-direct { margin-left: 0; }
 .point-direct--anime { animation: pulsation 1.4s ease-in-out infinite; }
 @media (max-width: 760px) { .rond-direct { display: inline-block; } }
+
+/* ─── IDEE-029 : le point du jour (boîte repliable en haut du Classement) ─── */
+.pdj { background: #11151a; border: 1px solid #1f252d; border-left: 4px solid var(--rouge); border-radius: var(--rayon); margin-bottom: 14px; overflow: hidden; }
+.pdj summary { list-style: none; cursor: pointer; padding: 14px 16px 12px; display: block; }
+.pdj summary::-webkit-details-marker { display: none; }
+.pdj summary > span { display: block; }
+.pdj__surtitre { font-family: var(--chiffres); font-weight: 800; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--corail); }
+.pdj__surtitre small { color: var(--doux); font-weight: 600; letter-spacing: .08em; margin-left: 8px; font-size: 13px; }
+.pdj__titre { font-family: var(--chiffres); font-weight: 800; font-size: 26px; line-height: 1.1; margin: 4px 0 6px; text-transform: uppercase; color: var(--texte); }
+.pdj__chapeau { color: #d6d0cc; line-height: 1.5; }
+.pdj__lire { margin-top: 8px; font-weight: 600; color: var(--corail); font-size: 14px; }
+.pdj[open] .pdj__lire::after { content: " — fermer"; color: var(--doux); }
+.pdj__corps { padding: 0 16px 16px; border-top: 1px solid #1f252d; line-height: 1.5; }
+.pdj h3 { font-family: var(--chiffres); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: 16px; margin: 18px 0 4px; }
+.pdj__ic { color: var(--corail); margin-right: 6px; }
+.pdj p { margin: 4px 0 8px; color: #e2ddd9; }
+.pdj strong { color: #fff; }
+.pdj__scores { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.pdj__score { background: #1c2129; border: 1px solid #262c35; border-radius: 8px; padding: 6px 10px; font-family: var(--chiffres); font-weight: 700; font-size: 17px; color: #8b929c; }
+.pdj__score b { color: #fff; }
+.pdj__encadre { background: rgba(206, 32, 46, .10); border: 1px solid rgba(206, 32, 46, .35); border-radius: 10px; padding: 8px 12px; margin-top: 6px; }
+.pdj__classement { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0 4px; }
+.pdj__classement td { padding: 6px 4px; border-bottom: 1px solid #1f252d; }
+.pdj__classement td.num { text-align: right; font-family: var(--chiffres); font-weight: 700; font-size: 17px; white-space: nowrap; }
+.pdj__gain { color: var(--vert); }
+.pdj__predictions { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 8px 0 6px; }
+.pdj__podium { border-radius: 10px; padding: 8px 10px; border: 1px solid #262c35; background: #1c2129; }
+.pdj__podium span { display: block; font-family: var(--chiffres); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.pdj__podium b { font-size: 15px; color: #fff; }
+.pdj__podium--or { background: color-mix(in srgb, #f4c64e 12%, transparent); border-color: #f4c64e66; } .pdj__podium--or span { color: #f4c64e; }
+.pdj__podium--argent { background: color-mix(in srgb, #c9d0da 12%, transparent); border-color: #c9d0da66; } .pdj__podium--argent span { color: #c9d0da; }
+.pdj__podium--bronze { background: color-mix(in srgb, #d38c50 12%, transparent); border-color: #d38c5066; } .pdj__podium--bronze span { color: #d38c50; }
+.pdj__podium--fond span { color: var(--doux); }
+.pdj__archives { margin-top: 14px; font-size: 13px; color: var(--doux); }
+.pdj__archives button { background: none; border: 0; padding: 0; margin-right: 12px; color: var(--doux); text-decoration: underline; cursor: pointer; font: inherit; }
+.pdj__archives button:hover { color: var(--texte); }

@@ -287,3 +287,22 @@ def test_feuilles_manquantes(tmp_path):
         "Match 2 DEN-HUN,2026-12-06,1-4 (REG),b.pdf,2026-12-06\n", encoding="utf-8")
     assert P.feuilles_manquantes(cfg, matchs) == ["DEN-HUN"]                            # ordre inversé accepté
     assert P.feuilles_manquantes(cfg, matchs[:3]) == []
+
+
+def test_point_du_jour_format():
+    """IDEE-029 : chaque point du jour publié a une date, un titre et des sections lisibles par app.js."""
+    import json, re
+    from pathlib import Path
+    racine = Path(__file__).resolve().parent.parent
+    for f in [racine / "site/data/point_du_jour.json", racine / "site/test/data/point_du_jour.json"]:
+        if not f.exists():
+            continue
+        jours = json.loads(f.read_text(encoding="utf-8"))["jours"]
+        dates = [j["date"] for j in jours]
+        assert len(dates) == len(set(dates)), f"{f.name} : date en double"
+        for j in jours:
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", j["date"]) and j["titre"]
+            for s in j.get("sections", []):
+                assert s["titre"] and isinstance(s["texte"], list)
+            for sc in j.get("scores", []):
+                assert len(sc) == 4
