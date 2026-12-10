@@ -120,6 +120,18 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
   (deux exécutions simultanées entrent en conflit). Si le site ne se met pas à jour, vérifier
   githubstatus.com (pannes de GitHub Actions fréquentes ; les données restent en sécurité sur main).
   Repli : si Chrome n'est pas disponible ou que la feuille ne s'ouvre pas, demander le PDF à l'administrateur.
+- « Point du jour » (IDEE-029, adopté le 2026-12-10) : le matin, SEULEMENT quand toutes les feuilles de match de la
+  veille sont dans feuilles_traitees.csv (sinon le dire et s'arrêter).
+  1. Faits de la veille, calculés et non devinés : scores, buts.csv des matchs de la veille, points du jour de chaque
+     participant (joueurs + équipe, barème de config), classement avant / après.
+  2. Rédiger une entrée « jours » dans site/…/data/point_du_jour.json (test : site/test/data/ ; vrai pool : site/data/) :
+     titre, chapeau, scores, sections (joueur du jour, nation du jour, meilleure journée, pire journée en encadré,
+     flop…), classement avec gains, et « Mes prédictions » de Claude : or, argent, bronze et bas-fonds du pool à la
+     fin du tournoi, avec 1 ou 2 paragraphes (les prédictions peuvent changer d'un jour à l'autre ; dire pourquoi).
+     Ton : sérieux avec des passages taquins ; mordant permis pour la pire journée, sur les choix et les résultats,
+     jamais sur la personne. Seul **gras** est permis dans le texte.
+  3. Montrer le texte à l'administrateur dans la conversation et ATTENDRE son approbation (« OK » ou corrections).
+  4. Après le « OK » : commit « chore(data): point du jour AAAA-MM-JJ » sur main (données : pas de version).
 - « Idée : … » → fiche au Roadmap + 2 à 4 questions (section 3). Aucun code.
 - « On travaille sur IDEE-00X » → branche, aperçu, attendre « OK », publier (section 6).
 - « Bogue : … » → fiche de type correction, puis même chemin qu'une idée (aperçu, « OK »).

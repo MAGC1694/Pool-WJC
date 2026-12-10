@@ -1,0 +1,59 @@
+{
+  "_aide": "IDEE-029 : le point du jour. Écrit par Claude (session « Point du jour »), approuvé par l'administrateur avant publication. Un élément par jour dans « jours » ; le plus récent s'affiche. Texte : **gras** permis, rien d'autre.",
+  "jours": [
+    {
+      "date": "2026-12-09",
+      "titre": "Le Danemark parfait, la Hongrie renverse tout, Alpha s'envole",
+      "chapeau": "Trois matchs, une ronde préliminaire terminée et un meneur qui double son avance. Pendant ce temps, Testeur Charlie a trouvé le moyen de jouer contre lui-même.",
+      "scores": [["AUT", 3, "SLO", 1], ["DEN", 4, "KAZ", 3], ["UKR", 3, "HUN", 4]],
+      "sections": [
+        {
+          "icone": "★",
+          "titre": "Le joueur du jour",
+          "texte": ["**Leon Kolarik (AUT)** a marqué les deux buts de l'Autriche en avantage numérique, au début et à la fin du match. Seul joueur à deux buts mercredi. Testeur Bravo l'a dans son équipe et c'est à peu près la seule bonne nouvelle de sa journée."]
+        },
+        {
+          "icone": "⚑",
+          "titre": "La nation du jour",
+          "texte": ["La **Hongrie**, menée 2-0 par l'Ukraine à mi-match, a répliqué avec quatre buts de suite, dont trois en supériorité numérique. Miklos Gyulai, Ferenc Karsai et Gergely Rapos ont chacun deux points. Le Danemark, lui, termine la ronde préliminaire sans défaite (3-0), avec deux buts d'Oliver Larsen contre le Kazakhstan."]
+        },
+        {
+          "icone": "▲",
+          "titre": "La meilleure journée",
+          "texte": ["**Testeur Alpha, +7.** Son Danemark gagne (3 pts), David Waschnig marque dans un filet désert et ajoute une passe (2), Alisher Sarkenov et Domán Szongoth marquent chacun (1 + 1). Son avance passe de 2 à 5 points. À ce rythme, il va falloir lui imposer un plafond salarial."]
+        },
+        {
+          "icone": "▼",
+          "titre": "La pire journée",
+          "encadre": true,
+          "texte": [
+            "**Testeur Charlie, +4**, et presque tout grâce aux autres. Il avait l'Autriche comme équipe et Svit Habjanič, de la Slovénie, comme joueur : Autriche contre Slovénie, le seul match qu'il ne pouvait pas perdre. Il l'a quand même un peu perdu, puisque Habjanič a été blanchi.",
+            "Mykola Kosarev, son Ukrainien, a fini avec autant de points que la surfaceuse. Bilan de ses joueurs : 1 point, offert par Szongoth, qu'il partage d'ailleurs avec le meneur. Bravo aussi a fait +4, mais lui au moins a une excuse : son Kazakhstan a perdu. Charlie, lui, n'en a aucune."
+          ]
+        },
+        {
+          "icone": "✕",
+          "titre": "Le flop",
+          "texte": ["**Kamill Drexler (HUN)**, choix de Testeur Delta : 3 matchs, 0 point, dans une soirée où la Hongrie en a marqué quatre. Avis de recherche lancé. Delta grimpe quand même de 5 points grâce à la Hongrie et à Waschnig, et n'est plus qu'à 1 point de Charlie."]
+        }
+      ],
+      "classement": [
+        {"rang": 1, "participant": "Testeur Alpha", "points": 18, "gain": 7},
+        {"rang": 2, "participant": "Testeur Bravo", "points": 13, "gain": 4},
+        {"rang": 3, "participant": "Testeur Charlie", "points": 11, "gain": 4},
+        {"rang": 4, "participant": "Testeur Delta", "points": 10, "gain": 5}
+      ],
+      "classement_note": "Aucun changement de rang, mais l'écart entre la 3e et la 4e place ne tient plus qu'à un point. Vendredi, **Kazakhstan – Hongrie (10 h)** est un duel direct entre Bravo et Delta, puis **Danemark – Ukraine (13 h 30)** peut donner encore de l'air à Alpha.",
+      "predictions": {
+        "or": "Testeur Alpha",
+        "argent": "Testeur Bravo",
+        "bronze": "Testeur Delta",
+        "bas_fonds": ["Testeur Charlie"],
+        "texte": [
+          "Alpha a 5 points d'avance et son Danemark n'a pas encore perdu : je ne vois pas qui l'arrête. Bravo garde l'argent, à condition que le Kazakhstan se souvienne comment gagner.",
+          "Je mets Delta sur le podium malgré son point de retard : la Hongrie, Rörth et même Drexler, s'il se réveille, jouent encore deux matchs. Charlie, lui, ne reverra l'Autriche et Habjanič qu'une fois, au match de classement de samedi. Il lui reste Szongoth et Kosarev pour se sauver, et on a vu mercredi ce que Kosarev vaut."
+        ]
+      }
+    }
+  ]
+}

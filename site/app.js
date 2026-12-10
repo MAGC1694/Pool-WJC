@@ -6,12 +6,14 @@
   // Le changelog est toujours lu à la racine du site, même depuis la page /test/
   const URL_CHANGELOG = document.currentScript && document.currentScript.src
     ? new URL("data/changelog.json", document.currentScript.src).href : "data/changelog.json";
+  // IDEE-029 : relatif à la page, comme pool.json (la page /test/ a son propre point du jour)
+  const URL_POINT = "data/point_du_jour.json";
   const RAFRAICHIR_MS = 5 * 60 * 1000;
   // IDEE-008 : pas de badge tant qu'une équipe est en lice ; seulement Éliminé, médailles et Blessé.
   // IDEE-026 : « hors_course » (encore un match de relégation ou de classement) n'a pas de badge non plus
   const STATUTS = { elimine: "Éliminé", or: "Or", argent: "Argent", bronze: "Bronze" };
 
-  const etat = { donnees: null, tri: { cle: "rang", sens: 1 }, ouverts: new Set(), filtre: "", sommaires: new Set() };
+  const etat = { point: null, jourPoint: null, donnees: null, tri: { cle: "rang", sens: 1 }, ouverts: new Set(), filtre: "", sommaires: new Set() };
   const $ = (s, el = document) => el.querySelector(s);
 
   // Échappement HTML : les noms viennent d'un formulaire, on ne leur fait pas confiance
@@ -67,11 +69,73 @@
       const donnees = window.POOL_DATA || (await (await fetch(`${URL_DONNEES}?t=${Date.now()}`, { cache: "no-store" })).json());
       etat.donnees = donnees;
       rendreTout();
+      chargerPoint();
     } catch (e) {
       console.error(e);
       if (!etat.donnees) $("#table-classement tbody").innerHTML = `<tr><td colspan="8" class="vide">Données indisponibles pour le moment. Réessayez dans quelques minutes.</td></tr>`;
     }
   }
+
+  // ─── IDEE-029 : le point du jour ───
+  // Textes écrits par Claude et approuvés par l'administrateur ; échappés quand même, **gras** seulement.
+  const enrichir = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const dateLongue = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString("fr-CA", { weekday: "long", day: "numeric", month: "long" });
+  async function chargerPoint() {
+    try {
+      const p = window.POOL_POINT || (await (await fetch(`${URL_POINT}?t=${Date.now()}`, { cache: "no-store" })).json());
+      const avant = JSON.stringify(etat.point);
+      etat.point = (p.jours || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+      if (JSON.stringify(etat.point) !== avant) { etat.jourPoint = null; rendrePoint(); }
+    } catch (e) { /* pas encore de point du jour : la boîte reste cachée */ }
+  }
+  function rendrePoint() {
+    const boite = $("#point-du-jour");
+    const jours = etat.point || [];
+    if (!jours.length) { boite.hidden = true; return; }
+    const j = jours.find((x) => x.date === etat.jourPoint) || jours[0];
+    const scores = (j.scores || []).map(([e1, b1, e2, b2]) => {
+      const g1 = b1 > b2;
+      return `<span class="pdj__score">${g1 ? "<b>" : ""}${esc(e1)} ${esc(b1)}${g1 ? "</b>" : ""} – ${g1 ? "" : "<b>"}${esc(b2)} ${esc(e2)}${g1 ? "" : "</b>"}</span>`;
+    }).join("");
+    const sections = (j.sections || []).map((s) => `
+      <h3><span class="pdj__ic" aria-hidden="true">${esc(s.icone || "•")}</span>${esc(s.titre)}</h3>
+      <div class="${s.encadre ? "pdj__encadre" : ""}">${(s.texte || []).map((t) => `<p>${enrichir(t)}</p>`).join("")}</div>`).join("");
+    const cl = j.classement?.length ? `
+      <h3><span class="pdj__ic" aria-hidden="true">≡</span>Le classement</h3>
+      <table class="pdj__classement">${j.classement.map((c, i) => `<tr><td>${esc(c.rang ?? i + 1)}. ${esc(c.participant)}</td>
+        <td class="num">${esc(c.points)} ${c.gain != null ? `<span class="pdj__gain">${c.gain >= 0 ? "+" : ""}${esc(c.gain)}</span>` : ""}</td></tr>`).join("")}</table>
+      ${j.classement_note ? `<p>${enrichir(j.classement_note)}</p>` : ""}` : "";
+    const pr = j.predictions;
+    const predictions = pr ? `
+      <h3><span class="pdj__ic" aria-hidden="true">◎</span>Mes prédictions</h3>
+      <div class="pdj__predictions">
+        ${[["or", "Or"], ["argent", "Argent"], ["bronze", "Bronze"]].map(([k, nom]) => pr[k] ? `<div class="pdj__podium pdj__podium--${k}"><span>${nom}</span><b>${esc(pr[k])}</b></div>` : "").join("")}
+        ${pr.bas_fonds?.length ? `<div class="pdj__podium pdj__podium--fond"><span>Bas-fonds</span><b>${pr.bas_fonds.map(esc).join(", ")}</b></div>` : ""}
+      </div>
+      ${(pr.texte || []).map((t) => `<p>${enrichir(t)}</p>`).join("")}` : "";
+    const archives = jours.length > 1 ? `<p class="pdj__archives">Jours précédents : ${jours.filter((x) => x !== j)
+      .map((x) => `<button type="button" data-jour-point="${esc(x.date)}">${esc(dateLongue(x.date))}</button>`).join("")}</p>` : "";
+    boite.innerHTML = `
+      <summary>
+        <span class="pdj__surtitre">Le point du jour <small>${esc(dateLongue(j.date))}</small></span>
+        <span class="pdj__titre">${esc(j.titre)}</span>
+        ${j.chapeau ? `<span class="pdj__chapeau">${enrichir(j.chapeau)}</span>` : ""}
+        <span class="pdj__lire">Lire le point du jour</span>
+      </summary>
+      <div class="pdj__corps">
+        ${scores ? `<div class="pdj__scores">${scores}</div>` : ""}
+        ${sections}${cl}${predictions}${archives}
+      </div>`;
+    boite.hidden = false;
+  }
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest?.("[data-jour-point]");
+    if (!b) return;
+    etat.jourPoint = b.dataset.jourPoint;
+    rendrePoint();
+    $("#point-du-jour").open = true;
+    $("#point-du-jour").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   function rendreTout() {
     const d = etat.donnees;
