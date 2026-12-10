@@ -2,6 +2,19 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.6.1",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "« Le point du jour » s'appelle maintenant « Daily report »",
+        "Le Daily report est publié dès que toutes les feuilles de match d'une journée sont entrées, à n'importe quelle heure"
+      ],
+      "sections": {
+        "Modifié": [
+          "La boîte en haut du Classement s'appelle « Daily report ». Elle est publiée dès que toutes les feuilles de match de la journée sont entrées, après approbation de l'administrateur (IDEE-029)."
+        ]
+      }
+    },
+    {
       "version": "1.6.0",
       "date": "2026-12-10",
       "nouveautes": [
