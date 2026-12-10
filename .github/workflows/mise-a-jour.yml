@@ -22,6 +22,8 @@ on:
       - "site/index.html"
       - "site/style.css"
       - "site/app.js"
+      - "site/sw.js"
+      - "site/manifest.webmanifest"
       - "pool_wjc.py"
       - "VERSION"
       - "site/data/changelog.json"
