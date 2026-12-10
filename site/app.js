@@ -42,6 +42,10 @@
   const DRAPEAUX = new Set(("AUT BLR CAN CHN CZE DEN EST FIN FRA GBR GER HUN ITA JPN KAZ KOR LAT LTU NED NOR " +
     "POL ROU RUS SLO SUI SVK SWE UKR USA").split(" "));
   // Chemin relatif à app.js (marche aussi depuis /test/). Adresse inutilisable (aperçu about:srcdoc) : chemin simple.
+  const BASE_SITE = (() => {
+    try { return new URL("./", document.currentScript?.src || location.href).href; }
+    catch { return ""; }
+  })();
   const BASE_DRAPEAUX = (() => {
     try { return new URL("img/drapeaux/", document.currentScript?.src || location.href).href; }
     catch { return "img/drapeaux/"; }
@@ -149,6 +153,7 @@
     rendreEquipes(d);
     rendreJoueurs(d);
     rendreHoraire(d);
+    rendreHof(d);
     rendrePied(d);
   }
 
@@ -423,6 +428,80 @@
     }).join("");
     return `<div class="sommaire"><ol class="sommaire__liste">${lignes}</ol>
       <p class="sommaire__legende"><span class="repeche">En rouge</span> : joueurs repêchés dans le pool.</p></div>`;
+  }
+
+  // ─── IDEE-006 : Hall of Fame ───
+  // Podium et Trash Bowl de chaque édition (la plus récente en premier), puis le tableau des médailles.
+  // Chaque carte prend le logo et les couleurs de son édition ; icônes : sprite #ic-… dans index.html.
+  const nombre = (n) => Number(n).toLocaleString("fr-CA");
+  const NOMS_MEDAILLES = { or: "Médaille d'or", argent: "Médaille d'argent", bronze: "Médaille de bronze", trash: "Trash Bowl" };
+  const icone = (k, cl = "") => `<svg class="ic-hof ${cl}" viewBox="0 0 32 32" role="img" aria-label="${NOMS_MEDAILLES[k]}"><title>${NOMS_MEDAILLES[k]}</title><use href="#ic-${k}"/></svg>`;
+  // Chemin relatif à app.js : les logos se trouvent aussi depuis la page /test/
+  const image = (chemin) => {
+    if (window.POOL_IMAGES?.[chemin]) return window.POOL_IMAGES[chemin];
+    try { return new URL(chemin, BASE_SITE).href; } catch { return chemin; }
+  };
+  const couleur = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || "") ? c : "");
+  function rendreHof(d) {
+    const hof = d.hof;
+    document.querySelectorAll('[data-onglet="hof"]').forEach((b) => (b.hidden = !hof));
+    if (!hof) return;
+    const editions = hof.editions.map((e) => {
+      const podium = e.classement.filter((l) => l.medaille).map((l) => `
+        <li class="hof__ligne hof__ligne--${l.medaille}">
+          ${icone(l.medaille, "ic-hof--grand")}
+          <span class="hof__nom">${esc(l.nom)}</span>
+          <span class="hof__pts">${nombre(l.points)}<small> pts</small></span>
+        </li>`).join("");
+      const derniers = e.classement.filter((l) => l.trash_bowl);
+      const trash = derniers.length ? `
+        <li class="hof__ligne hof__ligne--trash">
+          ${icone("trash", "ic-hof--grand")}
+          <span class="hof__qui"><span class="hof__etiquette">Trash Bowl${derniers.length > 1 ? " · partagé" : ""}</span>
+            <span class="hof__nom">${derniers.map((l) => esc(l.nom)).join('<span class="hof__et">et</span>')}</span></span>
+          <span class="hof__pts">${nombre(derniers[0].points)}<small> pts</small></span>
+        </li>` : "";
+      const complet = e.classement.map((l) => `<tr${l.medaille ? ` class="hof__cl--${l.medaille}"` : ""}>
+        <td class="num">${l.rang}</td><td>${esc(l.nom)}</td><td class="num">${nombre(l.points)}</td></tr>`).join("");
+      const c = e.couleurs || {};
+      const style = [["--ed-fond1", c.fond1], ["--ed-fond2", c.fond2], ["--ed-accent", c.accent]]
+        .filter(([, v]) => couleur(v)).map(([k, v]) => `${k}:${v}`).join(";");
+      return `
+      <article class="hof__edition" style="${style}">
+        <header class="hof__entete">
+          ${e.logo ? `<img class="hof__logo" src="${esc(image(e.logo))}" alt="Logo du Mondial junior ${esc(e.annee)}" loading="lazy">` : ""}
+          <span class="hof__titre-ed"><span class="hof__annee">${esc(e.annee)}</span>
+            <span class="hof__lieu">${esc(e.lieu)}<small>${e.participants} participants</small></span></span>
+        </header>
+        <ol class="hof__podium">${podium}${trash}</ol>
+        <details class="hof__complet"><summary>Classement complet</summary>
+          <table class="hof__table-complet">${complet}</table>
+          ${e.source ? `<p class="hof__source">Source : ${esc(e.source)}</p>` : ""}
+        </details>
+      </article>`;
+    }).join("");
+    const cellule = (n, k) => `<td class="num hof__compte">${n ? `<span class="hof__pastille">${icone(k)}${n > 1 ? `<b>×${n}</b>` : ""}</span>` : '<span class="hof__zero">·</span>'}</td>`;
+    const tableau = hof.medailles.map((t) => `
+      <tr${t.or + t.argent + t.bronze ? "" : ' class="hof__sans"'}>
+        <td class="num">${t.rang ?? ""}</td>
+        <td><span class="hof__nom">${esc(t.nom)}</span>${(t.recompenses || []).length ? `<span class="hof__annees">${t.recompenses
+          .map((r) => `<span class="hof__annee-rec">${icone(r.type, "ic-hof--mini")}${esc(r.annee)}</span>`).join("")}</span>` : ""}</td>
+        ${cellule(t.or, "or")}${cellule(t.argent, "argent")}${cellule(t.bronze, "bronze")}${cellule(t.trash_bowl, "trash")}
+      </tr>`).join("");
+    $("#hof").innerHTML = `
+      <h2 class="hof__titre">Hall of Fame</h2>
+      <p class="hof__intro">Les podiums et le Trash Bowl (dernière place) de chaque édition du pool. L'édition en cours s'ajoute à la fin du tournoi.</p>
+      <div class="hof__editions">${editions}</div>
+      <h2 class="hof__titre">Tableau des médailles</h2>
+      <p class="hof__intro">Classé par or, puis argent, puis bronze. Chaque participant apparaît sous son nom actuel, peu importe le surnom utilisé cette année-là.</p>
+      <div class="table-cadre">
+        <table class="table hof__tableau">
+          <thead><tr><th class="num">#</th><th>Participant</th>
+            <th class="num">${icone("or", "ic-hof--entete")}</th><th class="num">${icone("argent", "ic-hof--entete")}</th>
+            <th class="num">${icone("bronze", "ic-hof--entete")}</th><th class="num">${icone("trash", "ic-hof--entete")}</th></tr></thead>
+          <tbody>${tableau}</tbody>
+        </table>
+      </div>`;
   }
 
   function rendrePied(d) {

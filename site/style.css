@@ -536,3 +536,66 @@ h1 { letter-spacing: .005em; }
     color: var(--corail); font-size: 18px; transition: transform .15s; }
   .pdj[open] summary::after { transform: translateY(-50%) rotate(180deg); }
 }
+
+/* ── IDEE-006 : Hall of Fame ── */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.onglets button[hidden], .nav-bas button[hidden] { display: none; }
+@media (max-width: 760px) { .nav-bas { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; } }
+.ic-hof { width: 26px; height: 26px; flex: none; vertical-align: middle; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .5)); }
+.ic-hof--grand { width: 40px; height: 40px; }
+.ic-hof--entete { width: 24px; height: 24px; }
+.hof__titre { font-family: var(--chiffres); font-weight: 800; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; margin: 8px 0 2px; }
+.hof__titre:not(:first-child) { margin-top: 30px; }
+.hof__intro { color: var(--doux); margin: 0 0 14px; font-size: 14px; }
+.hof__editions { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+.hof__edition { --ed-fond1: var(--rouge); --ed-fond2: var(--vin); --ed-accent: var(--corail);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ed-fond1) 14%, var(--panneau)) 0%, var(--panneau) 45%);
+  border: 1px solid color-mix(in srgb, var(--ed-fond1) 40%, var(--ligne)); border-top: 4px solid var(--ed-accent);
+  border-radius: var(--rayon); box-shadow: var(--ombre); overflow: hidden; }
+.hof__entete { display: flex; align-items: center; gap: 14px; padding: 12px 14px;
+  background: linear-gradient(115deg, var(--ed-fond1) 0%, var(--ed-fond2) 100%); }
+.hof__logo { height: 92px; width: auto; flex: none; background: #fff; padding: 6px 8px; border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+.hof__titre-ed { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hof__annee { font-family: var(--chiffres); font-weight: 800; font-size: 40px; line-height: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.hof__lieu { font-weight: 700; font-size: 15px; display: flex; flex-direction: column; }
+.hof__lieu small { color: rgba(255, 255, 255, .8); font-weight: 500; font-size: 12px; }
+.hof__podium { list-style: none; margin: 0; padding: 10px 10px 4px; }
+.hof__ligne { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 9px; }
+.hof__ligne + .hof__ligne { margin-top: 4px; }
+.hof__ligne--or { --medaille: #f4c64e; } .hof__ligne--argent { --medaille: #c9d0da; } .hof__ligne--bronze { --medaille: #d38c50; }
+.hof__ligne--or, .hof__ligne--argent, .hof__ligne--bronze { background: color-mix(in srgb, var(--medaille) 9%, transparent); }
+.hof__ligne--trash { border-top: 1px dashed var(--ligne); border-radius: 0; margin-top: 8px !important; padding-top: 12px; }
+.hof__qui { min-width: 0; }
+.hof__nom { font-weight: 700; font-size: 16px; }
+.hof__ligne--trash .hof__nom { font-weight: 600; color: #e9d27a; }
+.hof__etiquette { display: block; font-family: var(--chiffres); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #c9a227; }
+.hof__et { color: var(--doux); margin: 0 6px; font-size: 13px; font-weight: 500; }
+.hof__pts { font-family: var(--chiffres); font-weight: 700; font-size: 20px; white-space: nowrap; }
+.hof__pts small { font-size: 13px; color: var(--doux); font-weight: 600; }
+.hof__complet { padding: 2px 16px 12px; font-size: 14px; }
+.hof__complet summary { cursor: pointer; color: var(--ed-accent); font-weight: 600; padding: 6px 0; }
+.hof__table-complet { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.hof__table-complet td { padding: 5px 4px; border-bottom: 1px solid #1f252d; }
+.hof__table-complet td.num { text-align: right; font-family: var(--chiffres); font-weight: 700; font-size: 16px; width: 44px; }
+.hof__table-complet td:first-child { text-align: left; color: var(--doux); width: 30px; }
+.hof__cl--or td:nth-child(2) { color: #f4c64e; } .hof__cl--argent td:nth-child(2) { color: #c9d0da; } .hof__cl--bronze td:nth-child(2) { color: #d38c50; }
+.hof__source { color: var(--doux); font-size: 12px; margin: 8px 0 0; }
+.hof__tableau td.num, .hof__tableau th.num { text-align: center; }
+.hof__tableau th .ic-hof { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6)); }
+.hof__tableau td:first-child { color: var(--doux); font-family: var(--chiffres); font-weight: 700; font-size: 17px; width: 40px; }
+.hof__annees { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--doux); font-size: 12px; margin-top: 2px; }
+.hof__annee-rec { display: inline-flex; align-items: center; gap: 3px; }
+.ic-hof--mini { width: 15px; height: 15px; filter: none; }
+.hof__pastille { display: inline-flex; align-items: center; gap: 2px; }
+.hof__pastille b { font-family: var(--chiffres); font-size: 16px; }
+.hof__zero { color: #4a5058; font-weight: 700; }
+.hof__sans .hof__nom { font-weight: 500; color: #d6d0cc; }
+@media (max-width: 760px) {
+  .hof__editions { grid-template-columns: 1fr; }
+  .hof__titre { font-size: 22px; }
+  .hof__logo { height: 76px; }
+  .hof__tableau td, .hof__tableau th { padding-left: 4px; padding-right: 4px; }
+  .hof__tableau .hof__nom { font-size: 15px; }
+  .hof__tableau .ic-hof { width: 22px; height: 22px; }
+}

@@ -1,6 +1,8 @@
 {
   "tournoi": {
     "nom": "Championnat mondial junior 2027 — Edmonton / Red Deer",
+    "lieu": "Edmonton–Red Deer",
+    "logo": "img/logo-wjc-2027.png",
     "date_debut": "2026-12-26",
     "date_fin": "2027-01-05",
     "fuseau": "America/Edmonton",
@@ -36,6 +38,7 @@
   "dossier_cache": "data/cache",
   "dossier_historique": "data/historique",
   "sortie": "site/data/pool.json",
+  "fichier_hof": "data/palmares/hof.json",
   "points": {
     "but": 1,
     "passe": 1,
