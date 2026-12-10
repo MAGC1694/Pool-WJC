@@ -619,3 +619,8 @@ h1 { letter-spacing: .005em; }
   line-height: 1; padding: 2px 4px; cursor: pointer; }
 @keyframes installer-entree { from { opacity: 0; transform: translate(-50%, 12px); } }
 @media (max-width: 760px) { .installer { bottom: calc(72px + env(safe-area-inset-bottom)); } }
+/* IDEE-034 : lien vers le guide illustré dans le bandeau */
+.installer__guide { color: #ff8a8a; white-space: nowrap; font-weight: 600; }
+.installer--large { flex-wrap: wrap; }
+.installer--large .installer__texte { flex-basis: calc(100% - 100px); }
+.installer--large .installer__go { order: 5; flex-basis: 100%; padding: 11px; font-size: 1.1rem; }

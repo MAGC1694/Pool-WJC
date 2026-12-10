@@ -24,6 +24,7 @@ on:
       - "site/app.js"
       - "site/sw.js"
       - "site/manifest.webmanifest"
+      - "site/installer/**"
       - "pool_wjc.py"
       - "VERSION"
       - "site/data/changelog.json"
@@ -103,7 +104,7 @@ jobs:
       - name: Estampiller les fichiers du site
         run: |
           V="${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}"
-          sed -i -E "s/\?v=[A-Za-z0-9-]+\"/?v=${V}\"/g" site/index.html site/test/index.html
+          sed -i -E "s/\?v=[A-Za-z0-9-]+\"/?v=${V}\"/g" site/index.html site/test/index.html site/installer/index.html
           grep -o 'app.js?v=[^"]*' site/index.html
 
       - uses: actions/configure-pages@v5

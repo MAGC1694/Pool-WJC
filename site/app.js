@@ -599,6 +599,14 @@
   // (window.__invite) au cas où il arrive avant le chargement de ce script.
   let invite = window.__invite || null;
   const estMobile = /android|mobi/i.test(navigator.userAgent) || estIOS;
+  // IDEE-034 : navigateur intégré de Messenger, Facebook ou Instagram (installation impossible)
+  const estIntegre = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(navigator.userAgent);
+  const guide = new URL((location.pathname.includes("/test/") ? "../" : "") + "installer/", location.href).href;
+  const lienGuide = ` <a class="installer__guide" href="${guide}">Guide illustré</a>`;
+  function versChrome() {
+    return "intent://" + location.host + location.pathname + location.search +
+      "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+  }
   function installee() {
     return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   }
@@ -608,22 +616,33 @@
     const b = $("#installer");
     if (!b || installee()) return;
     const aide = $("#installer-aide"), go = $("#installer-go");
-    if (invite) {
+    go.textContent = "Installer";
+    go.dataset.action = "installer";
+    if (estIntegre && !estIOS) {
+      aide.innerHTML = "Messenger bloque l'installation : ouvrez d'abord le pool dans Chrome." + lienGuide;
+      go.textContent = "Ouvrir dans Chrome";
+      go.dataset.action = "chrome";
+      go.hidden = false;
+    } else if (estIntegre) {
+      aide.innerHTML = "Messenger bloque l'installation. Touchez <b>•••</b> en haut à droite, puis <b>« Ouvrir dans Safari »</b>." + lienGuide;
+      go.hidden = true;
+    } else if (invite) {
       aide.textContent = "Le pool en un geste, depuis votre écran d'accueil.";
       go.hidden = false;
     } else if (estIOS) {
-      aide.innerHTML = "Touchez <b>Partager</b> <svg class=\"installer__ios\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M7.5 7.5L12 3l4.5 4.5M7 11H5v10h14V11h-2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> puis <b>« Sur l'écran d'accueil »</b>.";
+      aide.innerHTML = "Touchez <b>Partager</b> <svg class=\"installer__ios\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M7.5 7.5L12 3l4.5 4.5M7 11H5v10h14V11h-2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> puis <b>« Sur l'écran d'accueil »</b>." + lienGuide;
       go.hidden = true;
     } else if (/android/i.test(navigator.userAgent)) {
-      aide.innerHTML = "Touchez le menu <b>⋮</b> du navigateur, puis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.";
+      aide.innerHTML = "Touchez le menu <b>⋮</b> du navigateur, puis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>." + lienGuide;
       go.hidden = true;
     } else {
       aide.innerHTML = "Dans le menu du navigateur, choisissez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.";
       go.hidden = true;
     }
+    b.classList.toggle("installer--large", go.dataset.action === "chrome"); // bouton long : sous le texte
     b.hidden = false;
   }
-  function fermerInstaller() { const b = $("#installer"); if (b) b.hidden = true; marquerVu(); }
+  function fermerInstaller() { const b = $("#installer"); if (b) b.hidden = true; if (!estIntegre) marquerVu(); }
   window.addEventListener("beforeinstallprompt", (ev) => {
     ev.preventDefault();
     invite = ev;
@@ -634,11 +653,17 @@
   window.addEventListener("appinstalled", () => { fermerInstaller(); etat.donnees && rendreTout(); });
   // Sur téléphone, le bandeau s'affiche même si le navigateur n'a pas (encore) signalé
   // l'installation : il montre alors le mode d'emploi, puis le bouton dès que possible.
-  if (estMobile && !installee() && !dejaVu()) setTimeout(montrerInstaller, 4000);
+  // Dans Messenger, le bandeau revient à chaque visite : l'installation y est impossible.
+  if (estIntegre) setTimeout(montrerInstaller, 2500);
+  else if (estMobile && !installee() && !dejaVu()) setTimeout(montrerInstaller, 4000);
   else if (!installee() && !dejaVu()) setTimeout(() => invite && montrerInstaller(), 4000);
   document.addEventListener("click", async (ev) => {
     if (ev.target.closest("#ouvrir-installer")) montrerInstaller();
     if (ev.target.closest("#installer-x")) fermerInstaller();
+    if (ev.target.closest("#installer-go") && ev.target.closest("#installer-go").dataset.action === "chrome") {
+      location.href = versChrome();
+      return;
+    }
     if (ev.target.closest("#installer-go") && invite) {
       invite.prompt();
       const choix = await invite.userChoice.catch(() => null);

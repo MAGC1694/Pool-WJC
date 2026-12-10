@@ -2,6 +2,21 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.10.0",
+      "date": "2026-12-10",
+      "nouveautes": [
+        "Nouvelle page « Installer l'app » : 3 étapes illustrées, adaptées à votre téléphone",
+        "Lien ouvert dans Messenger : un bouton « Ouvrir dans Chrome » sur Android, et les gestes à faire sur iPhone",
+        "Le bandeau d'installation mène au guide illustré"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Page « Installer l'app » (…/installer/) : reconnaît le téléphone (iPhone, Android, Messenger) et montre les 3 étapes utiles, avec les icônes à toucher ; bouton « Installer l'app » direct sur Android quand Chrome le permet ; guides des autres téléphones dans un menu (IDEE-034).",
+          "Dans Messenger, Facebook ou Instagram, où l'installation est impossible : bouton « Ouvrir dans Chrome » sur Android ; sur iPhone, les gestes « ••• » puis « Ouvrir dans Safari »."
+        ]
+      }
+    },
+    {
       "version": "1.9.1",
       "date": "2026-12-10",
       "nouveautes": [
