@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-11T21:17:09.296963+01:00",
+ "recupere_le": "2026-12-11T22:30:25.103575+01:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -114,10 +114,28 @@
    "ronde": "demi",
    "equipe1": "DEN",
    "equipe2": "UKR",
+   "buts1": 6,
+   "buts2": 4,
+   "decision": "REG",
+   "debut": "2026-12-11T19:30"
+  },
+  {
+   "ronde": "bronze",
+   "equipe1": "HUN",
+   "equipe2": "UKR",
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-11T19:30"
+   "debut": "2026-12-12T16:00"
+  },
+  {
+   "ronde": "finale",
+   "equipe1": "DEN",
+   "equipe2": "KAZ",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2026-12-12T19:30"
   },
   {
    "ronde": "demi",

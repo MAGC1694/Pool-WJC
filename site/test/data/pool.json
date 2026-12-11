@@ -5,22 +5,23 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-11T20:17:09+00:00",
+ "mis_a_jour": "2026-12-11T21:30:25+00:00",
  "sources": {
   "joueurs": {
    "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 80,
-   "manquantes": 1,
+   "manquantes": 2,
    "matchs_manquants": [
-    "KAZ-HUN"
+    "KAZ-HUN",
+    "DEN-UKR"
    ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-11T21:17:09.297375+01:00"
+   "donnees_du": "2026-12-11T22:30:25.103976+01:00"
   }
  },
  "bareme": {
@@ -34,11 +35,11 @@
  "classement": [
   {
    "participant": "Testeur Alpha",
-   "points": 18,
+   "points": 21,
    "pts_joueurs": 9,
    "buts": 4,
    "passes": 5,
-   "pts_equipe": 9,
+   "pts_equipe": 12,
    "meilleur": {
     "joueur": "Alisher Sarkenov",
     "pays": "KAZ",
@@ -98,12 +99,12 @@
    "equipe": {
     "code": "DEN",
     "nom": "Danemark",
-    "mj": 3,
-    "W": 3,
+    "mj": 4,
+    "W": 4,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 9,
+    "points": 12,
     "statut": "actif"
    },
    "rang": 1,
@@ -349,14 +350,14 @@
   {
    "code": "DEN",
    "nom": "Danemark",
-   "mj": 3,
-   "W": 3,
+   "mj": 4,
+   "W": 4,
    "OTW": 0,
    "OTL": 0,
    "L": 0,
-   "bp": 14,
-   "bc": 7,
-   "points": 9,
+   "bp": 20,
+   "bc": 11,
+   "points": 12,
    "statut": "actif"
   },
   {
@@ -401,13 +402,13 @@
   {
    "code": "UKR",
    "nom": "Ukraine",
-   "mj": 3,
+   "mj": 4,
    "W": 1,
    "OTW": 0,
    "OTL": 0,
-   "L": 2,
-   "bp": 5,
-   "bc": 8,
+   "L": 3,
+   "bp": 9,
+   "bc": 14,
    "points": 3,
    "statut": "actif"
   },
@@ -569,8 +570,8 @@
    ]
   }
  ],
- "matchs_joues": 10,
- "matchs_total": 12,
+ "matchs_joues": 11,
+ "matchs_total": 14,
  "horaire": [
   {
    "ronde": "preliminaire",
@@ -1905,10 +1906,10 @@
    "equipe2": "UKR",
    "nom1": "Danemark",
    "nom2": "Ukraine",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 6,
+   "buts2": 4,
+   "decision": "REG",
+   "joue": true,
    "sommaire": null
   },
   {
@@ -1919,6 +1920,34 @@
    "equipe2": "SLO",
    "nom1": "Autriche",
    "nom2": "Slovénie",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false,
+   "sommaire": null
+  },
+  {
+   "ronde": "bronze",
+   "ronde_nom": "Match de la médaille de bronze",
+   "debut": "2026-12-12T15:00+00:00",
+   "equipe1": "HUN",
+   "equipe2": "UKR",
+   "nom1": "Hongrie",
+   "nom2": "Ukraine",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false,
+   "sommaire": null
+  },
+  {
+   "ronde": "finale",
+   "ronde_nom": "Finale",
+   "debut": "2026-12-12T18:30+00:00",
+   "equipe1": "DEN",
+   "equipe2": "KAZ",
+   "nom1": "Danemark",
+   "nom2": "Kazakhstan",
    "buts1": null,
    "buts2": null,
    "decision": null,
