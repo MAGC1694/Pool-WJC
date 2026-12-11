@@ -5,20 +5,22 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-11T18:38:24+00:00",
+ "mis_a_jour": "2026-12-11T19:29:01+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 80,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "KAZ-HUN"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-11T19:38:24.015450+01:00"
+   "donnees_du": "2026-12-11T20:29:01.787293+01:00"
   }
  },
  "bareme": {
@@ -110,11 +112,11 @@
   },
   {
    "participant": "Testeur Bravo",
-   "points": 13,
+   "points": 16,
    "pts_joueurs": 7,
    "buts": 6,
    "passes": 1,
-   "pts_equipe": 6,
+   "pts_equipe": 9,
    "meilleur": {
     "joueur": "Mads Kongsbak Klyvø",
     "pays": "DEN",
@@ -174,12 +176,12 @@
    "equipe": {
     "code": "KAZ",
     "nom": "Kazakhstan",
-    "mj": 3,
-    "W": 2,
+    "mj": 4,
+    "W": 3,
     "OTW": 0,
     "OTL": 0,
     "L": 1,
-    "points": 6,
+    "points": 9,
     "statut": "actif"
    },
    "rang": 2,
@@ -330,11 +332,11 @@
    "equipe": {
     "code": "HUN",
     "nom": "Hongrie",
-    "mj": 3,
+    "mj": 4,
     "W": 1,
     "OTW": 1,
     "OTL": 0,
-    "L": 1,
+    "L": 2,
     "points": 5,
     "statut": "actif"
    },
@@ -360,26 +362,26 @@
   {
    "code": "KAZ",
    "nom": "Kazakhstan",
-   "mj": 3,
-   "W": 2,
+   "mj": 4,
+   "W": 3,
    "OTW": 0,
    "OTL": 0,
    "L": 1,
-   "bp": 13,
-   "bc": 9,
-   "points": 6,
+   "bp": 17,
+   "bc": 10,
+   "points": 9,
    "statut": "actif"
   },
   {
    "code": "HUN",
    "nom": "Hongrie",
-   "mj": 3,
+   "mj": 4,
    "W": 1,
    "OTW": 1,
    "OTL": 0,
-   "L": 1,
-   "bp": 9,
-   "bc": 10,
+   "L": 2,
+   "bp": 10,
+   "bc": 14,
    "points": 5,
    "statut": "actif"
   },
@@ -567,7 +569,7 @@
    ]
   }
  ],
- "matchs_joues": 9,
+ "matchs_joues": 10,
  "matchs_total": 12,
  "horaire": [
   {
@@ -1889,10 +1891,10 @@
    "equipe2": "HUN",
    "nom1": "Kazakhstan",
    "nom2": "Hongrie",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 4,
+   "buts2": 1,
+   "decision": "REG",
+   "joue": true,
    "sommaire": null
   },
   {
