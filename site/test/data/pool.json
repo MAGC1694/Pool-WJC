@@ -5,22 +5,20 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-12T21:43:25+00:00",
+ "mis_a_jour": "2026-12-12T22:09:10+00:00",
  "sources": {
   "joueurs": {
-   "statut": "attente",
+   "statut": "ok",
    "source": "Feuilles de match",
    "donnees_du": null,
-   "corrections_manuelles": 91,
-   "manquantes": 1,
-   "matchs_manquants": [
-    "DEN-KAZ"
-   ]
+   "corrections_manuelles": 94,
+   "manquantes": 0,
+   "matchs_manquants": []
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-12T22:43:25.049986+01:00"
+   "donnees_du": "2026-12-12T23:09:10.656156+01:00"
   }
  },
  "bareme": {
@@ -55,7 +53,7 @@
      "buts": 1,
      "passes": 3,
      "points": 4,
-     "mj": 4,
+     "mj": 5,
      "trouve": true,
      "statut": "argent",
      "blesse": false,
@@ -190,15 +188,15 @@
   },
   {
    "participant": "Testeur Bravo",
-   "points": 19,
-   "pts_joueurs": 10,
-   "buts": 8,
+   "points": 20,
+   "pts_joueurs": 11,
+   "buts": 9,
    "passes": 2,
    "pts_equipe": 9,
    "meilleur": {
     "joueur": "Mads Kongsbak Klyvø",
     "pays": "DEN",
-    "points": 6
+    "points": 7
    },
    "actifs": 0,
    "choix": [
@@ -208,10 +206,10 @@
      "pays": "DEN",
      "debut": null,
      "fin": null,
-     "buts": 5,
+     "buts": 6,
      "passes": 1,
-     "points": 6,
-     "mj": 4,
+     "points": 7,
+     "mj": 5,
      "trouve": true,
      "statut": "or",
      "blesse": false,
@@ -268,9 +266,9 @@
   },
   {
    "participant": "Testeur Delta",
-   "points": 19,
-   "pts_joueurs": 11,
-   "buts": 5,
+   "points": 20,
+   "pts_joueurs": 12,
+   "buts": 6,
    "passes": 6,
    "pts_equipe": 8,
    "meilleur": {
@@ -302,10 +300,10 @@
      "pays": "DEN",
      "debut": null,
      "fin": null,
-     "buts": 2,
+     "buts": 3,
      "passes": 3,
-     "points": 5,
-     "mj": 4,
+     "points": 6,
+     "mj": 5,
      "trouve": true,
      "statut": "or",
      "blesse": false,
@@ -430,10 +428,10 @@
    "joueur": "Mads Kongsbak Klyvø",
    "pays": "DEN",
    "trouve": true,
-   "mj": 4,
-   "buts": 5,
+   "mj": 5,
+   "buts": 6,
    "passes": 1,
-   "points": 6,
+   "points": 7,
    "statut": "or",
    "blesse": false,
    "choisi_par": [
@@ -456,6 +454,20 @@
    ]
   },
   {
+   "joueur": "Linus Rörth",
+   "pays": "DEN",
+   "trouve": true,
+   "mj": 5,
+   "buts": 3,
+   "passes": 3,
+   "points": 6,
+   "statut": "or",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Delta"
+   ]
+  },
+  {
    "joueur": "Domán Szongoth",
    "pays": "HUN",
    "trouve": true,
@@ -468,20 +480,6 @@
    "choisi_par": [
     "Testeur Alpha",
     "Testeur Charlie"
-   ]
-  },
-  {
-   "joueur": "Linus Rörth",
-   "pays": "DEN",
-   "trouve": true,
-   "mj": 4,
-   "buts": 2,
-   "passes": 3,
-   "points": 5,
-   "statut": "or",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Delta"
    ]
   },
   {
@@ -502,7 +500,7 @@
    "joueur": "Alisher Sarkenov",
    "pays": "KAZ",
    "trouve": true,
-   "mj": 4,
+   "mj": 5,
    "buts": 1,
    "passes": 3,
    "points": 4,
@@ -2636,7 +2634,165 @@
    "decision": "REG",
    "joue": true,
    "numero": 1,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "05:59",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Mads Kongsbak Klyvø",
+      "pays": "DEN",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Martinus Uggerhoj Schioldan",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "06:23",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Mazhit Imashev",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Aituar Nurzhanov",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "22:20",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Aituar Nurzhanov",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Mikhail Kolenko",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "29:17",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Valdemar Bilgrav",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Lasse Baerentsen",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "Lukas Nielsen",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "30:21",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Linus Rörth",
+      "pays": "DEN",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Emil Jakobsen",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "William Bundgaard",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "43:10",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Matvey Umerenkov",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Ilya Gromov",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "54:10",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Emil Jakobsen",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "William Bundgaard",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "55:18",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Oliver Larsen",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "William Bundgaard",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "58:19",
+     "equipe": "DEN",
+     "type": "EN",
+     "buteur": {
+      "nom": "Oliver Larsen",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": []
+    }
+   ]
   }
  ],
  "hof": {
