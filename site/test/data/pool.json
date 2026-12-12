@@ -5,22 +5,20 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-12T16:20:38+00:00",
+ "mis_a_jour": "2026-12-12T16:26:25+00:00",
  "sources": {
   "joueurs": {
-   "statut": "attente",
+   "statut": "ok",
    "source": "Feuilles de match",
    "donnees_du": null,
-   "corrections_manuelles": 88,
-   "manquantes": 1,
-   "matchs_manquants": [
-    "AUT-SLO"
-   ]
+   "corrections_manuelles": 90,
+   "manquantes": 0,
+   "matchs_manquants": []
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-12T17:20:38.131258+01:00"
+   "donnees_du": "2026-12-12T17:26:25.064947+01:00"
   }
  },
  "bareme": {
@@ -34,15 +32,15 @@
  "classement": [
   {
    "participant": "Testeur Alpha",
-   "points": 23,
-   "pts_joueurs": 11,
-   "buts": 6,
-   "passes": 5,
+   "points": 26,
+   "pts_joueurs": 14,
+   "buts": 7,
+   "passes": 7,
    "pts_equipe": 12,
    "meilleur": {
-    "joueur": "Alisher Sarkenov",
-    "pays": "KAZ",
-    "points": 4
+    "joueur": "David Waschnig",
+    "pays": "AUT",
+    "points": 6
    },
    "actifs": 3,
    "choix": [
@@ -68,10 +66,10 @@
      "pays": "AUT",
      "debut": null,
      "fin": null,
-     "buts": 2,
-     "passes": 1,
-     "points": 3,
-     "mj": 4,
+     "buts": 3,
+     "passes": 3,
+     "points": 6,
+     "mj": 5,
      "trouve": true,
      "statut": "elimine",
      "blesse": false,
@@ -107,6 +105,84 @@
     "statut": "actif"
    },
    "rang": 1,
+   "egalite": false,
+   "departage": null
+  },
+  {
+   "participant": "Testeur Charlie",
+   "points": 20,
+   "pts_joueurs": 11,
+   "buts": 4,
+   "passes": 7,
+   "pts_equipe": 9,
+   "meilleur": {
+    "joueur": "Svit Habjanič",
+    "pays": "SLO",
+    "points": 5
+   },
+   "actifs": 2,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Domán Szongoth",
+     "pays": "HUN",
+     "debut": null,
+     "fin": null,
+     "buts": 3,
+     "passes": 1,
+     "points": 4,
+     "mj": 4,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Svit Habjanič",
+     "pays": "SLO",
+     "debut": null,
+     "fin": null,
+     "buts": 1,
+     "passes": 4,
+     "points": 5,
+     "mj": 5,
+     "trouve": true,
+     "statut": "elimine",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Mykola Kosarev",
+     "pays": "UKR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 2,
+     "points": 2,
+     "mj": 4,
+     "trouve": true,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "AUT",
+    "nom": "Autriche",
+    "mj": 5,
+    "W": 3,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 2,
+    "points": 9,
+    "statut": "elimine"
+   },
+   "rang": 2,
    "egalite": false,
    "departage": null
   },
@@ -149,7 +225,7 @@
      "buts": 2,
      "passes": 1,
      "points": 3,
-     "mj": 4,
+     "mj": 5,
      "trouve": true,
      "statut": "elimine",
      "blesse": false,
@@ -184,99 +260,21 @@
     "points": 9,
     "statut": "actif"
    },
-   "rang": 2,
-   "egalite": true,
-   "departage": null
-  },
-  {
-   "participant": "Testeur Charlie",
-   "points": 19,
-   "pts_joueurs": 10,
-   "buts": 4,
-   "passes": 6,
-   "pts_equipe": 9,
-   "meilleur": {
-    "joueur": "Domán Szongoth",
-    "pays": "HUN",
-    "points": 4
-   },
-   "actifs": 2,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Domán Szongoth",
-     "pays": "HUN",
-     "debut": null,
-     "fin": null,
-     "buts": 3,
-     "passes": 1,
-     "points": 4,
-     "mj": 4,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "Svit Habjanič",
-     "pays": "SLO",
-     "debut": null,
-     "fin": null,
-     "buts": 1,
-     "passes": 3,
-     "points": 4,
-     "mj": 4,
-     "trouve": true,
-     "statut": "elimine",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Mykola Kosarev",
-     "pays": "UKR",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 2,
-     "points": 2,
-     "mj": 4,
-     "trouve": true,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "AUT",
-    "nom": "Autriche",
-    "mj": 5,
-    "W": 3,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 2,
-    "points": 9,
-    "statut": "elimine"
-   },
-   "rang": 2,
-   "egalite": true,
+   "rang": 3,
+   "egalite": false,
    "departage": null
   },
   {
    "participant": "Testeur Delta",
-   "points": 13,
-   "pts_joueurs": 8,
-   "buts": 4,
-   "passes": 4,
+   "points": 16,
+   "pts_joueurs": 11,
+   "buts": 5,
+   "passes": 6,
    "pts_equipe": 5,
    "meilleur": {
-    "joueur": "Linus Rörth",
-    "pays": "DEN",
-    "points": 5
+    "joueur": "David Waschnig",
+    "pays": "AUT",
+    "points": 6
    },
    "actifs": 3,
    "choix": [
@@ -286,10 +284,10 @@
      "pays": "AUT",
      "debut": null,
      "fin": null,
-     "buts": 2,
-     "passes": 1,
-     "points": 3,
-     "mj": 4,
+     "buts": 3,
+     "passes": 3,
+     "points": 6,
+     "mj": 5,
      "trouve": true,
      "statut": "elimine",
      "blesse": false,
@@ -441,6 +439,21 @@
    ]
   },
   {
+   "joueur": "David Waschnig",
+   "pays": "AUT",
+   "trouve": true,
+   "mj": 5,
+   "buts": 3,
+   "passes": 3,
+   "points": 6,
+   "statut": "elimine",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Alpha",
+    "Testeur Delta"
+   ]
+  },
+  {
    "joueur": "Linus Rörth",
    "pays": "DEN",
    "trouve": true,
@@ -452,6 +465,20 @@
    "blesse": false,
    "choisi_par": [
     "Testeur Delta"
+   ]
+  },
+  {
+   "joueur": "Svit Habjanič",
+   "pays": "SLO",
+   "trouve": true,
+   "mj": 5,
+   "buts": 1,
+   "passes": 4,
+   "points": 5,
+   "statut": "elimine",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Charlie"
    ]
   },
   {
@@ -484,39 +511,10 @@
    ]
   },
   {
-   "joueur": "Svit Habjanič",
-   "pays": "SLO",
-   "trouve": true,
-   "mj": 4,
-   "buts": 1,
-   "passes": 3,
-   "points": 4,
-   "statut": "elimine",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Charlie"
-   ]
-  },
-  {
-   "joueur": "David Waschnig",
-   "pays": "AUT",
-   "trouve": true,
-   "mj": 4,
-   "buts": 2,
-   "passes": 1,
-   "points": 3,
-   "statut": "elimine",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Alpha",
-    "Testeur Delta"
-   ]
-  },
-  {
    "joueur": "Leon Kolarik",
    "pays": "AUT",
    "trouve": true,
-   "mj": 4,
+   "mj": 5,
    "buts": 2,
    "passes": 1,
    "points": 3,
@@ -1907,50 +1905,138 @@
    "numero": 1,
    "sommaire": [
     {
-     "temps": "09:35",
-     "equipe": "AUT",
+     "temps": "05:42",
+     "equipe": "SLO",
      "type": "EQ",
      "buteur": {
-      "nom": "David Niederleitner",
+      "nom": "Aljaz Hrobat Plemelj",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Svit Habjanič",
+       "pays": "SLO",
+       "repeche": true
+      },
+      {
+       "nom": "Ian Petronijevic Lepsa",
+       "pays": "SLO",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "07:14",
+     "equipe": "SLO",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Martin Bizjak",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Tevz Mlakar",
+       "pays": "SLO",
+       "repeche": false
+      },
+      {
+       "nom": "Oskar Rogl",
+       "pays": "SLO",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "13:33",
+     "equipe": "AUT",
+     "type": "SH1",
+     "buteur": {
+      "nom": "Kevin Mandl",
       "pays": "AUT",
       "repeche": false
      },
      "passes": [
       {
-       "nom": "Maximilian Petritsch",
+       "nom": "Paul Oberhauser",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "22:51",
+     "equipe": "SLO",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Svit Ravnik",
+      "pays": "SLO",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Gaber Zupan Skrlj",
+       "pays": "SLO",
+       "repeche": false
+      },
+      {
+       "nom": "Joc Bukovec",
+       "pays": "SLO",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "26:15",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "David Waschnig",
+      "pays": "AUT",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Jakob Schnabl",
        "pays": "AUT",
        "repeche": false
       },
       {
-       "nom": "Vitus Plank",
+       "nom": "Konstantin Hutzinger",
        "pays": "AUT",
        "repeche": false
       }
      ]
     },
     {
-     "temps": "11:29",
+     "temps": "38:12",
      "equipe": "AUT",
      "type": "EQ",
      "buteur": {
-      "nom": "Jonathan Oschgan",
+      "nom": "Konstantin Hutzinger",
       "pays": "AUT",
       "repeche": false
      },
      "passes": [
       {
-       "nom": "Maximilian Petritsch",
+       "nom": "David Waschnig",
+       "pays": "AUT",
+       "repeche": true
+      },
+      {
+       "nom": "Nico Uschan",
        "pays": "AUT",
        "repeche": false
       }
      ]
     },
     {
-     "temps": "12:09",
+     "temps": "41:45",
      "equipe": "AUT",
      "type": "EQ",
      "buteur": {
-      "nom": "David Niederleitner",
+      "nom": "Leon Buzek",
       "pays": "AUT",
       "repeche": false
      },
@@ -1961,75 +2047,9 @@
        "repeche": false
       },
       {
-       "nom": "Luca Fischer",
+       "nom": "David Waschnig",
        "pays": "AUT",
-       "repeche": false
-      }
-     ]
-    },
-    {
-     "temps": "33:13",
-     "equipe": "AUT",
-     "type": "EQ",
-     "buteur": {
-      "nom": "Paul Sintschnig",
-      "pays": "AUT",
-      "repeche": false
-     },
-     "passes": [
-      {
-       "nom": "Jakob Schnabl",
-       "pays": "AUT",
-       "repeche": false
-      },
-      {
-       "nom": "Paul Oberhauser",
-       "pays": "AUT",
-       "repeche": false
-      }
-     ]
-    },
-    {
-     "temps": "37:05",
-     "equipe": "AUT",
-     "type": "EQ",
-     "buteur": {
-      "nom": "David Waschnig",
-      "pays": "AUT",
-      "repeche": true
-     },
-     "passes": [
-      {
-       "nom": "Johannes Dobrovolny",
-       "pays": "AUT",
-       "repeche": false
-      },
-      {
-       "nom": "Lennart Braun",
-       "pays": "AUT",
-       "repeche": false
-      }
-     ]
-    },
-    {
-     "temps": "42:55",
-     "equipe": "AUT",
-     "type": "PP1",
-     "buteur": {
-      "nom": "Jonathan Oschgan",
-      "pays": "AUT",
-      "repeche": false
-     },
-     "passes": [
-      {
-       "nom": "Paul Sintschnig",
-       "pays": "AUT",
-       "repeche": false
-      },
-      {
-       "nom": "Konstantin Hutzinger",
-       "pays": "AUT",
-       "repeche": false
+       "repeche": true
       }
      ]
     }
@@ -2394,7 +2414,135 @@
    "decision": "REG",
    "joue": true,
    "numero": 2,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "09:35",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "David Niederleitner",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Maximilian Petritsch",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Vitus Plank",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "11:29",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Jonathan Oschgan",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Maximilian Petritsch",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "12:09",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "David Niederleitner",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Lukas Zach-Kiesling",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Luca Fischer",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "33:13",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Paul Sintschnig",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Jakob Schnabl",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Paul Oberhauser",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "37:05",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "David Waschnig",
+      "pays": "AUT",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Johannes Dobrovolny",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Lennart Braun",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "42:55",
+     "equipe": "AUT",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Jonathan Oschgan",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Paul Sintschnig",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Konstantin Hutzinger",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    }
+   ]
   },
   {
    "ronde": "bronze",
