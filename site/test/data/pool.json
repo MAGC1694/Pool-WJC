@@ -5,24 +5,20 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-12T15:24:08+00:00",
+ "mis_a_jour": "2026-12-12T16:06:31+00:00",
  "sources": {
   "joueurs": {
-   "statut": "attente",
+   "statut": "ok",
    "source": "Feuilles de match",
    "donnees_du": null,
-   "corrections_manuelles": 80,
-   "manquantes": 3,
-   "matchs_manquants": [
-    "KAZ-HUN",
-    "DEN-UKR",
-    "AUT-SLO"
-   ]
+   "corrections_manuelles": 88,
+   "manquantes": 0,
+   "matchs_manquants": []
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-12T16:24:08.876126+01:00"
+   "donnees_du": "2026-12-12T17:06:31.546505+01:00"
   }
  },
  "bareme": {
@@ -36,9 +32,9 @@
  "classement": [
   {
    "participant": "Testeur Alpha",
-   "points": 21,
-   "pts_joueurs": 9,
-   "buts": 4,
+   "points": 23,
+   "pts_joueurs": 11,
+   "buts": 6,
    "passes": 5,
    "pts_equipe": 12,
    "meilleur": {
@@ -57,7 +53,7 @@
      "buts": 1,
      "passes": 3,
      "points": 4,
-     "mj": 3,
+     "mj": 4,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -70,10 +66,10 @@
      "pays": "AUT",
      "debut": null,
      "fin": null,
-     "buts": 1,
+     "buts": 2,
      "passes": 1,
-     "points": 2,
-     "mj": 3,
+     "points": 3,
+     "mj": 4,
      "trouve": true,
      "statut": "elimine",
      "blesse": false,
@@ -86,10 +82,10 @@
      "pays": "HUN",
      "debut": null,
      "fin": null,
-     "buts": 2,
+     "buts": 3,
      "passes": 1,
-     "points": 3,
-     "mj": 3,
+     "points": 4,
+     "mj": 4,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -114,15 +110,15 @@
   },
   {
    "participant": "Testeur Bravo",
-   "points": 16,
-   "pts_joueurs": 7,
-   "buts": 6,
-   "passes": 1,
+   "points": 19,
+   "pts_joueurs": 10,
+   "buts": 8,
+   "passes": 2,
    "pts_equipe": 9,
    "meilleur": {
     "joueur": "Mads Kongsbak Klyvø",
     "pays": "DEN",
-    "points": 3
+    "points": 6
    },
    "actifs": 3,
    "choix": [
@@ -132,10 +128,10 @@
      "pays": "DEN",
      "debut": null,
      "fin": null,
-     "buts": 3,
-     "passes": 0,
-     "points": 3,
-     "mj": 3,
+     "buts": 5,
+     "passes": 1,
+     "points": 6,
+     "mj": 4,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -151,7 +147,7 @@
      "buts": 2,
      "passes": 1,
      "points": 3,
-     "mj": 3,
+     "mj": 4,
      "trouve": true,
      "statut": "elimine",
      "blesse": false,
@@ -167,7 +163,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 3,
+     "mj": 4,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -192,14 +188,14 @@
   },
   {
    "participant": "Testeur Charlie",
-   "points": 14,
-   "pts_joueurs": 8,
-   "buts": 3,
-   "passes": 5,
+   "points": 16,
+   "pts_joueurs": 10,
+   "buts": 4,
+   "passes": 6,
    "pts_equipe": 6,
    "meilleur": {
-    "joueur": "Svit Habjanič",
-    "pays": "SLO",
+    "joueur": "Domán Szongoth",
+    "pays": "HUN",
     "points": 4
    },
    "actifs": 2,
@@ -210,10 +206,10 @@
      "pays": "HUN",
      "debut": null,
      "fin": null,
-     "buts": 2,
+     "buts": 3,
      "passes": 1,
-     "points": 3,
-     "mj": 3,
+     "points": 4,
+     "mj": 4,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -229,7 +225,7 @@
      "buts": 1,
      "passes": 3,
      "points": 4,
-     "mj": 3,
+     "mj": 4,
      "trouve": true,
      "statut": "elimine",
      "blesse": false,
@@ -243,9 +239,9 @@
      "debut": null,
      "fin": null,
      "buts": 0,
-     "passes": 1,
-     "points": 1,
-     "mj": 3,
+     "passes": 2,
+     "points": 2,
+     "mj": 4,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -270,15 +266,15 @@
   },
   {
    "participant": "Testeur Delta",
-   "points": 10,
-   "pts_joueurs": 5,
-   "buts": 2,
-   "passes": 3,
+   "points": 13,
+   "pts_joueurs": 8,
+   "buts": 4,
+   "passes": 4,
    "pts_equipe": 5,
    "meilleur": {
     "joueur": "Linus Rörth",
     "pays": "DEN",
-    "points": 3
+    "points": 5
    },
    "actifs": 3,
    "choix": [
@@ -288,10 +284,10 @@
      "pays": "AUT",
      "debut": null,
      "fin": null,
-     "buts": 1,
+     "buts": 2,
      "passes": 1,
-     "points": 2,
-     "mj": 3,
+     "points": 3,
+     "mj": 4,
      "trouve": true,
      "statut": "elimine",
      "blesse": false,
@@ -304,10 +300,10 @@
      "pays": "DEN",
      "debut": null,
      "fin": null,
-     "buts": 1,
-     "passes": 2,
-     "points": 3,
-     "mj": 3,
+     "buts": 2,
+     "passes": 3,
+     "points": 5,
+     "mj": 4,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -323,7 +319,7 @@
      "buts": 0,
      "passes": 0,
      "points": 0,
-     "mj": 3,
+     "mj": 4,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -429,10 +425,53 @@
  ],
  "joueurs_repeches": [
   {
+   "joueur": "Mads Kongsbak Klyvø",
+   "pays": "DEN",
+   "trouve": true,
+   "mj": 4,
+   "buts": 5,
+   "passes": 1,
+   "points": 6,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Bravo"
+   ]
+  },
+  {
+   "joueur": "Linus Rörth",
+   "pays": "DEN",
+   "trouve": true,
+   "mj": 4,
+   "buts": 2,
+   "passes": 3,
+   "points": 5,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Delta"
+   ]
+  },
+  {
+   "joueur": "Domán Szongoth",
+   "pays": "HUN",
+   "trouve": true,
+   "mj": 4,
+   "buts": 3,
+   "passes": 1,
+   "points": 4,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Alpha",
+    "Testeur Charlie"
+   ]
+  },
+  {
    "joueur": "Alisher Sarkenov",
    "pays": "KAZ",
    "trouve": true,
-   "mj": 3,
+   "mj": 4,
    "buts": 1,
    "passes": 3,
    "points": 4,
@@ -446,7 +485,7 @@
    "joueur": "Svit Habjanič",
    "pays": "SLO",
    "trouve": true,
-   "mj": 3,
+   "mj": 4,
    "buts": 1,
    "passes": 3,
    "points": 4,
@@ -457,86 +496,29 @@
    ]
   },
   {
-   "joueur": "Mads Kongsbak Klyvø",
-   "pays": "DEN",
+   "joueur": "David Waschnig",
+   "pays": "AUT",
    "trouve": true,
-   "mj": 3,
-   "buts": 3,
-   "passes": 0,
-   "points": 3,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Bravo"
-   ]
-  },
-  {
-   "joueur": "Domán Szongoth",
-   "pays": "HUN",
-   "trouve": true,
-   "mj": 3,
+   "mj": 4,
    "buts": 2,
    "passes": 1,
    "points": 3,
-   "statut": "actif",
+   "statut": "elimine",
    "blesse": false,
    "choisi_par": [
     "Testeur Alpha",
-    "Testeur Charlie"
+    "Testeur Delta"
    ]
   },
   {
    "joueur": "Leon Kolarik",
    "pays": "AUT",
    "trouve": true,
-   "mj": 3,
+   "mj": 4,
    "buts": 2,
    "passes": 1,
    "points": 3,
    "statut": "elimine",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Bravo"
-   ]
-  },
-  {
-   "joueur": "Linus Rörth",
-   "pays": "DEN",
-   "trouve": true,
-   "mj": 3,
-   "buts": 1,
-   "passes": 2,
-   "points": 3,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Delta"
-   ]
-  },
-  {
-   "joueur": "David Waschnig",
-   "pays": "AUT",
-   "trouve": true,
-   "mj": 3,
-   "buts": 1,
-   "passes": 1,
-   "points": 2,
-   "statut": "elimine",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Alpha",
-    "Testeur Delta"
-   ]
-  },
-  {
-   "joueur": "Artem Chaika",
-   "pays": "UKR",
-   "trouve": true,
-   "mj": 3,
-   "buts": 1,
-   "passes": 0,
-   "points": 1,
-   "statut": "actif",
    "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
@@ -546,10 +528,10 @@
    "joueur": "Mykola Kosarev",
    "pays": "UKR",
    "trouve": true,
-   "mj": 3,
+   "mj": 4,
    "buts": 0,
-   "passes": 1,
-   "points": 1,
+   "passes": 2,
+   "points": 2,
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
@@ -557,10 +539,24 @@
    ]
   },
   {
+   "joueur": "Artem Chaika",
+   "pays": "UKR",
+   "trouve": true,
+   "mj": 4,
+   "buts": 1,
+   "passes": 0,
+   "points": 1,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Bravo"
+   ]
+  },
+  {
    "joueur": "Kamill Drexler",
    "pays": "HUN",
    "trouve": true,
-   "mj": 3,
+   "mj": 4,
    "buts": 0,
    "passes": 0,
    "points": 0,
@@ -1897,7 +1893,102 @@
    "buts2": 1,
    "decision": "REG",
    "joue": true,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "31:22",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Korney Korneyev",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Bexultan Makysh",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Ruslan Tussupbekov",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "32:09",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Timur Mindubayev",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": []
+    },
+    {
+     "temps": "35:45",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Matvey Umerenkov",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Vladislav Anufriyev",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Ilya Gromov",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "47:00",
+     "equipe": "KAZ",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Matvey Umerenkov",
+      "pays": "KAZ",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Ilya Gromov",
+       "pays": "KAZ",
+       "repeche": false
+      },
+      {
+       "nom": "Nikita Lomako",
+       "pays": "KAZ",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "58:26",
+     "equipe": "HUN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Domán Szongoth",
+      "pays": "HUN",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Marcell Mayer",
+       "pays": "HUN",
+       "repeche": false
+      }
+     ]
+    }
+   ]
   },
   {
    "ronde": "demi",
@@ -1911,7 +2002,228 @@
    "buts2": 4,
    "decision": "REG",
    "joue": true,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "00:57",
+     "equipe": "UKR",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Artur Kirieiev",
+      "pays": "UKR",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Mykola Kosarev",
+       "pays": "UKR",
+       "repeche": true
+      },
+      {
+       "nom": "Saveli Sukhytskyi",
+       "pays": "UKR",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "17:10",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Emil Jakobsen",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Linus Rörth",
+       "pays": "DEN",
+       "repeche": true
+      },
+      {
+       "nom": "William Bundgaard",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "21:34",
+     "equipe": "DEN",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Mads Kongsbak Klyvø",
+      "pays": "DEN",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Emil Jakobsen",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "Oliver Larsen",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "30:13",
+     "equipe": "UKR",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Arsenii Voroteliak",
+      "pays": "UKR",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Mykhailo Haponenko",
+       "pays": "UKR",
+       "repeche": false
+      },
+      {
+       "nom": "Yaroslav Panasenko",
+       "pays": "UKR",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "33:08",
+     "equipe": "UKR",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Yaroslav Panasenko",
+      "pays": "UKR",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Arsenii Voroteliak",
+       "pays": "UKR",
+       "repeche": false
+      },
+      {
+       "nom": "Hlib Petrov",
+       "pays": "UKR",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "35:52",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Valdemar Bilgrav",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Lucas Kjelgaard",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "Oliver Larsen",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "45:52",
+     "equipe": "UKR",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Danylo Olifirchuk",
+      "pays": "UKR",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Daniil Kuraiev",
+       "pays": "UKR",
+       "repeche": false
+      },
+      {
+       "nom": "Viktor Melnychenko",
+       "pays": "UKR",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "46:06",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Martinus Uggerhoj Schioldan",
+      "pays": "DEN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Mads Kongsbak Klyvø",
+       "pays": "DEN",
+       "repeche": true
+      },
+      {
+       "nom": "Emil Jakobsen",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "46:43",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Mads Kongsbak Klyvø",
+      "pays": "DEN",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Oliver Green",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "Martinus Uggerhoj Schioldan",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "53:08",
+     "equipe": "DEN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Linus Rörth",
+      "pays": "DEN",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Oliver Larsen",
+       "pays": "DEN",
+       "repeche": false
+      },
+      {
+       "nom": "William Bundgaard",
+       "pays": "DEN",
+       "repeche": false
+      }
+     ]
+    }
+   ]
   },
   {
    "ronde": "classement",
@@ -1925,7 +2237,135 @@
    "buts2": 0,
    "decision": "REG",
    "joue": true,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "09:35",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "David Niederleitner",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Maximilian Petritsch",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Vitus Plank",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "11:29",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Jonathan Oschgan",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Maximilian Petritsch",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "12:09",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "David Niederleitner",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Lukas Zach-Kiesling",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Luca Fischer",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "33:13",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Paul Sintschnig",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Jakob Schnabl",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Paul Oberhauser",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "37:05",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "David Waschnig",
+      "pays": "AUT",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Johannes Dobrovolny",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Lennart Braun",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "42:55",
+     "equipe": "AUT",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Jonathan Oschgan",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Paul Sintschnig",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Konstantin Hutzinger",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    }
+   ]
   },
   {
    "ronde": "bronze",
