@@ -5,23 +5,24 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-12T13:57:24+00:00",
+ "mis_a_jour": "2026-12-12T15:24:08+00:00",
  "sources": {
   "joueurs": {
    "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 80,
-   "manquantes": 2,
+   "manquantes": 3,
    "matchs_manquants": [
     "KAZ-HUN",
-    "DEN-UKR"
+    "DEN-UKR",
+    "AUT-SLO"
    ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-12T14:57:24.633220+01:00"
+   "donnees_du": "2026-12-12T16:24:08.876126+01:00"
   }
  },
  "bareme": {
@@ -74,7 +75,7 @@
      "points": 2,
      "mj": 3,
      "trouve": true,
-     "statut": "hors_course",
+     "statut": "elimine",
      "blesse": false,
      "note": "",
      "historique": []
@@ -152,7 +153,7 @@
      "points": 3,
      "mj": 3,
      "trouve": true,
-     "statut": "hors_course",
+     "statut": "elimine",
      "blesse": false,
      "note": "",
      "historique": []
@@ -191,11 +192,11 @@
   },
   {
    "participant": "Testeur Charlie",
-   "points": 11,
+   "points": 14,
    "pts_joueurs": 8,
    "buts": 3,
    "passes": 5,
-   "pts_equipe": 3,
+   "pts_equipe": 6,
    "meilleur": {
     "joueur": "Svit Habjanič",
     "pays": "SLO",
@@ -230,7 +231,7 @@
      "points": 4,
      "mj": 3,
      "trouve": true,
-     "statut": "hors_course",
+     "statut": "elimine",
      "blesse": false,
      "note": "",
      "historique": []
@@ -255,13 +256,13 @@
    "equipe": {
     "code": "AUT",
     "nom": "Autriche",
-    "mj": 3,
-    "W": 1,
+    "mj": 4,
+    "W": 2,
     "OTW": 0,
     "OTL": 0,
     "L": 2,
-    "points": 3,
-    "statut": "hors_course"
+    "points": 6,
+    "statut": "elimine"
    },
    "rang": 3,
    "egalite": false,
@@ -292,7 +293,7 @@
      "points": 2,
      "mj": 3,
      "trouve": true,
-     "statut": "hors_course",
+     "statut": "elimine",
      "blesse": false,
      "note": "",
      "historique": []
@@ -374,6 +375,19 @@
    "statut": "actif"
   },
   {
+   "code": "AUT",
+   "nom": "Autriche",
+   "mj": 4,
+   "W": 2,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 2,
+   "bp": 13,
+   "bc": 9,
+   "points": 6,
+   "statut": "elimine"
+  },
+  {
    "code": "HUN",
    "nom": "Hongrie",
    "mj": 4,
@@ -385,19 +399,6 @@
    "bc": 14,
    "points": 5,
    "statut": "actif"
-  },
-  {
-   "code": "AUT",
-   "nom": "Autriche",
-   "mj": 3,
-   "W": 1,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 2,
-   "bp": 7,
-   "bc": 9,
-   "points": 3,
-   "statut": "hors_course"
   },
   {
    "code": "UKR",
@@ -415,15 +416,15 @@
   {
    "code": "SLO",
    "nom": "Slovénie",
-   "mj": 3,
+   "mj": 4,
    "W": 0,
    "OTW": 0,
    "OTL": 1,
-   "L": 2,
+   "L": 3,
    "bp": 9,
-   "bc": 14,
+   "bc": 20,
    "points": 1,
-   "statut": "hors_course"
+   "statut": "elimine"
   }
  ],
  "joueurs_repeches": [
@@ -449,7 +450,7 @@
    "buts": 1,
    "passes": 3,
    "points": 4,
-   "statut": "hors_course",
+   "statut": "elimine",
    "blesse": false,
    "choisi_par": [
     "Testeur Charlie"
@@ -492,7 +493,7 @@
    "buts": 2,
    "passes": 1,
    "points": 3,
-   "statut": "hors_course",
+   "statut": "elimine",
    "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
@@ -520,7 +521,7 @@
    "buts": 1,
    "passes": 1,
    "points": 2,
-   "statut": "hors_course",
+   "statut": "elimine",
    "blesse": false,
    "choisi_par": [
     "Testeur Alpha",
@@ -570,7 +571,7 @@
    ]
   }
  ],
- "matchs_joues": 11,
+ "matchs_joues": 12,
  "matchs_total": 14,
  "horaire": [
   {
@@ -1920,10 +1921,10 @@
    "equipe2": "SLO",
    "nom1": "Autriche",
    "nom2": "Slovénie",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 6,
+   "buts2": 0,
+   "decision": "REG",
+   "joue": true,
    "sommaire": null
   },
   {
