@@ -274,6 +274,7 @@ class Match:
     buts2: int | None = None
     decision: str = "REG"  # REG (temps réglementaire) | OT (prolongation) | SO (tirs de barrage)
     debut: str | None = None  # date et heure locales du début du match (AAAA-MM-JJTHH:MM), si connues
+    numero: int = 1           # rang du match dans une série entre les mêmes équipes (ex. série de classement)
 
     @property
     def joue(self) -> bool:
@@ -287,8 +288,37 @@ class Match:
     def perdant(self) -> str | None:
         return None if not self.joue else (self.equipe2 if self.buts1 > self.buts2 else self.equipe1)
 
-    def cle(self) -> str:
+    def cle_serie(self) -> str:
         return f"{self.ronde}|{'-'.join(sorted((self.equipe1, self.equipe2)))}"
+
+    def cle(self) -> str:
+        # Deux matchs de la même ronde entre les mêmes équipes (série) : le 2e, le 3e… ont leur propre clé
+        return self.cle_serie() + (f"|{self.numero}" if self.numero > 1 else "")
+
+
+def numeroter_series(matchs: list[Match]) -> list[Match]:
+    """Numérote, par ordre de début, les matchs d'une même ronde entre les mêmes équipes (1, 2, 3…),
+    pour qu'aucun n'en écrase un autre (série de classement de la Division I, par exemple)."""
+    series: dict[str, list[Match]] = {}
+    for m in matchs:
+        series.setdefault(m.cle_serie(), []).append(m)
+    for groupe in series.values():
+        for i, m in enumerate(sorted(groupe, key=lambda x: x.debut or "9999"), start=1):
+            m.numero = i
+    return matchs
+
+
+def placer_dans_serie(m: Match, connus: list[Match]) -> Match:
+    """Résultat saisi à la main (feuille Google, resultats.csv) : la colonne facultative « date »
+    (AAAA-MM-JJ) désigne le match de la série ; sans date, c'est le premier. Garde l'heure connue."""
+    serie = [c for c in connus if c.cle_serie() == m.cle_serie()]
+    jour = (m.debut or "")[:10]
+    cible = next((c for c in serie if jour and (c.debut or "").startswith(jour)), None)
+    if cible is None and not jour:
+        cible = next((c for c in serie if c.numero == 1), None)
+    if cible is not None:
+        m.numero, m.debut = cible.numero, cible.debut
+    return m
 
 
 class SourceIndisponible(Exception):
@@ -589,8 +619,9 @@ def lire_resultats_manuels(cfg: dict) -> list[Match]:
 
 
 def resultats_depuis_csv(texte: str) -> list[Match]:
-    """Colonnes : ronde,equipe1,equipe2,buts1,buts2,decision (REG/OT/SO).
-    Ronde : preliminaire, quart, demi, bronze, finale ou classement."""
+    """Colonnes : ronde,equipe1,equipe2,buts1,buts2,decision (REG/OT/SO)[,date].
+    Ronde : preliminaire, quart, demi, bronze, finale ou classement.
+    date (facultative, AAAA-MM-JJ) : désigne le match d'une série entre les mêmes équipes."""
     res = []
     for l in _lignes_csv(texte):
         e1, e2 = code_pays(l.get("equipe1")), code_pays(l.get("equipe2"))
@@ -599,7 +630,8 @@ def resultats_depuis_csv(texte: str) -> list[Match]:
         b1 = _entier(l["buts1"]) if l.get("buts1") else None
         b2 = _entier(l["buts2"]) if l.get("buts2") else None
         ronde = normaliser(l.get("ronde") or "preliminaire").replace(" ", "_") or "preliminaire"
-        res.append(Match(ronde, e1, e2, b1, b2, (l.get("decision") or "REG").strip().upper() or "REG"))
+        res.append(Match(ronde, e1, e2, b1, b2, (l.get("decision") or "REG").strip().upper() or "REG",
+                         debut=(l.get("date") or "").strip()[:10] or None))
     return res
 
 
@@ -737,14 +769,17 @@ def obtenir_matchs(cfg: dict, session, hors_ligne: bool, etat: dict, avert: list
         if m.joue and m.debut and maintenant(cfg) < datetime.fromisoformat(m.debut).replace(tzinfo=fuseau) + delai:
             log.info("Match %s-%s commencé à %s : score %s-%s pas encore compté", m.equipe1, m.equipe2, m.debut, m.buts1, m.buts2)
             m.buts1 = m.buts2 = None
+    numeroter_series(matchs)
     par_cle = {m.cle(): m for m in matchs}
     feuille = resultats_depuis_csv(lire_feuille_google(cfg, session, hors_ligne, "feuille_resultats_csv", avert))
     for m in feuille:
+        m = placer_dans_serie(m, matchs)
         par_cle[m.cle()] = m
     if feuille:
         etat["matchs"]["feuille_google"] = len(feuille)
     manuels = lire_resultats_manuels(cfg)
     for m in manuels:
+        m = placer_dans_serie(m, matchs)
         par_cle[m.cle()] = m
     if manuels:
         etat["matchs"]["corrections_manuelles"] = len(manuels)
@@ -1101,22 +1136,24 @@ NOMS_RONDES = {"preliminaire": "Ronde préliminaire", "quart": "Quart de finale"
                "relegation": "Relégation", "autre": "Match"}
 
 
-def lire_buts(cfg: dict) -> dict[str, list[dict]]:
+def lire_buts(cfg: dict) -> dict[tuple[str, str], list[dict]]:
     """IDEE-012 : buts relevés sur les feuilles de match (data/…/manuel/buts.csv), regroupés par match.
     Colonnes : ronde,equipe1,equipe2,temps (horloge du match, ex. 33:31),equipe,type (EQ, PP1, SH1, EN…),
-    buteur,passe1,passe2 — joueurs au format « Prénom Nom (PAYS) »."""
+    buteur,passe1,passe2 — joueurs au format « Prénom Nom (PAYS) » ; date (facultative, AAAA-MM-JJ) :
+    obligatoire seulement pour distinguer les matchs d'une série entre les mêmes équipes.
+    Clé : (ronde|équipes, date ou "")."""
     if "dossier_manuel" not in cfg:
         return {}
     f = chemin_projet(cfg, cfg["dossier_manuel"]) / "buts.csv"
     if not f.exists():
         return {}
-    par_match: dict[str, list[dict]] = {}
+    par_match: dict[tuple[str, str], list[dict]] = {}
     for l in _lignes_csv(f.read_text(encoding="utf-8-sig")):
         e1, e2 = code_pays(l.get("equipe1")), code_pays(l.get("equipe2"))
         if not e1 or not e2 or not l.get("buteur"):
             continue
         ronde = normaliser(l.get("ronde") or "preliminaire").replace(" ", "_") or "preliminaire"
-        cle = Match(ronde, e1, e2).cle()
+        cle = (Match(ronde, e1, e2).cle_serie(), (l.get("date") or "").strip()[:10])
         joueurs = []
         for champ in ("buteur", "passe1", "passe2"):
             p = parser_joueur(l.get(champ))
@@ -1143,7 +1180,9 @@ def horaire(cfg: dict, matchs: list[Match], repeches: set[str] | None = None) ->
         return j
     res = []
     for m in matchs:
-        buts = sommaires.get(m.cle())
+        buts = sommaires.get((m.cle_serie(), (m.debut or "")[:10]))
+        if buts is None and m.numero == 1:   # lignes sans date : premier match de la série
+            buts = sommaires.get((m.cle_serie(), ""))
         for b in buts or []:
             marquer(b["buteur"])
             for p in b["passes"]:
@@ -1153,6 +1192,7 @@ def horaire(cfg: dict, matchs: list[Match], repeches: set[str] | None = None) ->
         res.append({"ronde": m.ronde, "ronde_nom": NOMS_RONDES.get(m.ronde, "Match"), "debut": debut,
                     "equipe1": m.equipe1, "equipe2": m.equipe2, "nom1": nom_pays(m.equipe1), "nom2": nom_pays(m.equipe2),
                     "buts1": m.buts1, "buts2": m.buts2, "decision": m.decision if m.joue else None, "joue": m.joue,
+                    "numero": m.numero,
                     "sommaire": buts})
     return sorted(res, key=lambda x: (x["debut"] or "9999", x["equipe1"]))
 
@@ -1298,7 +1338,8 @@ def matchs_a_veiller(cfg: dict, quand: datetime | None = None) -> list[dict]:
 
 
 def _cle_horaire(m: dict) -> str:
-    return f"{m['ronde']}|{'-'.join(sorted((m['equipe1'], m['equipe2'])))}"
+    n = m.get("numero") or 1
+    return f"{m['ronde']}|{'-'.join(sorted((m['equipe1'], m['equipe2'])))}" + (f"|{n}" if n > 1 else "")
 
 
 def veiller(cfgs: list[dict], session=None, dormir=None, horloge=None) -> list[str]:
@@ -1326,7 +1367,7 @@ def veiller(cfgs: list[dict], session=None, dormir=None, horloge=None) -> list[s
             page = c["sources"]["matchs_wikipedia_page"]
             if page not in pages:
                 try:
-                    pages[page] = {w.cle(): w for w in recuperer_matchs_wikipedia(session, c)}
+                    pages[page] = {w.cle(): w for w in numeroter_series(recuperer_matchs_wikipedia(session, c))}
                 except (SourceIndisponible, KeyError, ValueError) as e:
                     log.warning("Veille : Wikipédia indisponible (%s), nouvel essai au prochain tour", e)
                     pages[page] = {}

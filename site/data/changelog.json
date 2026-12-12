@@ -2,6 +2,19 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.10.4",
+      "date": "2026-12-12",
+      "nouveautes": [
+        "Quand deux équipes se rencontrent deux fois dans la même ronde (série de classement), les deux matchs sont maintenant comptés",
+        "L'horaire montre tous les matchs de la série, avec le sommaire de chacun"
+      ],
+      "sections": {
+        "Corrigé": [
+          "Deux matchs d'une même ronde entre les mêmes équipes, comme la série de classement Autriche–Slovénie de Budapest, n'en faisaient qu'un : le premier disparaissait de l'horaire et sa victoire n'était pas comptée. Chaque match de la série est maintenant compté et affiché (IDEE-036 ; matchs numérotés par date, colonne « date » facultative dans les fichiers de résultats et de buts)."
+        ]
+      }
+    },
+    {
       "version": "1.10.3",
       "date": "2026-12-10",
       "nouveautes": [
