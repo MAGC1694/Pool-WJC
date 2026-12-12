@@ -57,8 +57,8 @@
     },
     {
       "date": "2026-12-11",
-      "titre": "Le Kazakhstan et le Danemark en finale, Bravo revient à 3 points",
-      "chapeau": "Deux demi-finales et deux gagnants qui donnent une finale de rêve pour le pool : Alpha contre Bravo, Danemark contre Kazakhstan. Bravo a fait la meilleure journée et grignote deux points sur le meneur.",
+      "titre": "Le Kazakhstan et le Danemark en finale, Alpha creuse l'écart",
+      "chapeau": "Deux demi-finales, un match de classement et une finale de rêve pour le pool : Danemark contre Kazakhstan, donc Alpha contre Bravo. Bravo a pourtant fait une belle journée, mais le meneur en a fait une meilleure.",
       "scores": [
         [
           "SLO",
@@ -84,7 +84,7 @@
           "icone": "★",
           "titre": "Le joueur du jour",
           "texte": [
-            "**Mads Kongsbak Klyvø (DEN)** : deux buts et une passe. Il a d'abord marqué en avantage numérique, puis il a donné les devants au Danemark pour de bon en début de troisième période, après une reprise vidéo. C'est un choix de Testeur Bravo, et ses 3 points sont le plus gros total de la journée chez les joueurs repêchés."
+            "**David Waschnig (AUT)** : un but et deux passes, sur les trois derniers buts de l'Autriche, qui perdait 3-1 contre la Slovénie et a gagné 4-3. Testeur Alpha et Testeur Delta l'ont tous les deux, et ils empochent chacun 3 points. Mention à **Mads Kongsbak Klyvø (DEN)**, choix de Bravo, qui a aussi fait 3 points (deux buts et une passe) contre l'Ukraine."
           ]
         },
         {
@@ -98,7 +98,7 @@
           "icone": "▲",
           "titre": "La meilleure journée",
           "texte": [
-            "**Testeur Bravo, +6.** Son Kazakhstan gagne (3 pts) et Klyvø en ajoute 3. Il passe de 5 à 3 points derrière Alpha, juste avant une finale où les deux s'affrontent. Bravo a le Kazakhstan comme équipe et Klyvø, du Danemark, comme joueur. Pour une fois, ça s'appelle avoir un pied dans chaque camp."
+            "**Testeur Alpha, +7.** Son Danemark gagne (3 pts), Waschnig en ajoute 3 et Domán Szongoth, l'unique buteur hongrois, 1. Son avance passe de 5 à 6 points, juste avant une finale contre l'équipe de Bravo. Bravo (+6) et Charlie (+6) ont fait une bonne journée, mais le meneur en a fait une meilleure."
           ]
         },
         {
@@ -106,15 +106,15 @@
           "titre": "La pire journée",
           "encadre": true,
           "texte": [
-            "**Testeur Delta, +2.** Sa Hongrie se fait sortir 4-1 de la course à l'or et ne lui rapporte rien. Linus Rörth sauve l'honneur avec un but et une passe, mais côté Hongrie, il n'y a pas de quoi pavoiser.",
-            "Kamill Drexler a joué un quatrième match, et il en est toujours à zéro point. Delta l'a repêché en troisième ronde : la Hongrie a marqué 10 buts depuis le début du tournoi, et Drexler n'a participé à aucun. Même Charlie a fait mieux (+5), avec une Autriche qui jouait pour la 5e place."
+            "**Testeur Delta, +5.** Sa Hongrie se fait sortir 4-1 de la course à l'or et ne lui rapporte rien. Waschnig (3) et Linus Rörth (2) font tout le travail. Petit problème : Waschnig est aussi dans l'équipe d'Alpha, donc chacun de ses points creuse l'écart avec le meneur au lieu de le réduire.",
+            "Kamill Drexler a joué un quatrième match, et il en est toujours à zéro point. Delta l'a repêché en troisième ronde : la Hongrie a marqué 10 buts depuis le début du tournoi, et Drexler n'a participé à aucun."
           ]
         },
         {
           "icone": "✕",
           "titre": "Le flop",
           "texte": [
-            "**Alisher Sarkenov (KAZ)**, premier choix de Testeur Alpha : 0 point dans une victoire de 4-1 de son équipe. Le meneur s'en sort grâce au Danemark (3) et à Domán Szongoth, l'unique buteur hongrois (1), mais il voit Bravo se rapprocher."
+            "**Leon Kolarik (AUT)**, choix de Testeur Bravo : 0 point dans une soirée où l'Autriche en a marqué quatre et où Waschnig en a fait trois. Il était pourtant le joueur du jour mercredi. Alisher Sarkenov, premier choix d'Alpha, a aussi été blanchi dans la victoire de 4-1 du Kazakhstan."
           ]
         }
       ],
@@ -122,8 +122,8 @@
         {
           "rang": 1,
           "participant": "Testeur Alpha",
-          "points": 22,
-          "gain": 4
+          "points": 25,
+          "gain": 7
         },
         {
           "rang": 2,
@@ -134,17 +134,17 @@
         {
           "rang": 3,
           "participant": "Testeur Charlie",
-          "points": 16,
-          "gain": 5
+          "points": 17,
+          "gain": 6
         },
         {
           "rang": 4,
           "participant": "Testeur Delta",
-          "points": 12,
-          "gain": 2
+          "points": 15,
+          "gain": 5
         }
       ],
-      "classement_note": "Aucun changement de rang. Samedi, la **finale Danemark – Kazakhstan (13 h 30)** est un duel direct entre Alpha et Bravo pour la première place, et le **match de bronze Hongrie – Ukraine (10 h)** décidera qui de Charlie ou Delta montera sur le podium. La victoire de l'Autriche contre la Slovénie (4-3) est comptée ; les buts et passes de ce match seront ajoutés dès que sa feuille sera entrée.",
+      "classement_note": "Aucun changement de rang, et seulement 2 points séparent chaque poursuivant du suivant. Samedi, la **finale Danemark – Kazakhstan (13 h 30)** est un duel direct entre Alpha et Bravo, le **match de bronze Hongrie – Ukraine (10 h)** compte pour Delta et Charlie, et le **second match Autriche – Slovénie (6 h 30)** peut donner 3 points de plus à Charlie.",
       "predictions": {
         "or": "Testeur Alpha",
         "argent": "Testeur Bravo",
@@ -153,8 +153,8 @@
           "Testeur Delta"
         ],
         "texte": [
-          "Je garde Alpha en or. Si le Danemark gagne la finale, c'est 3 points pour lui et rien pour l'équipe de Bravo. Bravo n'a qu'une façon de passer devant : une victoire du Kazakhstan, avec Klyvø qui marque quand même pour le Danemark. C'est possible, mais il faut que tout tombe du même côté.",
-          "Je change d'avis pour le bronze : je mets maintenant Charlie devant Delta. Son Autriche a gagné le premier match de la série de classement contre la Slovénie et joue encore le second. Il a 4 points d'avance sur Delta, qui dépend d'une Hongrie qui vient de marquer un seul but en demi-finale, et de Drexler, qui n'a toujours pas de point."
+          "Je garde Alpha en or. Avec 6 points d'avance, il peut perdre la finale et rester devant, sauf si Bravo fait une très grosse soirée. Bravo garde l'argent, mais Charlie n'est plus qu'à 2 points.",
+          "Je mets maintenant Charlie devant Delta pour le bronze. Son Autriche a gagné le premier match de la série de classement et joue encore le second, et il a 2 points d'avance. Delta dépend d'une Hongrie qui vient de marquer un seul but en demi-finale, et de Drexler, qui n'a toujours pas de point."
         ]
       }
     }
