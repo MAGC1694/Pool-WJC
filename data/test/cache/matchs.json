@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-12T17:39:19.752071+01:00",
+ "recupere_le": "2026-12-12T18:55:24.637038+01:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -136,8 +136,8 @@
    "ronde": "bronze",
    "equipe1": "HUN",
    "equipe2": "UKR",
-   "buts1": null,
-   "buts2": null,
+   "buts1": 3,
+   "buts2": 0,
    "decision": "REG",
    "debut": "2026-12-12T16:00",
    "numero": 1

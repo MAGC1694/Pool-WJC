@@ -5,20 +5,22 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-12T16:39:19+00:00",
+ "mis_a_jour": "2026-12-12T17:55:24+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 90,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "HUN-UKR"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-12T17:39:19.752522+01:00"
+   "donnees_du": "2026-12-12T18:55:24.637298+01:00"
   }
  },
  "bareme": {
@@ -42,7 +44,7 @@
     "pays": "AUT",
     "points": 6
    },
-   "actifs": 3,
+   "actifs": 2,
    "choix": [
     {
      "ronde": 1,
@@ -87,7 +89,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "bronze",
      "blesse": false,
      "note": "",
      "historique": []
@@ -120,7 +122,7 @@
     "pays": "SLO",
     "points": 5
    },
-   "actifs": 2,
+   "actifs": 0,
    "choix": [
     {
      "ronde": 1,
@@ -133,7 +135,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "bronze",
      "blesse": false,
      "note": "",
      "historique": []
@@ -165,7 +167,7 @@
      "points": 2,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "elimine",
      "blesse": false,
      "note": "",
      "historique": []
@@ -198,7 +200,7 @@
     "pays": "DEN",
     "points": 6
    },
-   "actifs": 3,
+   "actifs": 2,
    "choix": [
     {
      "ronde": 1,
@@ -243,7 +245,7 @@
      "points": 1,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "elimine",
      "blesse": false,
      "note": "",
      "historique": []
@@ -261,22 +263,22 @@
     "statut": "actif"
    },
    "rang": 3,
-   "egalite": false,
+   "egalite": true,
    "departage": null
   },
   {
    "participant": "Testeur Delta",
-   "points": 16,
+   "points": 19,
    "pts_joueurs": 11,
    "buts": 5,
    "passes": 6,
-   "pts_equipe": 5,
+   "pts_equipe": 8,
    "meilleur": {
     "joueur": "David Waschnig",
     "pays": "AUT",
     "points": 6
    },
-   "actifs": 3,
+   "actifs": 1,
    "choix": [
     {
      "ronde": 1,
@@ -321,7 +323,7 @@
      "points": 0,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "bronze",
      "blesse": false,
      "note": "",
      "historique": []
@@ -330,16 +332,16 @@
    "equipe": {
     "code": "HUN",
     "nom": "Hongrie",
-    "mj": 4,
-    "W": 1,
+    "mj": 5,
+    "W": 2,
     "OTW": 1,
     "OTL": 0,
     "L": 2,
-    "points": 5,
-    "statut": "actif"
+    "points": 8,
+    "statut": "bronze"
    },
-   "rang": 4,
-   "egalite": false,
+   "rang": 3,
+   "egalite": true,
    "departage": null
   }
  ],
@@ -386,28 +388,28 @@
   {
    "code": "HUN",
    "nom": "Hongrie",
-   "mj": 4,
-   "W": 1,
+   "mj": 5,
+   "W": 2,
    "OTW": 1,
    "OTL": 0,
    "L": 2,
-   "bp": 10,
+   "bp": 13,
    "bc": 14,
-   "points": 5,
-   "statut": "actif"
+   "points": 8,
+   "statut": "bronze"
   },
   {
    "code": "UKR",
    "nom": "Ukraine",
-   "mj": 4,
+   "mj": 5,
    "W": 1,
    "OTW": 0,
    "OTL": 0,
-   "L": 3,
+   "L": 4,
    "bp": 9,
-   "bc": 14,
+   "bc": 17,
    "points": 3,
-   "statut": "actif"
+   "statut": "elimine"
   },
   {
    "code": "SLO",
@@ -489,7 +491,7 @@
    "buts": 3,
    "passes": 1,
    "points": 4,
-   "statut": "actif",
+   "statut": "bronze",
    "blesse": false,
    "choisi_par": [
     "Testeur Alpha",
@@ -532,7 +534,7 @@
    "buts": 0,
    "passes": 2,
    "points": 2,
-   "statut": "actif",
+   "statut": "elimine",
    "blesse": false,
    "choisi_par": [
     "Testeur Charlie"
@@ -546,7 +548,7 @@
    "buts": 1,
    "passes": 0,
    "points": 1,
-   "statut": "actif",
+   "statut": "elimine",
    "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
@@ -560,14 +562,14 @@
    "buts": 0,
    "passes": 0,
    "points": 0,
-   "statut": "actif",
+   "statut": "bronze",
    "blesse": false,
    "choisi_par": [
     "Testeur Delta"
    ]
   }
  ],
- "matchs_joues": 13,
+ "matchs_joues": 14,
  "matchs_total": 15,
  "horaire": [
   {
@@ -2552,10 +2554,10 @@
    "equipe2": "UKR",
    "nom1": "Hongrie",
    "nom2": "Ukraine",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 3,
+   "buts2": 0,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
