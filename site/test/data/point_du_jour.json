@@ -61,6 +61,12 @@
       "chapeau": "Deux demi-finales et deux gagnants qui donnent une finale de rêve pour le pool : Alpha contre Bravo, Danemark contre Kazakhstan. Bravo a fait la meilleure journée et grignote deux points sur le meneur.",
       "scores": [
         [
+          "SLO",
+          3,
+          "AUT",
+          4
+        ],
+        [
           "KAZ",
           4,
           "HUN",
@@ -101,7 +107,7 @@
           "encadre": true,
           "texte": [
             "**Testeur Delta, +2.** Sa Hongrie se fait sortir 4-1 de la course à l'or et ne lui rapporte rien. Linus Rörth sauve l'honneur avec un but et une passe, mais côté Hongrie, il n'y a pas de quoi pavoiser.",
-            "Kamill Drexler a joué un quatrième match, et il en est toujours à zéro point. Delta l'a repêché en troisième ronde : la Hongrie a marqué 10 buts depuis le début du tournoi, et Drexler n'a participé à aucun. Charlie aussi n'a fait que +2, mais son Autriche n'était pas dans les demi-finales."
+            "Kamill Drexler a joué un quatrième match, et il en est toujours à zéro point. Delta l'a repêché en troisième ronde : la Hongrie a marqué 10 buts depuis le début du tournoi, et Drexler n'a participé à aucun. Même Charlie a fait mieux (+5), avec une Autriche qui jouait pour la 5e place."
           ]
         },
         {
@@ -128,8 +134,8 @@
         {
           "rang": 3,
           "participant": "Testeur Charlie",
-          "points": 13,
-          "gain": 2
+          "points": 16,
+          "gain": 5
         },
         {
           "rang": 4,
@@ -138,7 +144,7 @@
           "gain": 2
         }
       ],
-      "classement_note": "Aucun changement de rang. Samedi, la **finale Danemark – Kazakhstan (13 h 30)** est un duel direct entre Alpha et Bravo pour la première place, et le **match de bronze Hongrie – Ukraine (10 h)** décidera qui de Charlie ou Delta montera sur le podium. Le match de classement Slovénie – Autriche de vendredi n'est pas encore compté : il sera ajouté dès que sa feuille sera entrée.",
+      "classement_note": "Aucun changement de rang. Samedi, la **finale Danemark – Kazakhstan (13 h 30)** est un duel direct entre Alpha et Bravo pour la première place, et le **match de bronze Hongrie – Ukraine (10 h)** décidera qui de Charlie ou Delta montera sur le podium. La victoire de l'Autriche contre la Slovénie (4-3) est comptée ; les buts et passes de ce match seront ajoutés dès que sa feuille sera entrée.",
       "predictions": {
         "or": "Testeur Alpha",
         "argent": "Testeur Bravo",
@@ -148,7 +154,7 @@
         ],
         "texte": [
           "Je garde Alpha en or. Si le Danemark gagne la finale, c'est 3 points pour lui et rien pour l'équipe de Bravo. Bravo n'a qu'une façon de passer devant : une victoire du Kazakhstan, avec Klyvø qui marque quand même pour le Danemark. C'est possible, mais il faut que tout tombe du même côté.",
-          "Je change d'avis pour le bronze : je mets maintenant Charlie devant Delta. Son Autriche joue encore la série de classement contre la Slovénie, où elle a de bonnes chances de gagner. Delta, lui, dépend d'une Hongrie qui vient de marquer un seul but en demi-finale, et de Drexler, qui n'a toujours pas de point."
+          "Je change d'avis pour le bronze : je mets maintenant Charlie devant Delta. Son Autriche a gagné le premier match de la série de classement contre la Slovénie et joue encore le second. Il a 4 points d'avance sur Delta, qui dépend d'une Hongrie qui vient de marquer un seul but en demi-finale, et de Drexler, qui n'a toujours pas de point."
         ]
       }
     }
