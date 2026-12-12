@@ -9,15 +9,15 @@ Leon Kolarik (AUT),2,1,5
 Maximilian Petritsch (AUT),0,4,3
 Artem Chaika (UKR),1,0,5
 David Waschnig (AUT),3,3,5
-William Bundgaard (DEN),3,3,4
+William Bundgaard (DEN),3,6,5
 Oliver Green (DEN),1,3,3
 Lucas Cilan (DEN),2,0,2
 Ian Glinski (DEN),0,3,2
-Martinus Uggerhoj Schioldan (DEN),2,5,3
-Oliver Larsen (DEN),3,5,4
+Martinus Uggerhoj Schioldan (DEN),2,6,4
+Oliver Larsen (DEN),5,5,5
 Mikey Bergmann (DEN),0,2,2
-Linus Rörth (DEN),2,3,4
-Mads Kongsbak Klyvø (DEN),5,1,4
+Linus Rörth (DEN),3,3,5
+Mads Kongsbak Klyvø (DEN),6,1,5
 Levente Szenasi (HUN),3,3,4
 Bendeguz Ven (HUN),0,3,3
 Domán Szongoth (HUN),3,2,5
@@ -34,24 +34,24 @@ Mark Groznik (SLO),0,1,1
 Jost Kuralt (SLO),0,1,1
 Bert Smukavec (SLO),0,1,1
 Korney Korneyev (KAZ),4,3,4
-Ilya Gromov (KAZ),2,2,2
+Ilya Gromov (KAZ),2,3,3
 Zhakhanger Tleukhan (KAZ),2,0,1
 Bexultan Makysh (KAZ),3,5,4
 Damir Britikov (KAZ),0,3,2
-Alisher Sarkenov (KAZ),1,3,4
+Alisher Sarkenov (KAZ),1,3,5
 Ruslan Tussupbekov (KAZ),0,2,2
 Svyatoslav Evplov (KAZ),0,3,3
 Vladislav Anufriyev (KAZ),0,4,4
-Matvey Umerenkov (KAZ),3,1,3
+Matvey Umerenkov (KAZ),4,1,4
 Darkhan Khafarov (KAZ),0,1,1
 Timur Mindubayev (KAZ),1,1,2
 Artur Glukhikh (KAZ),0,1,1
-Mikhail Kolenko (KAZ),0,1,1
+Mikhail Kolenko (KAZ),0,2,2
 Yegor Kravchenko (KAZ),1,0,1
 Andreas Kloeve (DEN),0,1,1
 Luca Fischer (AUT),1,2,2
 Kevin Mandl (AUT),1,1,2
-Emil Jakobsen (DEN),1,4,3
+Emil Jakobsen (DEN),2,5,4
 Paul Oberhauser (AUT),1,3,4
 Leon Buzek (AUT),1,1,2
 Lukas Zach-Kiesling (AUT),0,3,3
@@ -78,9 +78,9 @@ Levente Karo (HUN),0,1,1
 Marcell Mayer (HUN),1,1,2
 Saveli Sukhytskyi (UKR),0,2,2
 Vladyslav Hotsko (UKR),0,1,1
-Lasse Baerentsen (DEN),0,1,1
+Lasse Baerentsen (DEN),0,2,2
 Nikita Lomako (KAZ),0,1,1
-Valdemar Bilgrav (DEN),1,0,1
+Valdemar Bilgrav (DEN),2,0,2
 Lucas Kjelgaard (DEN),0,1,1
 Danylo Olifirchuk (UKR),1,0,1
 David Niederleitner (AUT),2,0,1
@@ -90,3 +90,6 @@ Johannes Dobrovolny (AUT),0,1,1
 Tevz Mlakar (SLO),0,1,1
 Gaber Zupan Skrlj (SLO),0,1,1
 Attila Brehel (HUN),1,0,1
+Mazhit Imashev (KAZ),1,0,1
+Aituar Nurzhanov (KAZ),1,1,1
+Lukas Nielsen (DEN),0,1,1
