@@ -5,20 +5,22 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-12T20:48:54+00:00",
+ "mis_a_jour": "2026-12-12T21:43:25+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 91,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "DEN-KAZ"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-12T21:48:54.912451+01:00"
+   "donnees_du": "2026-12-12T22:43:25.049986+01:00"
   }
  },
  "bareme": {
@@ -32,17 +34,17 @@
  "classement": [
   {
    "participant": "Testeur Alpha",
-   "points": 27,
+   "points": 30,
    "pts_joueurs": 15,
    "buts": 7,
    "passes": 8,
-   "pts_equipe": 12,
+   "pts_equipe": 15,
    "meilleur": {
     "joueur": "David Waschnig",
     "pays": "AUT",
     "points": 6
    },
-   "actifs": 2,
+   "actifs": 0,
    "choix": [
     {
      "ronde": 1,
@@ -55,7 +57,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "argent",
      "blesse": false,
      "note": "",
      "historique": []
@@ -96,13 +98,13 @@
    "equipe": {
     "code": "DEN",
     "nom": "Danemark",
-    "mj": 4,
-    "W": 4,
+    "mj": 5,
+    "W": 5,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 12,
-    "statut": "actif"
+    "points": 15,
+    "statut": "or"
    },
    "rang": 1,
    "egalite": false,
@@ -198,7 +200,7 @@
     "pays": "DEN",
     "points": 6
    },
-   "actifs": 2,
+   "actifs": 0,
    "choix": [
     {
      "ronde": 1,
@@ -211,7 +213,7 @@
      "points": 6,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "or",
      "blesse": false,
      "note": "",
      "historique": []
@@ -252,16 +254,16 @@
    "equipe": {
     "code": "KAZ",
     "nom": "Kazakhstan",
-    "mj": 4,
+    "mj": 5,
     "W": 3,
     "OTW": 0,
     "OTL": 0,
-    "L": 1,
+    "L": 2,
     "points": 9,
-    "statut": "actif"
+    "statut": "argent"
    },
    "rang": 3,
-   "egalite": true,
+   "egalite": false,
    "departage": null
   },
   {
@@ -276,7 +278,7 @@
     "pays": "AUT",
     "points": 6
    },
-   "actifs": 1,
+   "actifs": 0,
    "choix": [
     {
      "ronde": 1,
@@ -305,7 +307,7 @@
      "points": 5,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "or",
      "blesse": false,
      "note": "",
      "historique": []
@@ -338,37 +340,24 @@
     "points": 8,
     "statut": "bronze"
    },
-   "rang": 3,
-   "egalite": true,
-   "departage": null
+   "rang": 4,
+   "egalite": false,
+   "departage": "classement final de l'équipe"
   }
  ],
  "equipes": [
   {
    "code": "DEN",
    "nom": "Danemark",
-   "mj": 4,
-   "W": 4,
+   "mj": 5,
+   "W": 5,
    "OTW": 0,
    "OTL": 0,
    "L": 0,
-   "bp": 20,
-   "bc": 11,
-   "points": 12,
-   "statut": "actif"
-  },
-  {
-   "code": "KAZ",
-   "nom": "Kazakhstan",
-   "mj": 4,
-   "W": 3,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 1,
-   "bp": 17,
-   "bc": 10,
-   "points": 9,
-   "statut": "actif"
+   "bp": 26,
+   "bc": 14,
+   "points": 15,
+   "statut": "or"
   },
   {
    "code": "AUT",
@@ -382,6 +371,19 @@
    "bc": 12,
    "points": 9,
    "statut": "elimine"
+  },
+  {
+   "code": "KAZ",
+   "nom": "Kazakhstan",
+   "mj": 5,
+   "W": 3,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 2,
+   "bp": 20,
+   "bc": 16,
+   "points": 9,
+   "statut": "argent"
   },
   {
    "code": "HUN",
@@ -432,7 +434,7 @@
    "buts": 5,
    "passes": 1,
    "points": 6,
-   "statut": "actif",
+   "statut": "or",
    "blesse": false,
    "choisi_par": [
     "Testeur Bravo"
@@ -476,7 +478,7 @@
    "buts": 2,
    "passes": 3,
    "points": 5,
-   "statut": "actif",
+   "statut": "or",
    "blesse": false,
    "choisi_par": [
     "Testeur Delta"
@@ -504,7 +506,7 @@
    "buts": 1,
    "passes": 3,
    "points": 4,
-   "statut": "actif",
+   "statut": "argent",
    "blesse": false,
    "choisi_par": [
     "Testeur Alpha"
@@ -567,7 +569,7 @@
    ]
   }
  ],
- "matchs_joues": 14,
+ "matchs_joues": 15,
  "matchs_total": 15,
  "horaire": [
   {
@@ -2629,10 +2631,10 @@
    "equipe2": "KAZ",
    "nom1": "Danemark",
    "nom2": "Kazakhstan",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 6,
+   "buts2": 3,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   }

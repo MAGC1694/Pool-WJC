@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-12T21:48:54.910942+01:00",
+ "recupere_le": "2026-12-12T22:43:25.049806+01:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -146,8 +146,8 @@
    "ronde": "finale",
    "equipe1": "DEN",
    "equipe2": "KAZ",
-   "buts1": null,
-   "buts2": null,
+   "buts1": 6,
+   "buts2": 3,
    "decision": "REG",
    "debut": "2026-12-12T19:30",
    "numero": 1
