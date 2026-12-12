@@ -5,22 +5,20 @@
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-12T20:34:25+00:00",
+ "mis_a_jour": "2026-12-12T20:48:54+00:00",
  "sources": {
   "joueurs": {
-   "statut": "attente",
+   "statut": "ok",
    "source": "Feuilles de match",
    "donnees_du": null,
-   "corrections_manuelles": 90,
-   "manquantes": 1,
-   "matchs_manquants": [
-    "HUN-UKR"
-   ]
+   "corrections_manuelles": 91,
+   "manquantes": 0,
+   "matchs_manquants": []
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-12T21:34:25.137434+01:00"
+   "donnees_du": "2026-12-12T21:48:54.912451+01:00"
   }
  },
  "bareme": {
@@ -34,10 +32,10 @@
  "classement": [
   {
    "participant": "Testeur Alpha",
-   "points": 26,
-   "pts_joueurs": 14,
+   "points": 27,
+   "pts_joueurs": 15,
    "buts": 7,
-   "passes": 7,
+   "passes": 8,
    "pts_equipe": 12,
    "meilleur": {
     "joueur": "David Waschnig",
@@ -85,9 +83,9 @@
      "debut": null,
      "fin": null,
      "buts": 3,
-     "passes": 1,
-     "points": 4,
-     "mj": 4,
+     "passes": 2,
+     "points": 5,
+     "mj": 5,
      "trouve": true,
      "statut": "bronze",
      "blesse": false,
@@ -112,14 +110,14 @@
   },
   {
    "participant": "Testeur Charlie",
-   "points": 20,
-   "pts_joueurs": 11,
+   "points": 21,
+   "pts_joueurs": 12,
    "buts": 4,
-   "passes": 7,
+   "passes": 8,
    "pts_equipe": 9,
    "meilleur": {
-    "joueur": "Svit Habjanič",
-    "pays": "SLO",
+    "joueur": "Domán Szongoth",
+    "pays": "HUN",
     "points": 5
    },
    "actifs": 0,
@@ -131,9 +129,9 @@
      "debut": null,
      "fin": null,
      "buts": 3,
-     "passes": 1,
-     "points": 4,
-     "mj": 4,
+     "passes": 2,
+     "points": 5,
+     "mj": 5,
      "trouve": true,
      "statut": "bronze",
      "blesse": false,
@@ -165,7 +163,7 @@
      "buts": 0,
      "passes": 2,
      "points": 2,
-     "mj": 4,
+     "mj": 5,
      "trouve": true,
      "statut": "elimine",
      "blesse": false,
@@ -243,7 +241,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 4,
+     "mj": 5,
      "trouve": true,
      "statut": "elimine",
      "blesse": false,
@@ -321,7 +319,7 @@
      "buts": 0,
      "passes": 0,
      "points": 0,
-     "mj": 4,
+     "mj": 5,
      "trouve": true,
      "statut": "bronze",
      "blesse": false,
@@ -456,6 +454,21 @@
    ]
   },
   {
+   "joueur": "Domán Szongoth",
+   "pays": "HUN",
+   "trouve": true,
+   "mj": 5,
+   "buts": 3,
+   "passes": 2,
+   "points": 5,
+   "statut": "bronze",
+   "blesse": false,
+   "choisi_par": [
+    "Testeur Alpha",
+    "Testeur Charlie"
+   ]
+  },
+  {
    "joueur": "Linus Rörth",
    "pays": "DEN",
    "trouve": true,
@@ -480,21 +493,6 @@
    "statut": "elimine",
    "blesse": false,
    "choisi_par": [
-    "Testeur Charlie"
-   ]
-  },
-  {
-   "joueur": "Domán Szongoth",
-   "pays": "HUN",
-   "trouve": true,
-   "mj": 4,
-   "buts": 3,
-   "passes": 1,
-   "points": 4,
-   "statut": "bronze",
-   "blesse": false,
-   "choisi_par": [
-    "Testeur Alpha",
     "Testeur Charlie"
    ]
   },
@@ -530,7 +528,7 @@
    "joueur": "Mykola Kosarev",
    "pays": "UKR",
    "trouve": true,
-   "mj": 4,
+   "mj": 5,
    "buts": 0,
    "passes": 2,
    "points": 2,
@@ -544,7 +542,7 @@
    "joueur": "Artem Chaika",
    "pays": "UKR",
    "trouve": true,
-   "mj": 4,
+   "mj": 5,
    "buts": 1,
    "passes": 0,
    "points": 1,
@@ -558,7 +556,7 @@
    "joueur": "Kamill Drexler",
    "pays": "HUN",
    "trouve": true,
-   "mj": 4,
+   "mj": 5,
    "buts": 0,
    "passes": 0,
    "points": 0,
@@ -2559,7 +2557,69 @@
    "decision": "REG",
    "joue": true,
    "numero": 1,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "18:54",
+     "equipe": "HUN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Miklos Gyulai",
+      "pays": "HUN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Levente Szenasi",
+       "pays": "HUN",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "47:33",
+     "equipe": "HUN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Levente Szenasi",
+      "pays": "HUN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Miklos Gyulai",
+       "pays": "HUN",
+       "repeche": false
+      },
+      {
+       "nom": "Domán Szongoth",
+       "pays": "HUN",
+       "repeche": true
+      }
+     ]
+    },
+    {
+     "temps": "55:52",
+     "equipe": "HUN",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Attila Brehel",
+      "pays": "HUN",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Gergely Rapos",
+       "pays": "HUN",
+       "repeche": false
+      },
+      {
+       "nom": "Bendeguz Ven",
+       "pays": "HUN",
+       "repeche": false
+      }
+     ]
+    }
+   ]
   },
   {
    "ronde": "finale",
