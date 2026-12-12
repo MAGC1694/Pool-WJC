@@ -1,11 +1,11 @@
 {
- "version": "1.10.3",
+ "version": "1.10.4",
  "tournoi": {
   "nom": "Championnat mondial junior 2027 — Edmonton / Red Deer",
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-12T16:06:30+00:00",
+ "mis_a_jour": "2026-12-12T16:20:37+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -17,7 +17,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-12T10:06:30.677024-06:00"
+   "donnees_du": "2026-12-12T10:20:37.337424-06:00"
   }
  },
  "bareme": {
@@ -1993,6 +1993,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2007,6 +2008,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2021,6 +2023,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2035,6 +2038,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2049,6 +2053,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2063,6 +2068,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2077,6 +2083,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2091,6 +2098,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2105,6 +2113,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2119,6 +2128,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2133,6 +2143,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2147,6 +2158,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2161,6 +2173,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2175,6 +2188,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2189,6 +2203,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2203,6 +2218,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2217,6 +2233,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2231,6 +2248,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2245,6 +2263,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2259,6 +2278,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   }
  ],

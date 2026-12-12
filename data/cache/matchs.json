@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-12T10:06:30.676725-06:00",
+ "recupere_le": "2026-12-12T10:20:37.336973-06:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -9,7 +9,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-26T14:30"
+   "debut": "2026-12-26T14:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -18,7 +19,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-26T19:30"
+   "debut": "2026-12-26T19:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -27,7 +29,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-27T14:30"
+   "debut": "2026-12-27T14:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -36,7 +39,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-27T19:30"
+   "debut": "2026-12-27T19:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -45,7 +49,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-28T14:30"
+   "debut": "2026-12-28T14:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -54,7 +59,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-29T14:30"
+   "debut": "2026-12-29T14:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -63,7 +69,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-29T19:30"
+   "debut": "2026-12-29T19:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -72,7 +79,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-30T16:30"
+   "debut": "2026-12-30T16:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -81,7 +89,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-31T14:30"
+   "debut": "2026-12-31T14:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -90,7 +99,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-31T19:30"
+   "debut": "2026-12-31T19:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -99,7 +109,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-26T12:00"
+   "debut": "2026-12-26T12:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -108,7 +119,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-26T17:00"
+   "debut": "2026-12-26T17:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -117,7 +129,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-27T12:00"
+   "debut": "2026-12-27T12:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -126,7 +139,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-27T17:00"
+   "debut": "2026-12-27T17:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -135,7 +149,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-28T17:00"
+   "debut": "2026-12-28T17:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -144,7 +159,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-29T12:00"
+   "debut": "2026-12-29T12:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -153,7 +169,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-29T17:00"
+   "debut": "2026-12-29T17:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -162,7 +179,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-30T13:00"
+   "debut": "2026-12-30T13:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -171,7 +189,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-31T12:00"
+   "debut": "2026-12-31T12:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -180,7 +199,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-31T17:00"
+   "debut": "2026-12-31T17:00",
+   "numero": 1
   }
  ]
 }

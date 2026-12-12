@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-12T17:06:31.546219+01:00",
+ "recupere_le": "2026-12-12T17:20:38.130869+01:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -9,7 +9,8 @@
    "buts1": 2,
    "buts2": 1,
    "decision": "REG",
-   "debut": "2026-12-06T12:30"
+   "debut": "2026-12-06T12:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -18,7 +19,8 @@
    "buts1": 1,
    "buts2": 4,
    "decision": "REG",
-   "debut": "2026-12-06T16:00"
+   "debut": "2026-12-06T16:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -27,7 +29,8 @@
    "buts1": 5,
    "buts2": 7,
    "decision": "REG",
-   "debut": "2026-12-06T19:30"
+   "debut": "2026-12-06T19:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -36,7 +39,8 @@
    "buts1": 3,
    "buts2": 0,
    "decision": "REG",
-   "debut": "2026-12-07T12:30"
+   "debut": "2026-12-07T12:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -45,7 +49,8 @@
    "buts1": 6,
    "buts2": 3,
    "decision": "REG",
-   "debut": "2026-12-07T16:00"
+   "debut": "2026-12-07T16:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -54,7 +59,8 @@
    "buts1": 3,
    "buts2": 4,
    "decision": "OT",
-   "debut": "2026-12-07T19:30"
+   "debut": "2026-12-07T19:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -63,7 +69,8 @@
    "buts1": 3,
    "buts2": 1,
    "decision": "REG",
-   "debut": "2026-12-09T12:30"
+   "debut": "2026-12-09T12:30",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -72,7 +79,8 @@
    "buts1": 4,
    "buts2": 3,
    "decision": "REG",
-   "debut": "2026-12-09T16:00"
+   "debut": "2026-12-09T16:00",
+   "numero": 1
   },
   {
    "ronde": "preliminaire",
@@ -81,7 +89,8 @@
    "buts1": 3,
    "buts2": 4,
    "decision": "REG",
-   "debut": "2026-12-09T19:30"
+   "debut": "2026-12-09T19:30",
+   "numero": 1
   },
   {
    "ronde": "classement",
@@ -90,7 +99,8 @@
    "buts1": 3,
    "buts2": 4,
    "decision": "REG",
-   "debut": "2026-12-11T12:30"
+   "debut": "2026-12-11T12:30",
+   "numero": 1
   },
   {
    "ronde": "classement",
@@ -99,7 +109,8 @@
    "buts1": 6,
    "buts2": 0,
    "decision": "REG",
-   "debut": "2026-12-12T12:30"
+   "debut": "2026-12-12T12:30",
+   "numero": 1
   },
   {
    "ronde": "demi",
@@ -108,7 +119,8 @@
    "buts1": 4,
    "buts2": 1,
    "decision": "REG",
-   "debut": "2026-12-11T16:00"
+   "debut": "2026-12-11T16:00",
+   "numero": 1
   },
   {
    "ronde": "demi",
@@ -117,7 +129,8 @@
    "buts1": 6,
    "buts2": 4,
    "decision": "REG",
-   "debut": "2026-12-11T19:30"
+   "debut": "2026-12-11T19:30",
+   "numero": 1
   },
   {
    "ronde": "bronze",
@@ -126,7 +139,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-12T16:00"
+   "debut": "2026-12-12T16:00",
+   "numero": 1
   },
   {
    "ronde": "finale",
@@ -135,7 +149,8 @@
    "buts1": null,
    "buts2": null,
    "decision": "REG",
-   "debut": "2026-12-12T19:30"
+   "debut": "2026-12-12T19:30",
+   "numero": 1
   },
   {
    "ronde": "demi",
@@ -144,7 +159,8 @@
    "buts1": 2,
    "buts2": 5,
    "decision": "REG",
-   "debut": "2026-12-10T16:00"
+   "debut": "2026-12-10T16:00",
+   "numero": 1
   }
  ]
 }

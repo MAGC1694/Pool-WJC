@@ -1,24 +1,26 @@
 {
- "version": "1.10.3",
+ "version": "1.10.4",
  "tournoi": {
   "nom": "TEST — Mondial junior Division I A (Budapest)",
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-12T16:06:31+00:00",
+ "mis_a_jour": "2026-12-12T16:20:38+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 88,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "AUT-SLO"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-12T17:06:31.546505+01:00"
+   "donnees_du": "2026-12-12T17:20:38.131258+01:00"
   }
  },
  "bareme": {
@@ -183,16 +185,16 @@
     "statut": "actif"
    },
    "rang": 2,
-   "egalite": false,
+   "egalite": true,
    "departage": null
   },
   {
    "participant": "Testeur Charlie",
-   "points": 16,
+   "points": 19,
    "pts_joueurs": 10,
    "buts": 4,
    "passes": 6,
-   "pts_equipe": 6,
+   "pts_equipe": 9,
    "meilleur": {
     "joueur": "Domán Szongoth",
     "pays": "HUN",
@@ -252,16 +254,16 @@
    "equipe": {
     "code": "AUT",
     "nom": "Autriche",
-    "mj": 4,
-    "W": 2,
+    "mj": 5,
+    "W": 3,
     "OTW": 0,
     "OTL": 0,
     "L": 2,
-    "points": 6,
+    "points": 9,
     "statut": "elimine"
    },
-   "rang": 3,
-   "egalite": false,
+   "rang": 2,
+   "egalite": true,
    "departage": null
   },
   {
@@ -373,14 +375,14 @@
   {
    "code": "AUT",
    "nom": "Autriche",
-   "mj": 4,
-   "W": 2,
+   "mj": 5,
+   "W": 3,
    "OTW": 0,
    "OTL": 0,
    "L": 2,
-   "bp": 13,
-   "bc": 9,
-   "points": 6,
+   "bp": 17,
+   "bc": 12,
+   "points": 9,
    "statut": "elimine"
   },
   {
@@ -412,13 +414,13 @@
   {
    "code": "SLO",
    "nom": "Slovénie",
-   "mj": 4,
+   "mj": 5,
    "W": 0,
    "OTW": 0,
    "OTL": 1,
-   "L": 3,
-   "bp": 9,
-   "bc": 20,
+   "L": 4,
+   "bp": 12,
+   "bc": 24,
    "points": 1,
    "statut": "elimine"
   }
@@ -567,8 +569,8 @@
    ]
   }
  ],
- "matchs_joues": 12,
- "matchs_total": 14,
+ "matchs_joues": 13,
+ "matchs_total": 15,
  "horaire": [
   {
    "ronde": "preliminaire",
@@ -582,6 +584,7 @@
    "buts2": 1,
    "decision": "REG",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "09:36",
@@ -663,6 +666,7 @@
    "buts2": 4,
    "decision": "REG",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "17:59",
@@ -778,6 +782,7 @@
    "buts2": 7,
    "decision": "REG",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "01:02",
@@ -1042,6 +1047,7 @@
    "buts2": 0,
    "decision": "REG",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "11:52",
@@ -1123,6 +1129,7 @@
    "buts2": 3,
    "decision": "REG",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "04:18",
@@ -1320,6 +1327,7 @@
    "buts2": 4,
    "decision": "OT",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "07:14",
@@ -1489,6 +1497,7 @@
    "buts2": 1,
    "decision": "REG",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "07:56",
@@ -1576,6 +1585,7 @@
    "buts2": 3,
    "decision": "REG",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "01:22",
@@ -1724,6 +1734,7 @@
    "buts2": 4,
    "decision": "REG",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "09:16",
@@ -1882,6 +1893,149 @@
    ]
   },
   {
+   "ronde": "classement",
+   "ronde_nom": "Série de classement",
+   "debut": "2026-12-11T11:30+00:00",
+   "equipe1": "SLO",
+   "equipe2": "AUT",
+   "nom1": "Slovénie",
+   "nom2": "Autriche",
+   "buts1": 3,
+   "buts2": 4,
+   "decision": "REG",
+   "joue": true,
+   "numero": 1,
+   "sommaire": [
+    {
+     "temps": "09:35",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "David Niederleitner",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Maximilian Petritsch",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Vitus Plank",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "11:29",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Jonathan Oschgan",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Maximilian Petritsch",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "12:09",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "David Niederleitner",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Lukas Zach-Kiesling",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Luca Fischer",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "33:13",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Paul Sintschnig",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Jakob Schnabl",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Paul Oberhauser",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "37:05",
+     "equipe": "AUT",
+     "type": "EQ",
+     "buteur": {
+      "nom": "David Waschnig",
+      "pays": "AUT",
+      "repeche": true
+     },
+     "passes": [
+      {
+       "nom": "Johannes Dobrovolny",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Lennart Braun",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "42:55",
+     "equipe": "AUT",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Jonathan Oschgan",
+      "pays": "AUT",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Paul Sintschnig",
+       "pays": "AUT",
+       "repeche": false
+      },
+      {
+       "nom": "Konstantin Hutzinger",
+       "pays": "AUT",
+       "repeche": false
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ronde": "demi",
    "ronde_nom": "Demi-finale",
    "debut": "2026-12-11T15:00+00:00",
@@ -1893,6 +2047,7 @@
    "buts2": 1,
    "decision": "REG",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "31:22",
@@ -2002,6 +2157,7 @@
    "buts2": 4,
    "decision": "REG",
    "joue": true,
+   "numero": 1,
    "sommaire": [
     {
      "temps": "00:57",
@@ -2237,135 +2393,8 @@
    "buts2": 0,
    "decision": "REG",
    "joue": true,
-   "sommaire": [
-    {
-     "temps": "09:35",
-     "equipe": "AUT",
-     "type": "EQ",
-     "buteur": {
-      "nom": "David Niederleitner",
-      "pays": "AUT",
-      "repeche": false
-     },
-     "passes": [
-      {
-       "nom": "Maximilian Petritsch",
-       "pays": "AUT",
-       "repeche": false
-      },
-      {
-       "nom": "Vitus Plank",
-       "pays": "AUT",
-       "repeche": false
-      }
-     ]
-    },
-    {
-     "temps": "11:29",
-     "equipe": "AUT",
-     "type": "EQ",
-     "buteur": {
-      "nom": "Jonathan Oschgan",
-      "pays": "AUT",
-      "repeche": false
-     },
-     "passes": [
-      {
-       "nom": "Maximilian Petritsch",
-       "pays": "AUT",
-       "repeche": false
-      }
-     ]
-    },
-    {
-     "temps": "12:09",
-     "equipe": "AUT",
-     "type": "EQ",
-     "buteur": {
-      "nom": "David Niederleitner",
-      "pays": "AUT",
-      "repeche": false
-     },
-     "passes": [
-      {
-       "nom": "Lukas Zach-Kiesling",
-       "pays": "AUT",
-       "repeche": false
-      },
-      {
-       "nom": "Luca Fischer",
-       "pays": "AUT",
-       "repeche": false
-      }
-     ]
-    },
-    {
-     "temps": "33:13",
-     "equipe": "AUT",
-     "type": "EQ",
-     "buteur": {
-      "nom": "Paul Sintschnig",
-      "pays": "AUT",
-      "repeche": false
-     },
-     "passes": [
-      {
-       "nom": "Jakob Schnabl",
-       "pays": "AUT",
-       "repeche": false
-      },
-      {
-       "nom": "Paul Oberhauser",
-       "pays": "AUT",
-       "repeche": false
-      }
-     ]
-    },
-    {
-     "temps": "37:05",
-     "equipe": "AUT",
-     "type": "EQ",
-     "buteur": {
-      "nom": "David Waschnig",
-      "pays": "AUT",
-      "repeche": true
-     },
-     "passes": [
-      {
-       "nom": "Johannes Dobrovolny",
-       "pays": "AUT",
-       "repeche": false
-      },
-      {
-       "nom": "Lennart Braun",
-       "pays": "AUT",
-       "repeche": false
-      }
-     ]
-    },
-    {
-     "temps": "42:55",
-     "equipe": "AUT",
-     "type": "PP1",
-     "buteur": {
-      "nom": "Jonathan Oschgan",
-      "pays": "AUT",
-      "repeche": false
-     },
-     "passes": [
-      {
-       "nom": "Paul Sintschnig",
-       "pays": "AUT",
-       "repeche": false
-      },
-      {
-       "nom": "Konstantin Hutzinger",
-       "pays": "AUT",
-       "repeche": false
-      }
-     ]
-    }
-   ]
+   "numero": 2,
+   "sommaire": null
   },
   {
    "ronde": "bronze",
@@ -2379,6 +2408,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   },
   {
@@ -2393,6 +2423,7 @@
    "buts2": null,
    "decision": null,
    "joue": false,
+   "numero": 1,
    "sommaire": null
   }
  ],
