@@ -454,3 +454,46 @@ def test_veiller_rien_a_faire_sans_attendre(tmp_path, monkeypatch):
     assert P.veiller([cfg], session=object(), dormir=dodo.append,
                      horloge=lambda: datetime(2026, 12, 11, 18, 0, tzinfo=timezone.utc)) == []
     assert dodo == []
+
+
+# ── IDEE-036 : séries entre les mêmes équipes (ex. série de classement de la Division I) ──
+
+def _serie_budapest():
+    return [P.Match("classement", "SLO", "AUT", 3, 4, debut="2026-12-11T12:30"),
+            P.Match("classement", "AUT", "SLO", 6, 0, debut="2026-12-12T12:30")]
+
+
+def test_series_aucun_match_ecrase(tmp_path):
+    """Les deux matchs de la série SLO–AUT restent à l'horaire et comptent tous les deux."""
+    (tmp_path / "cache").mkdir()
+    (tmp_path / "cache" / "matchs.json").write_text(json.dumps({"source": "Wikipedia", "recupere_le": "x",
+        "elements": [m.__dict__ for m in reversed(_serie_budapest())]}), encoding="utf-8")
+    cfg = {**CFG_BASE, "tournoi": {**CFG_BASE["tournoi"], "fuseau": "Europe/Budapest", "equipes": ["AUT", "SLO"]},
+           "sources": {"delai_resultat_heures": 0}, "dossier_cache": "cache", "dossier_manuel": "manuel",
+           "_racine": tmp_path}
+    matchs = P.obtenir_matchs(cfg, None, True, {}, [])
+    assert sorted((m.debut, m.numero, m.buts1, m.buts2) for m in matchs) == [
+        ("2026-12-11T12:30", 1, 3, 4), ("2026-12-12T12:30", 2, 6, 0)]
+    assert P.fiches_equipes(matchs, cfg)["AUT"]["W"] == 2
+
+
+def test_series_correction_manuelle_par_date():
+    matchs = P.numeroter_series(_serie_budapest())
+    m = P.placer_dans_serie(P.resultats_depuis_csv(
+        "ronde,equipe1,equipe2,buts1,buts2,decision,date\nclassement,AUT,SLO,5,0,REG,2026-12-12\n")[0], matchs)
+    assert (m.numero, m.debut) == (2, "2026-12-12T12:30")
+    sans_date = P.placer_dans_serie(P.Match("classement", "AUT", "SLO", 4, 3), matchs)
+    assert (sans_date.numero, sans_date.debut) == (1, "2026-12-11T12:30")   # comme avant : 1er match
+
+
+def test_series_sommaires_par_date(tmp_path):
+    (tmp_path / "manuel").mkdir()
+    (tmp_path / "manuel" / "buts.csv").write_text(
+        "ronde,equipe1,equipe2,temps,equipe,type,buteur,passe1,passe2,date\n"
+        "classement,SLO,AUT,05:00,SLO,EQ,Svit Habjanič (SLO),,,\n"
+        "classement,AUT,SLO,09:35,AUT,EQ,David Niederleitner (AUT),,,2026-12-12\n", encoding="utf-8")
+    cfg = {"tournoi": {"fuseau": "Europe/Budapest"}, "dossier_manuel": "manuel", "_racine": tmp_path}
+    h = P.horaire(cfg, P.numeroter_series(_serie_budapest()))
+    assert [(x["numero"], [b["buteur"]["nom"] for b in x["sommaire"]]) for x in h] == [
+        (1, ["Svit Habjanič"]), (2, ["David Niederleitner"])]
+    assert P._cle_horaire(h[1]) == P.numeroter_series(_serie_budapest())[1].cle()
