@@ -670,3 +670,90 @@ h1 { letter-spacing: .005em; }
   .banniere .entete__logo { height: 88px; }
   .banniere h1 { font-size: 18px; }
 }
+
+/* ── IDEE-037 : podium final, en haut du Classement ── */
+.podium-final { background: radial-gradient(120% 90% at 50% 0%, rgba(244, 198, 78, .16), transparent 60%), #11151a;
+  border: 1px solid #2a2f36; border-radius: var(--rayon); padding: 16px 16px 12px; margin-bottom: 14px; }
+.pf__entete { text-align: center; margin-bottom: 12px; }
+.pf__surtitre { display: block; font-family: var(--chiffres); font-weight: 800; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--corail); }
+.pf__titre { display: block; font-family: var(--chiffres); font-weight: 800; font-size: 28px; line-height: 1.1; text-transform: uppercase; color: #fff; margin-top: 4px; }
+.pf__scene { display: grid; grid-template-columns: 1fr minmax(180px, 230px); gap: 14px; align-items: end; }
+.pf__podium { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 8px; align-items: end; }
+.pf__marche { --m: #c9d0da; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--m) 22%, #161a20), #14181d 80%);
+  border: 1px solid color-mix(in srgb, var(--m) 55%, transparent); border-bottom: 0; border-radius: 12px 12px 0 0; padding: 12px 8px 0; }
+.pf__marche--or { --m: #f4c64e; --h: 96px; }
+.pf__marche--argent { --m: #c9d0da; --h: 64px; }
+.pf__marche--bronze { --m: #d38c50; --h: 40px; }
+.pf__marche--vide { background: none; border-color: transparent; }
+.ic-hof--podium { width: 46px; height: 46px; }
+.pf__marche--or .ic-hof--podium { width: 58px; height: 58px; }
+.pf__qui { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pf__qui + .pf__qui { border-top: 1px dashed color-mix(in srgb, var(--m) 40%, transparent); padding-top: 6px; margin-top: 2px; }
+.pf__nom { font-weight: 700; color: #fff; font-size: 16px; line-height: 1.2; }
+.pf__marche--or .pf__nom { font-size: 19px; }
+.pf__pts { font-family: var(--chiffres); font-weight: 800; font-size: 30px; line-height: 1; color: var(--m); }
+.pf__marche--or .pf__pts { font-size: 38px; }
+.pf__pts small { font-size: 14px; color: var(--doux); font-weight: 600; }
+.pf__detail { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 5px; font-size: 12.5px; color: #cfc9c5; line-height: 1.35; }
+.pf__detail .drapeau { vertical-align: -1px; }
+.pf__detail .badge { font-size: 10px; padding: 1px 6px; }
+.pf__dep { font-size: 11px; color: var(--doux); font-style: italic; }
+.pf__partage { font-family: var(--chiffres); font-weight: 800; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--m); }
+.pf__socle { margin-top: 6px; align-self: stretch; height: var(--h); display: flex; align-items: center; justify-content: center;
+  font-family: var(--chiffres); font-weight: 800; font-size: 32px; color: color-mix(in srgb, var(--m) 75%, #000);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--m) 34%, #12161b), color-mix(in srgb, var(--m) 12%, #0f1216));
+  border-top: 2px solid var(--m); margin-inline: -8px; }
+.pf__trash { --m: #e8503f; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; align-self: stretch; justify-content: center;
+  background: repeating-linear-gradient(135deg, rgba(232, 80, 63, .10) 0 10px, rgba(232, 80, 63, .04) 10px 20px), #15181c;
+  border: 1px solid rgba(232, 80, 63, .5); border-radius: 12px; padding: 14px 10px; }
+.pf__etiquette { font-family: var(--chiffres); font-weight: 800; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--corail); }
+.pf__trash .pf__pts { color: var(--corail); }
+.pf__suite { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--doux); }
+@media (max-width: 760px) {
+  .podium-final { padding: 12px 8px 10px; }
+  .pf__titre { font-size: 21px; }
+  .pf__scene { grid-template-columns: 1fr; }
+  .pf__podium { gap: 5px; }
+  .pf__marche { padding: 8px 4px 0; }
+  .pf__marche--or { --h: 72px; } .pf__marche--argent { --h: 48px; } .pf__marche--bronze { --h: 30px; }
+  .pf__socle { font-size: 24px; margin-inline: -4px; }
+  .ic-hof--podium { width: 36px; height: 36px; } .pf__marche--or .ic-hof--podium { width: 46px; height: 46px; }
+  .pf__nom { font-size: 14px; } .pf__marche--or .pf__nom { font-size: 15px; }
+  .pf__pts { font-size: 24px; } .pf__marche--or .pf__pts { font-size: 30px; }
+  .pf__detail { font-size: 11px; }
+  .pf__trash { flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 10px; }
+  .pf__trash .pf__qui { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 2px 8px; align-items: baseline; }
+}
+
+/* ── IDEE-038 : Tournament report ── */
+.pdj--tr { border-left-color: #f4c64e; background: linear-gradient(180deg, rgba(244, 198, 78, .07), transparent 140px), #11151a; }
+.pdj--tr .pdj__surtitre, .pdj--tr .pdj__ic, .pdj--tr .pdj__lire { color: #f4c64e; }
+.tr__tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 8px 0 4px; }
+.tr__tuile { background: #1c2129; border: 1px solid #262c35; border-radius: 10px; padding: 8px 10px; }
+.tr__tuile > span { display: block; font-family: var(--chiffres); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
+.tr__tuile .drapeau, .tr__rondes .drapeau { display: inline-block; vertical-align: -1px; }
+.tr__tuile b { display: block; color: #fff; font-size: 17px; margin-top: 2px; }
+.tr__tuile small { display: block; color: #cfc9c5; font-size: 12.5px; margin-top: 2px; }
+.tr__tuile--pire { background: rgba(206, 32, 46, .10); border-color: rgba(206, 32, 46, .35); }
+.tr__sous { font-family: var(--chiffres); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--doux); margin: 14px 0 6px; }
+.courbe-cadre { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #0f1317; border: 1px solid #1f252d; border-radius: 10px; padding: 6px 4px; }
+.courbe-rangs { display: block; max-width: 100%; height: auto; font-family: var(--corps); }
+@media (max-width: 760px) { .courbe-rangs { max-width: none; } }
+.courbe polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.courbe text { font-size: 12px; font-weight: 600; }
+.courbe--autre polyline { stroke: #4a525c; } .courbe--autre circle { fill: #4a525c; } .courbe--autre text { fill: #9a9391; }
+.courbe--or polyline { stroke: #f4c64e; stroke-width: 3; } .courbe--or circle { fill: #f4c64e; } .courbe--or text { fill: #f4c64e; }
+.courbe--argent polyline { stroke: #c9d0da; stroke-width: 2.5; } .courbe--argent circle { fill: #c9d0da; } .courbe--argent text { fill: #c9d0da; }
+.courbe--bronze polyline { stroke: #d38c50; stroke-width: 2.5; } .courbe--bronze circle { fill: #d38c50; } .courbe--bronze text { fill: #d38c50; }
+.courbe--trash polyline { stroke: #e8503f; stroke-dasharray: 5 4; } .courbe--trash circle { fill: #e8503f; } .courbe--trash text { fill: #e8503f; }
+.courbe__axe { fill: #7c7675; font-size: 11px; font-family: var(--chiffres); }
+.tr__entete { font-size: 13.5px; color: #cfc9c5; }
+.tr__rondes { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tr__rondes th { text-align: left; font-family: var(--chiffres); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; color: var(--doux); padding: 6px; border-bottom: 1px solid #262c35; }
+.tr__rondes td { padding: 7px 6px; border-bottom: 1px solid #1f252d; vertical-align: top; }
+.tr__rondes td small { color: var(--doux); }
+.tr__rondes .num { text-align: center; font-family: var(--chiffres); font-weight: 800; color: var(--corail); }
+.tr__pts { display: block; font-family: var(--chiffres); font-weight: 700; color: #fff; font-size: 15px; }
+.tr__note { font-size: 12.5px; color: var(--ambre); }
+@media (max-width: 760px) { .courbe-cadre::after { content: "← glisser pour voir les jours précédents"; display: block; font-size: 11px; color: var(--doux); padding: 2px 6px 0; position: sticky; left: 0; } }

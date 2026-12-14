@@ -8,12 +8,14 @@
     ? new URL("data/changelog.json", document.currentScript.src).href : "data/changelog.json";
   // IDEE-029 : relatif à la page, comme pool.json (la page /test/ a son propre point du jour)
   const URL_POINT = "data/point_du_jour.json";
+  // IDEE-038 : le Tournament report final (écrit par Claude, approuvé), relatif à la page comme le Daily report
+  const URL_TR = "data/tournament_report.json";
   const RAFRAICHIR_MS = 5 * 60 * 1000;
   // IDEE-008 : pas de badge tant qu'une équipe est en lice ; seulement Éliminé, médailles et Blessé.
   // IDEE-026 : « hors_course » (encore un match de relégation ou de classement) n'a pas de badge non plus
   const STATUTS = { elimine: "Éliminé", or: "Or", argent: "Argent", bronze: "Bronze" };
 
-  const etat = { point: null, jourPoint: null, donnees: null, tri: { cle: "rang", sens: 1 }, ouverts: new Set(), filtre: "", sommaires: new Set() };
+  const etat = { point: null, jourPoint: null, tr: null, voirDaily: false, donnees: null, tri: { cle: "rang", sens: 1 }, ouverts: new Set(), filtre: "", sommaires: new Set() };
   const $ = (s, el = document) => el.querySelector(s);
 
   // Échappement HTML : les noms viennent d'un formulaire, on ne leur fait pas confiance
@@ -74,6 +76,7 @@
       etat.donnees = donnees;
       rendreTout();
       chargerPoint();
+      chargerTR();
     } catch (e) {
       console.error(e);
       if (!etat.donnees) $("#table-classement tbody").innerHTML = `<tr><td colspan="8" class="vide">Données indisponibles pour le moment. Réessayez dans quelques minutes.</td></tr>`;
@@ -92,18 +95,20 @@
       if (JSON.stringify(etat.point) !== avant) { etat.jourPoint = null; rendrePoint(); }
     } catch (e) { /* pas encore de point du jour : la boîte reste cachée */ }
   }
-  function rendrePoint() {
-    const boite = $("#point-du-jour");
-    const jours = etat.point || [];
-    if (!jours.length) { boite.hidden = true; return; }
-    const j = jours.find((x) => x.date === etat.jourPoint) || jours[0];
+  // Parties communes au Daily report et au Tournament report : scores, sections, classement, prédictions
+  function corpsRapport(j, chiffres = "") {
     const scores = (j.scores || []).map(([e1, b1, e2, b2]) => {
       const g1 = b1 > b2;
       return `<span class="pdj__score">${g1 ? "<b>" : ""}${esc(e1)} ${esc(b1)}${g1 ? "</b>" : ""} – ${g1 ? "" : "<b>"}${esc(b2)} ${esc(e2)}${g1 ? "" : "</b>"}</span>`;
     }).join("");
-    const sections = (j.sections || []).map((s) => `
+    // IDEE-038 : une section { "chiffres": true } marque l'endroit où s'insèrent les chiffres du tournoi
+    let place = false;
+    const sections = (j.sections || []).map((s) => {
+      if (s.chiffres) { place = true; return chiffres; }
+      return `
       <h3><span class="pdj__ic" aria-hidden="true">${esc(s.icone || "•")}</span>${esc(s.titre)}</h3>
-      <div class="${s.encadre ? "pdj__encadre" : ""}">${(s.texte || []).map((t) => `<p>${enrichir(t)}</p>`).join("")}</div>`).join("");
+      <div class="${s.encadre ? "pdj__encadre" : ""}">${(s.texte || []).map((t) => `<p>${enrichir(t)}</p>`).join("")}</div>`;
+    }).join("") + (place ? "" : chiffres);
     const cl = j.classement?.length ? `
       <h3><span class="pdj__ic" aria-hidden="true">≡</span>Le classement</h3>
       <table class="pdj__classement">${j.classement.map((c, i) => `<tr><td>${esc(c.rang ?? i + 1)}. ${esc(c.participant)}</td>
@@ -117,6 +122,14 @@
         ${pr.bas_fonds?.length ? `<div class="pdj__podium pdj__podium--fond"><span>Bas-fonds</span><b>${pr.bas_fonds.map(esc).join(", ")}</b></div>` : ""}
       </div>
       ${(pr.texte || []).map((t) => `<p>${enrichir(t)}</p>`).join("")}` : "";
+    return `${scores ? `<div class="pdj__scores">${scores}</div>` : ""}${sections}${cl}${predictions}`;
+  }
+  function rendrePoint() {
+    const boite = $("#point-du-jour");
+    const jours = etat.point || [];
+    // IDEE-038 : une fois le Tournament report publié, il remplace le Daily report (relisible sur demande)
+    if (!jours.length || (etat.tr && !etat.voirDaily)) { boite.hidden = true; return; }
+    const j = jours.find((x) => x.date === etat.jourPoint) || jours[0];
     const archives = jours.length > 1 ? `<p class="pdj__archives">Jours précédents : ${jours.filter((x) => x !== j)
       .map((x) => `<button type="button" data-jour-point="${esc(x.date)}">${esc(dateLongue(x.date))}</button>`).join("")}</p>` : "";
     boite.innerHTML = `
@@ -127,9 +140,150 @@
         <span class="pdj__lire">Lire le Daily report</span>
       </summary>
       <div class="pdj__corps">
-        ${scores ? `<div class="pdj__scores">${scores}</div>` : ""}
-        ${sections}${cl}${predictions}${archives}
+        ${corpsRapport(j)}${archives}
       </div>`;
+    boite.hidden = false;
+  }
+
+  // ─── IDEE-038 : Tournament report (tournament_report.json) + chiffres calculés (pool.json → bilan) ───
+  async function chargerTR() {
+    try {
+      const t = window.POOL_TR !== undefined ? window.POOL_TR
+        : await (await fetch(`${URL_TR}?t=${Date.now()}`, { cache: "no-store" })).json();
+      const avant = JSON.stringify(etat.tr);
+      etat.tr = t && t.titre ? t : null;
+      if (JSON.stringify(etat.tr) !== avant) { rendreTR(); rendrePoint(); }
+    } catch (e) { /* pas de Tournament report : rien à afficher */ }
+  }
+  const qui = (liste, f) => liste.map(f).join(" · ");
+  function courbeRangs(b, classement) {
+    const jours = b.jours;
+    const noms = classement.map((c) => c.participant);   // ordre du classement final
+    const n = noms.length, nj = jours.length;
+    if (nj < 2 || !n) return "";
+    const H = 26, G = 34, D = 150, L = Math.max(320, 70 * (nj - 1) + G + D), haut = 24 + H * (n - 1) + 30;
+    const x = (i) => G + (i * (L - G - D)) / (nj - 1);
+    const y = (r) => 20 + H * (r - 1);
+    const finaux = Object.fromEntries(classement.map((c) => [c.participant, c.rang]));
+    const rangMax = Math.max(...classement.map((c) => c.rang));
+    const teinte = (nom) => {
+      const r = finaux[nom];
+      return r === 1 ? "or" : r === 2 ? "argent" : r === 3 ? "bronze" : (n > 3 && r === rangMax) ? "trash" : "autre";
+    };
+    const lignes = noms.slice().reverse().map((nom) => {
+      const pts = jours.map((j, i) => `${x(i).toFixed(1)},${y(j.rang[nom]).toFixed(1)}`).join(" ");
+      const t = teinte(nom);
+      const dernier = jours[nj - 1];
+      return `<g class="courbe courbe--${t}"><polyline points="${pts}"/>
+        ${jours.map((j, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(j.rang[nom]).toFixed(1)}" r="3.5"><title>${esc(nom)} · ${esc(dateCourte(j.date))} : ${j.rang[nom]}e (${j.cumul[nom]} pts)</title></circle>`).join("")}
+        <text x="${(x(nj - 1) + 10).toFixed(1)}" y="${(y(dernier.rang[nom]) + 4).toFixed(1)}">${esc(dernier.rang[nom])}. ${esc(nom)}</text></g>`;
+    }).join("");
+    const axeX = jours.map((j, i) => `<text class="courbe__axe" x="${x(i).toFixed(1)}" y="${haut - 6}" text-anchor="middle">${esc(dateCourte(j.date))}</text>`).join("");
+    const axeY = Array.from({ length: n }, (_, k) => `<text class="courbe__axe" x="${G - 12}" y="${y(k + 1) + 4}" text-anchor="end">${k + 1}</text>`).join("");
+    return `<div class="courbe-cadre"><svg class="courbe-rangs" viewBox="0 0 ${L} ${haut}" width="${L}" height="${haut}" role="img"
+      aria-label="Rang de chaque participant à la fin de chaque journée">${axeY}${axeX}${lignes}</svg></div>`;
+  }
+  function chiffresTournoi(d) {
+    const b = d.bilan;
+    if (!b) return "";
+    const pts = (n) => `${n} pt${Math.abs(n) > 1 ? "s" : ""}`;
+    const tuile = (titre, corps, cl = "") => `<div class="tr__tuile ${cl}"><span>${titre}</span>${corps}</div>`;
+    const tuiles = [
+      tuile("Meilleure journée", `<b>${pts(b.meilleures_journees[0]?.points ?? 0)}</b><small>${qui(b.meilleures_journees, (m) => `${esc(m.participant)}, ${esc(dateCourte(m.date))}`)}</small>`),
+      tuile("Pire journée", `<b>${pts(b.pires_journees[0]?.points ?? 0)}</b><small>${qui(b.pires_journees, (m) => `${esc(m.participant)}, ${esc(dateCourte(m.date))}`)}</small>`, "tr__tuile--pire"),
+      tuile("Joueur le plus payant", `<b>${qui(b.meilleurs_joueurs, (j) => `${esc(j.joueur)} ${drapeau(j.pays)}`)}</b><small>${b.meilleurs_joueurs[0] ? `${pts(b.meilleurs_joueurs[0].points)} · choisi par ${esc(b.meilleurs_joueurs[0].choisi_par.join(", "))}` : ""}</small>`),
+      tuile("Meilleure équipe", `<b>${qui(b.meilleures_equipes, (e) => `${drapeau(e.code)} ${esc(e.nom)}`)}</b><small>${b.meilleures_equipes[0] ? `${pts(b.meilleures_equipes[0].points)} · ${esc(b.meilleures_equipes.map((e) => e.participant).join(", "))}` : ""}</small>`),
+    ].join("");
+    const enTete = Object.entries(b.jours_en_tete).filter(([, n]) => n > 0).sort((a, c) => c[1] - a[1])
+      .map(([nom, n]) => `${esc(nom)} <b>${n}</b>`).join(" · ");
+    const rondes = b.rondes.map((r) => `<tr><td class="num">R${r.ronde}</td>
+      <td>${qui(r.meilleur, (c) => `<b>${esc(c.joueur)}</b> ${drapeau(c.pays)} <small>${esc(c.participant)}</small>`)}<span class="tr__pts">${pts(r.meilleur[0]?.points ?? 0)}</span></td>
+      <td>${qui(r.pire, (c) => `<b>${esc(c.joueur)}</b> ${drapeau(c.pays)} <small>${esc(c.participant)}</small>`)}<span class="tr__pts">${pts(r.pire[0]?.points ?? 0)}</span></td></tr>`).join("");
+    return `
+      <h3><span class="pdj__ic" aria-hidden="true">#</span>Les chiffres du tournoi</h3>
+      <div class="tr__tuiles">${tuiles}</div>
+      <h4 class="tr__sous">Le rang de chacun, journée par journée</h4>
+      ${courbeRangs(b, d.classement)}
+      ${enTete ? `<p class="tr__entete">Journées en tête : ${enTete}</p>` : ""}
+      <h4 class="tr__sous">Le meilleur et le pire choix de chaque ronde</h4>
+      <div class="table-cadre"><table class="tr__rondes"><thead><tr><th class="num">Ronde</th><th>Meilleur choix</th><th>Pire choix</th></tr></thead>
+        <tbody>${rondes}</tbody></table></div>
+      ${b.incomplet ? '<p class="tr__note">Certains buts manquent dans les sommaires : les points par journée sont approximatifs.</p>' : ""}`;
+  }
+  function rendreTR() {
+    const boite = $("#tournament-report");
+    if (!boite) return;
+    const t = etat.tr, d = etat.donnees;
+    if (!t || !d) { boite.hidden = true; return; }
+    const daily = (etat.point || []).length ? `<p class="pdj__archives"><button type="button" id="relire-daily">${etat.voirDaily ? "Cacher les Daily reports" : "Relire les Daily reports du tournoi"}</button></p>` : "";
+    boite.innerHTML = `
+      <summary>
+        <span class="pdj__surtitre">Tournament report <small>${esc(t.date ? dateLongue(t.date) : "")}</small></span>
+        <span class="pdj__titre">${esc(t.titre)}</span>
+        ${t.chapeau ? `<span class="pdj__chapeau">${enrichir(t.chapeau)}</span>` : ""}
+        <span class="pdj__lire">Lire le Tournament report</span>
+      </summary>
+      <div class="pdj__corps">${corpsRapport(t, chiffresTournoi(d))}${daily}</div>`;
+    boite.hidden = false;
+    // Sur téléphone, la courbe défile : on la montre d'abord par la fin (le rang final et les noms)
+    const cadre = boite.querySelector(".courbe-cadre");
+    if (cadre) cadre.scrollLeft = cadre.scrollWidth;
+  }
+  document.addEventListener("click", (ev) => {
+    if (!ev.target.closest?.("#relire-daily")) return;
+    etat.voirDaily = !etat.voirDaily;
+    rendreTR();
+    rendrePoint();
+    if (etat.voirDaily) { $("#point-du-jour").open = true; $("#point-du-jour").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+
+  // ─── IDEE-037 : podium final, en haut du Classement, une fois la finale jouée ───
+  function rendrePodium(d) {
+    const boite = $("#podium-final");
+    if (!boite) return;
+    const finale = (d.horaire || []).some((m) => m.ronde === "finale" && m.joue);
+    if (!finale || !d.classement.length) { boite.hidden = true; return; }
+    const parRang = (r) => d.classement.filter((c) => c.rang === r);
+    const rangMax = Math.max(...d.classement.map((c) => c.rang));
+    const fiche = (c) => {
+      const e = c.equipe;
+      const res = e && STATUTS[e.statut] && e.statut !== "elimine" ? ` <span class="badge badge--${esc(e.statut)}">${STATUTS[e.statut]}</span>` : "";
+      return `<div class="pf__qui">
+        <span class="pf__nom">${esc(c.participant)}</span>
+        <span class="pf__pts">${c.points}<small> pts</small></span>
+        ${e ? `<span class="pf__detail">${drapeau(e.code)} <span>${esc(e.nom)}</span>${res}</span>` : ""}
+        ${c.meilleur.points > 0 ? `<span class="pf__detail">★ ${esc(c.meilleur.joueur)} ${drapeau(c.meilleur.pays)} <span>· ${c.meilleur.points} pts</span></span>` : ""}
+        ${c.departage ? `<span class="pf__dep">départagé au bris d'égalité</span>` : ""}
+      </div>`;
+    };
+    const marche = (rang, k) => {
+      const qui = parRang(rang);
+      if (!qui.length) return `<div class="pf__marche pf__marche--${k} pf__marche--vide"></div>`;
+      return `<div class="pf__marche pf__marche--${k}">
+        ${icone(k, "ic-hof--podium")}
+        ${qui.length > 1 ? '<span class="pf__partage">Partagée</span>' : ""}
+        ${qui.map(fiche).join("")}
+        <span class="pf__socle">${rang}</span>
+      </div>`;
+    };
+    const derniers = d.classement.length > 3 && rangMax > 3 ? parRang(rangMax) : [];
+    const trash = derniers.length ? `
+      <aside class="pf__trash">
+        ${icone("trash", "ic-hof--podium")}
+        <span class="pf__etiquette">Trash Bowl${derniers.length > 1 ? " · partagé" : ""}</span>
+        ${derniers.map(fiche).join("")}
+      </aside>` : "";
+    const champion = parRang(1).map((c) => esc(c.participant)).join(" et ");
+    boite.innerHTML = `
+      <header class="pf__entete">
+        <span class="pf__surtitre">Classement final</span>
+        <span class="pf__titre">${parRang(1).length > 1 ? "Champions" : "Champion"} du pool : ${champion}</span>
+      </header>
+      <div class="pf__scene">
+        <div class="pf__podium">${marche(2, "argent")}${marche(1, "or")}${marche(3, "bronze")}</div>
+        ${trash}
+      </div>
+      <p class="pf__suite">Le reste du classement suit ci-dessous.</p>`;
     boite.hidden = false;
   }
   document.addEventListener("click", (ev) => {
@@ -149,6 +303,8 @@
     rendreTuiles(d);
     rendreTicker(d);
     rendreAvertissements(d);
+    rendrePodium(d);
+    rendreTR();
     rendreClassement();
     rendreEquipes(d);
     rendreJoueurs(d);

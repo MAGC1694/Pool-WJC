@@ -1198,6 +1198,118 @@ def horaire(cfg: dict, matchs: list[Match], repeches: set[str] | None = None) ->
 
 
 # ════════════════════════════════════════════════════════════════════════════
+# 10b. BILAN DU TOURNOI (IDEE-038) — chiffres du Tournament report, calculés après la finale
+# ════════════════════════════════════════════════════════════════════════════
+
+def _cle_nom(nom: str, pays: str | None) -> str:
+    return " ".join(sorted(normaliser(nom).split())) + f"|{pays}"
+
+
+def bilan_tournoi(cfg: dict, classement: list[dict], matchs: list[Match], joueurs_repeches: list[dict],
+                  avert: list) -> dict | None:
+    """Points de chaque participant jour par jour, rangs, meilleure et pire journée, meilleur et pire choix
+    de chaque ronde. Reconstruit à partir des matchs (points d'équipe) et de buts.csv (buts et passes),
+    puis vérifié contre le total du classement : un écart est signalé et marque le bilan « incomplet »."""
+    if not any(m.joue and m.ronde == "finale" for m in matchs):
+        return None
+    bareme = cfg["points"]
+    sommaires = lire_buts(cfg)
+    joueur_jour: dict[tuple[str, str], int] = {}   # (clé joueur, jour) -> points
+    equipe_jour: dict[tuple[str, str], int] = {}   # (code équipe, jour) -> points
+    jours: set[str] = set()
+    for m in matchs:
+        if not m.joue or not m.debut:
+            continue
+        jour = m.debut[:10]
+        jours.add(jour)
+        prol = m.decision != "REG"
+        for code, k in ((m.gagnant, "OTW" if prol else "W"), (m.perdant, "OTL" if prol else "L")):
+            equipe_jour[(code, jour)] = equipe_jour.get((code, jour), 0) + bareme[k]
+        buts = sommaires.get((m.cle_serie(), m.debut[:10]))
+        if buts is None and m.numero == 1:
+            buts = sommaires.get((m.cle_serie(), ""))
+        for b in buts or []:
+            for j, pts in [(b["buteur"], bareme["but"])] + [(a, bareme["passe"]) for a in b["passes"]]:
+                if j:
+                    k = (_cle_nom(j["nom"], j["pays"]), jour)
+                    joueur_jour[k] = joueur_jour.get(k, 0) + pts
+    jours_tries = sorted(jours)
+
+    def compte(seg: dict, jour: str) -> bool:
+        return (not seg.get("debut") or jour >= seg["debut"]) and (not seg.get("fin") or jour < seg["fin"])
+
+    par_participant: dict[str, list[int]] = {}
+    choix_points: dict[str, list[dict]] = {}
+    incomplet = []
+    for c in classement:
+        quotidien = []
+        for jour in jours_tries:
+            pts = equipe_jour.get(((c["equipe"] or {}).get("code"), jour), 0)
+            for l in c["choix"]:
+                for seg in l["historique"] + [l]:
+                    if compte(seg, jour):
+                        pts += joueur_jour.get((_cle_nom(seg["joueur"], seg["pays"]), jour), 0)
+            quotidien.append(pts)
+        par_participant[c["participant"]] = quotidien
+        if sum(quotidien) != c["points"]:
+            incomplet.append(f"{c['participant']} ({sum(quotidien)} contre {c['points']})")
+        choix_points[c["participant"]] = c["choix"]
+    if incomplet:
+        avert.append("Bilan du tournoi : les buts de buts.csv ne donnent pas les totaux du classement pour "
+                     + ", ".join(incomplet) + " — vérifier buts.csv avant le Tournament report")
+
+    def rangs(points: dict[str, int]) -> dict[str, int]:
+        ordre = sorted(points.items(), key=lambda kv: -kv[1])
+        res, prec = {}, None
+        for i, (nom, pts) in enumerate(ordre):
+            res[nom] = res[prec] if prec is not None and points[prec] == pts else i + 1
+            prec = nom
+        return res
+
+    serie, cumul = [], {n: 0 for n in par_participant}
+    for i, jour in enumerate(jours_tries):
+        for n, q in par_participant.items():
+            cumul[n] += q[i]
+        r = rangs(cumul)
+        if i == len(jours_tries) - 1:   # dernier jour : rang final, bris d'égalité compris
+            r = {c["participant"]: c["rang"] for c in classement}
+        serie.append({"date": jour, "points": {n: q[i] for n, q in par_participant.items()},
+                      "cumul": dict(cumul), "rang": r})
+
+    def extremes(items: list[dict], cle: str) -> tuple[list[dict], list[dict]]:
+        if not items:
+            return [], []
+        hi, lo = max(x[cle] for x in items), min(x[cle] for x in items)
+        return [x for x in items if x[cle] == hi], [x for x in items if x[cle] == lo]
+
+    journees = [{"participant": n, "date": jour, "points": par_participant[n][i]}
+                for i, jour in enumerate(jours_tries) for n in par_participant]
+    meilleures, pires = extremes(journees, "points")
+    rondes = []
+    nb_rondes = max((len(c["choix"]) for c in classement), default=0)
+    for r in range(nb_rondes):
+        items = [{"participant": n, "joueur": ch[r]["joueur"], "pays": ch[r]["pays"], "points": ch[r]["points"]}
+                 for n, ch in choix_points.items() if len(ch) > r]
+        hi, lo = extremes(items, "points")
+        rondes.append({"ronde": r + 1, "meilleur": hi, "pire": lo})
+    equipes = [{"participant": c["participant"], "code": c["equipe"]["code"], "nom": c["equipe"]["nom"],
+                "points": c["pts_equipe"], "statut": c["equipe"]["statut"]} for c in classement if c["equipe"]]
+    meilleure_eq, pire_eq = extremes(equipes, "points")
+    top = joueurs_repeches[0]["points"] if joueurs_repeches else 0
+    en_tete = {n: sum(1 for j in serie if j["rang"][n] == 1) for n in par_participant}
+    return {
+        "jours": serie,
+        "meilleures_journees": meilleures, "pires_journees": pires,
+        "rondes": rondes,
+        "meilleurs_joueurs": [{k: j[k] for k in ("joueur", "pays", "buts", "passes", "points", "choisi_par")}
+                              for j in joueurs_repeches if j["points"] == top and top > 0],
+        "meilleures_equipes": meilleure_eq, "pires_equipes": pire_eq,
+        "jours_en_tete": en_tete,
+        "incomplet": bool(incomplet),
+    }
+
+
+# ════════════════════════════════════════════════════════════════════════════
 # 11. HALL OF FAME (IDEE-006)
 # ════════════════════════════════════════════════════════════════════════════
 
@@ -1425,6 +1537,9 @@ def main(argv: list[str] | None = None) -> int:
     resultat = calculer(cfg, participants, index, matchs, historique, avert)
     repeches = {" ".join(sorted(normaliser(j["joueur"]).split())) + f"|{j['pays']}" for j in resultat["joueurs_repeches"]}
     resultat["horaire"] = horaire(cfg, matchs, repeches)
+    bilan = bilan_tournoi(cfg, resultat["classement"], matchs, resultat["joueurs_repeches"], avert)
+    if bilan:
+        resultat["bilan"] = bilan
     hof = palmares(cfg, resultat["classement"], matchs, statuts_equipes(matchs, cfg), avert)
     if hof:
         resultat["hof"] = hof
