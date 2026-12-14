@@ -1,11 +1,11 @@
 {
- "version": "1.10.5",
+ "version": "1.11.0",
  "tournoi": {
   "nom": "TEST — Mondial junior Division I A (Budapest)",
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-14T14:24:45+00:00",
+ "mis_a_jour": "2026-12-14T14:36:18+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -18,7 +18,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-14T15:24:45.037504+01:00"
+   "donnees_du": "2026-12-14T15:36:18.013012+01:00"
   }
  },
  "bareme": {
@@ -2795,6 +2795,246 @@
    ]
   }
  ],
+ "bilan": {
+  "jours": [
+   {
+    "date": "2026-12-06",
+    "points": {
+     "Testeur Alpha": 4,
+     "Testeur Charlie": 2,
+     "Testeur Bravo": 4,
+     "Testeur Delta": 1
+    },
+    "cumul": {
+     "Testeur Alpha": 4,
+     "Testeur Charlie": 2,
+     "Testeur Bravo": 4,
+     "Testeur Delta": 1
+    },
+    "rang": {
+     "Testeur Alpha": 1,
+     "Testeur Bravo": 1,
+     "Testeur Charlie": 3,
+     "Testeur Delta": 4
+    }
+   },
+   {
+    "date": "2026-12-07",
+    "points": {
+     "Testeur Alpha": 7,
+     "Testeur Charlie": 5,
+     "Testeur Bravo": 5,
+     "Testeur Delta": 4
+    },
+    "cumul": {
+     "Testeur Alpha": 11,
+     "Testeur Charlie": 7,
+     "Testeur Bravo": 9,
+     "Testeur Delta": 5
+    },
+    "rang": {
+     "Testeur Alpha": 1,
+     "Testeur Bravo": 2,
+     "Testeur Charlie": 3,
+     "Testeur Delta": 4
+    }
+   },
+   {
+    "date": "2026-12-09",
+    "points": {
+     "Testeur Alpha": 7,
+     "Testeur Charlie": 4,
+     "Testeur Bravo": 4,
+     "Testeur Delta": 5
+    },
+    "cumul": {
+     "Testeur Alpha": 18,
+     "Testeur Charlie": 11,
+     "Testeur Bravo": 13,
+     "Testeur Delta": 10
+    },
+    "rang": {
+     "Testeur Alpha": 1,
+     "Testeur Bravo": 2,
+     "Testeur Charlie": 3,
+     "Testeur Delta": 4
+    }
+   },
+   {
+    "date": "2026-12-11",
+    "points": {
+     "Testeur Alpha": 7,
+     "Testeur Charlie": 6,
+     "Testeur Bravo": 6,
+     "Testeur Delta": 5
+    },
+    "cumul": {
+     "Testeur Alpha": 25,
+     "Testeur Charlie": 17,
+     "Testeur Bravo": 19,
+     "Testeur Delta": 15
+    },
+    "rang": {
+     "Testeur Alpha": 1,
+     "Testeur Bravo": 2,
+     "Testeur Charlie": 3,
+     "Testeur Delta": 4
+    }
+   },
+   {
+    "date": "2026-12-12",
+    "points": {
+     "Testeur Alpha": 5,
+     "Testeur Charlie": 4,
+     "Testeur Bravo": 1,
+     "Testeur Delta": 5
+    },
+    "cumul": {
+     "Testeur Alpha": 30,
+     "Testeur Charlie": 21,
+     "Testeur Bravo": 20,
+     "Testeur Delta": 20
+    },
+    "rang": {
+     "Testeur Alpha": 1,
+     "Testeur Charlie": 2,
+     "Testeur Bravo": 3,
+     "Testeur Delta": 4
+    }
+   }
+  ],
+  "meilleures_journees": [
+   {
+    "participant": "Testeur Alpha",
+    "date": "2026-12-07",
+    "points": 7
+   },
+   {
+    "participant": "Testeur Alpha",
+    "date": "2026-12-09",
+    "points": 7
+   },
+   {
+    "participant": "Testeur Alpha",
+    "date": "2026-12-11",
+    "points": 7
+   }
+  ],
+  "pires_journees": [
+   {
+    "participant": "Testeur Delta",
+    "date": "2026-12-06",
+    "points": 1
+   },
+   {
+    "participant": "Testeur Bravo",
+    "date": "2026-12-12",
+    "points": 1
+   }
+  ],
+  "rondes": [
+   {
+    "ronde": 1,
+    "meilleur": [
+     {
+      "participant": "Testeur Bravo",
+      "joueur": "Mads Kongsbak Klyvø",
+      "pays": "DEN",
+      "points": 7
+     }
+    ],
+    "pire": [
+     {
+      "participant": "Testeur Alpha",
+      "joueur": "Alisher Sarkenov",
+      "pays": "KAZ",
+      "points": 4
+     }
+    ]
+   },
+   {
+    "ronde": 2,
+    "meilleur": [
+     {
+      "participant": "Testeur Alpha",
+      "joueur": "David Waschnig",
+      "pays": "AUT",
+      "points": 6
+     },
+     {
+      "participant": "Testeur Delta",
+      "joueur": "Linus Rörth",
+      "pays": "DEN",
+      "points": 6
+     }
+    ],
+    "pire": [
+     {
+      "participant": "Testeur Bravo",
+      "joueur": "Leon Kolarik",
+      "pays": "AUT",
+      "points": 3
+     }
+    ]
+   },
+   {
+    "ronde": 3,
+    "meilleur": [
+     {
+      "participant": "Testeur Alpha",
+      "joueur": "Domán Szongoth",
+      "pays": "HUN",
+      "points": 5
+     }
+    ],
+    "pire": [
+     {
+      "participant": "Testeur Delta",
+      "joueur": "Kamill Drexler",
+      "pays": "HUN",
+      "points": 0
+     }
+    ]
+   }
+  ],
+  "meilleurs_joueurs": [
+   {
+    "joueur": "Mads Kongsbak Klyvø",
+    "pays": "DEN",
+    "buts": 6,
+    "passes": 1,
+    "points": 7,
+    "choisi_par": [
+     "Testeur Bravo"
+    ]
+   }
+  ],
+  "meilleures_equipes": [
+   {
+    "participant": "Testeur Alpha",
+    "code": "DEN",
+    "nom": "Danemark",
+    "points": 15,
+    "statut": "or"
+   }
+  ],
+  "pires_equipes": [
+   {
+    "participant": "Testeur Delta",
+    "code": "HUN",
+    "nom": "Hongrie",
+    "points": 8,
+    "statut": "bronze"
+   }
+  ],
+  "jours_en_tete": {
+   "Testeur Alpha": 5,
+   "Testeur Charlie": 0,
+   "Testeur Bravo": 1,
+   "Testeur Delta": 0
+  },
+  "incomplet": false
+ },
  "hof": {
   "editions": [
    {
