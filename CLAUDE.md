@@ -83,8 +83,11 @@ Quand je dis « Revue roadmap » :
   l'IIHF bloquent les serveurs de GitHub (403 / 429) : stats des joueurs tirées des feuilles de match
   (plan A, décidé le 2026-12-06), dans data/…/manuel/stats_joueurs.csv (session « Feuilles de match »).
   Option automatique explorée jusqu'au bilan du 13 déc. (IDEE-003).
-- Données de l'administrateur pendant le tournoi : une seule feuille Google (IDEE-001), sans GitHub,
-  pour les blessés, les remplacements et les corrections de résultats (pas les stats).
+- Données de l'administrateur pendant le tournoi (décision du 14 déc. 2026, IDEE-001 abandonnée pour 2027) :
+  blessés, remplacements et corrections de résultats passent par une conversation avec Claude (sessions
+  « Blessé », « Remplacement », ou « Correction : … »), qui vérifie les noms avant de publier dans
+  config/remplacements.json ou data/manuel/resultats.csv. Repli si Claude est indisponible : fiche
+  « Dépannage – Pool Mondial junior » → https://claude.ai/artifact/F82vGSbCWmjeCS6xY4PjtV
 - Site : site/ (index.html, style.css, app.js) publié par .github/workflows/mise-a-jour.yml toutes les
   heures pendant le tournoi ; ?admin dans l'adresse affiche les avertissements.
 
@@ -156,5 +159,8 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
 - « On travaille sur IDEE-00X » → branche, aperçu, attendre « OK », publier (section 6).
 - « Bogue : … » → fiche de type correction, puis même chemin qu'une idée (aperçu, « OK »).
 - « Blessé : Prénom Nom (PAYS) » ou « Remplacement : A → B pour <participant> à partir du <date> » →
-  mise à jour de config/remplacements.json (données : publication directe, puis confirmation).
+  vérifier que le joueur existe dans stats_joueurs.csv ou parmi les choix, et le nom exact du participant,
+  puis mise à jour de config/remplacements.json (données : publication directe, puis confirmation).
+- « Correction : <match> <score> (REG/OT/SO) » → ligne dans data/manuel/resultats.csv (ronde,equipe1,equipe2,
+  buts1,buts2,decision ; ordre des équipes comme dans l'horaire), publication directe, puis confirmation.
 - « Rédige l'annonce » → section 2. « Revue roadmap » → section 4.
