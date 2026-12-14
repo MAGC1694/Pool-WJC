@@ -1,11 +1,11 @@
 {
- "version": "1.10.4",
+ "version": "1.10.5",
  "tournoi": {
   "nom": "Championnat mondial junior 2027 — Edmonton / Red Deer",
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-14T01:23:57+00:00",
+ "mis_a_jour": "2026-12-14T14:24:44+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -17,7 +17,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-13T19:23:57.083193-06:00"
+   "donnees_du": "2026-12-14T08:24:44.421941-06:00"
   }
  },
  "bareme": {
@@ -3139,7 +3139,5 @@
    }
   ]
  },
- "avertissements": [
-  "Statistiques des joueurs : source indisponible, données du cache utilisées (https://www.eliteprospects.com/league/wjc-20/stats/2026-2027 : 403 Client Error: Forbidden for url: https://www.eliteprospects.com/league/wjc-20/stats/2026-2027)"
- ]
+ "avertissements": []
 }

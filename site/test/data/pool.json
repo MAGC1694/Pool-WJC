@@ -1,11 +1,11 @@
 {
- "version": "1.10.4",
+ "version": "1.10.5",
  "tournoi": {
   "nom": "TEST — Mondial junior Division I A (Budapest)",
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-14T01:23:58+00:00",
+ "mis_a_jour": "2026-12-14T14:24:45+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -18,7 +18,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-14T02:23:58.078973+01:00"
+   "donnees_du": "2026-12-14T15:24:45.037504+01:00"
   }
  },
  "bareme": {
@@ -3652,7 +3652,5 @@
    }
   ]
  },
- "avertissements": [
-  "Statistiques des joueurs : source indisponible, données du cache utilisées (https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027 : 403 Client Error: Forbidden for url: https://www.eliteprospects.com/league/wjc-20-d1a/stats/2026-2027)"
- ]
+ "avertissements": []
 }
