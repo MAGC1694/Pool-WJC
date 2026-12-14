@@ -601,10 +601,10 @@ h1 { letter-spacing: .005em; }
 }
 
 /* ─── IDEE-032 : bandeau « Installer l'application » ─── */
-.installer { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: 16px;
-  width: min(460px, calc(100% - 20px)); display: flex; align-items: center; gap: 12px;
-  padding: 10px 10px 10px 12px; border-radius: 14px; background: #15191f; border: 1px solid #2a313b;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .55); animation: installer-entree .35s ease-out; }
+/* IDEE-042 : carte dans la page (en haut du Classement), plus un bandeau flottant */
+.installer { display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  padding: 10px 10px 10px 12px; border-radius: var(--rayon); background: #15191f; border: 1px solid #2a313b;
+  border-left: 4px solid var(--rouge); animation: installer-entree .35s ease-out; }
 .installer[hidden] { display: none; }
 .installer img { border-radius: 10px; flex: none; }
 .installer__texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: .86rem; line-height: 1.3; }
@@ -617,8 +617,7 @@ h1 { letter-spacing: .005em; }
 .installer__go:hover { background: var(--rouge-vif); }
 .installer__x { flex: none; align-self: flex-start; border: 0; background: none; color: #8d8782; font-size: 1.3rem;
   line-height: 1; padding: 2px 4px; cursor: pointer; }
-@keyframes installer-entree { from { opacity: 0; transform: translate(-50%, 12px); } }
-@media (max-width: 760px) { .installer { bottom: calc(72px + env(safe-area-inset-bottom)); } }
+@keyframes installer-entree { from { opacity: 0; transform: translateY(-6px); } }
 /* IDEE-034 : lien vers le guide illustré dans le bandeau */
 .installer__guide { color: #ff8a8a; white-space: nowrap; font-weight: 600; }
 .installer--large { flex-wrap: wrap; }
