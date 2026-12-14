@@ -743,6 +743,55 @@ def feuilles_manquantes(cfg: dict, matchs: list[Match]) -> list[str]:
     return manquants
 
 
+def buts_du_match(sommaires: dict, m: Match) -> list[dict] | None:
+    """Buts de buts.csv pour un match (IDEE-012, IDEE-036) : par date, sinon lignes sans date pour le 1er de la série."""
+    buts = sommaires.get((m.cle_serie(), (m.debut or "")[:10]))
+    if buts is None and m.numero == 1:
+        buts = sommaires.get((m.cle_serie(), ""))
+    return buts
+
+
+def controler_stats(cfg: dict, matchs: list[Match]) -> list[str]:
+    """IDEE-041 : contrôle croisé des données saisies depuis les feuilles de match.
+    1) Chaque match joué dont la feuille est traitée a dans buts.csv autant de buts que son score, pour chaque équipe.
+    2) Les buts et passes de chaque joueur dans stats_joueurs.csv égalent ceux de buts.csv.
+    Renvoie un avertissement par écart (affiché en mode ?admin). Les matchs joués (mj) ne se contrôlent pas ainsi."""
+    if "dossier_manuel" not in cfg:
+        return []
+    sommaires = lire_buts(cfg)
+    if not sommaires:
+        return []
+    manquants = set(feuilles_manquantes(cfg, matchs))
+    avert = []
+    totaux: dict[str, list] = {}
+    for m in sorted((m for m in matchs if m.joue), key=lambda m: m.debut or ""):
+        buts = buts_du_match(sommaires, m)
+        nom = f"{m.equipe1}-{m.equipe2}" + (f" ({m.debut[:10]})" if m.debut else "")
+        if buts is None:
+            if f"{m.equipe1}-{m.equipe2}" not in manquants:
+                avert.append(f"Contrôle des stats : {nom} a sa feuille de match traitée mais aucun but dans buts.csv")
+            continue
+        n1 = sum(1 for b in buts if b["equipe"] == m.equipe1)
+        n2 = sum(1 for b in buts if b["equipe"] == m.equipe2)
+        if (n1, n2) != (m.buts1, m.buts2):
+            avert.append(f"Contrôle des stats : {nom} — score {m.buts1}-{m.buts2}, mais buts.csv en compte {n1}-{n2}")
+        for b in buts:
+            for j, i in [(b["buteur"], 0)] + [(a, 1) for a in b["passes"]]:
+                if j:
+                    k = cle_joueur(j["nom"], j["pays"])
+                    t = totaux.setdefault(k, [f"{j['nom']} ({j['pays']})", 0, 0])
+                    t[1 + i] += 1
+    stats = {cle_joueur(j.nom, j.pays): j for j in lire_stats_manuelles(cfg)}
+    for k in sorted(set(totaux) | set(stats)):
+        nom, b, a = totaux.get(k, [None, 0, 0])
+        s = stats.get(k)
+        sb, sa = (s.buts, s.passes) if s else (0, 0)
+        if (sb, sa) != (b, a):
+            nom = nom or f"{s.nom} ({s.pays})"
+            avert.append(f"Contrôle des stats : {nom} — stats_joueurs.csv {sb} B {sa} A, sommaire des buts {b} B {a} A")
+    return avert
+
+
 def obtenir_matchs(cfg: dict, session, hors_ligne: bool, etat: dict, avert: list) -> list[Match]:
     matchs = []
     if not hors_ligne:
@@ -1529,6 +1578,8 @@ def main(argv: list[str] | None = None) -> int:
         manquants = feuilles_manquantes(cfg, matchs)
         etat["joueurs"].update(statut="attente" if manquants else "ok", source="Feuilles de match",
                                manquantes=len(manquants), matchs_manquants=manquants)
+
+    avert += controler_stats(cfg, matchs)   # IDEE-041
 
     historique = Historique(cfg)
     if index and maintenant(cfg).date() >= date.fromisoformat(cfg["tournoi"]["date_debut"]):
