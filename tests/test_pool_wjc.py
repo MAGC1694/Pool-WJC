@@ -531,3 +531,27 @@ def test_tournament_report_format():
             assert s["titre"] and s["texte"]
             for p in s["texte"]:
                 assert "<" not in p and "](" not in p   # **gras** seulement
+
+
+def test_controle_stats(tmp_path):
+    """IDEE-041 : buts du sommaire = score ; stats_joueurs.csv = sommaire ; feuille traitée sans buts signalée."""
+    m = tmp_path / "manuel"
+    m.mkdir()
+    (m / "buts.csv").write_text(
+        "ronde,equipe1,equipe2,temps,equipe,type,buteur,passe1,passe2\n"
+        "preliminaire,UKR,AUT,09:36,AUT,EQ,Paul Sintschnig (AUT),Leon Kolarik (AUT),\n"
+        "preliminaire,UKR,AUT,33:31,UKR,PP1,Arsenii Voroteliak (UKR),,\n", encoding="utf-8")
+    (m / "stats_joueurs.csv").write_text(
+        "joueur,buts,passes,mj\nPaul Sintschnig (AUT),1,0,1\nLeon Kolarik (AUT),0,2,1\n"
+        "Arsenii Voroteliak (UKR),1,0,1\n", encoding="utf-8")
+    (m / "feuilles_traitees.csv").write_text(
+        "match,date,score,fichier,traite_le\nMatch 1 UKR-AUT,x,x,x,x\nMatch 2 HUN-DEN,x,x,x,x\n", encoding="utf-8")
+    cfg = {"dossier_manuel": "manuel", "_racine": tmp_path}
+    matchs = [P.Match("preliminaire", "UKR", "AUT", 2, 1, debut="2026-12-06T12:30"),
+              P.Match("preliminaire", "HUN", "DEN", 1, 4, debut="2026-12-06T16:00"),
+              P.Match("preliminaire", "SLO", "KAZ", 5, 7, debut="2026-12-06T19:30")]   # feuille pas traitée : rien
+    av = P.controler_stats(cfg, matchs)
+    assert len(av) == 3, av
+    assert "UKR-AUT (2026-12-06) — score 2-1, mais buts.csv en compte 1-1" in av[0]
+    assert "HUN-DEN" in av[1] and "aucun but" in av[1]
+    assert "Leon Kolarik (AUT) — stats_joueurs.csv 0 B 2 A, sommaire des buts 0 B 1 A" in av[2]
