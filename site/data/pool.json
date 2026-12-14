@@ -5,7 +5,7 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-14T20:43:17+00:00",
+ "mis_a_jour": "2026-12-14T20:44:00+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -17,7 +17,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-14T14:43:17.097046-06:00"
+   "donnees_du": "2026-12-14T14:44:00.558440-06:00"
   }
  },
  "bareme": {
@@ -30,259 +30,7 @@
  },
  "classement": [
   {
-   "participant": "Chloé Fortin",
-   "points": 0,
-   "pts_joueurs": 0,
-   "buts": 0,
-   "passes": 0,
-   "pts_equipe": 0,
-   "meilleur": {
-    "joueur": "Mathis Laine",
-    "pays": "FIN",
-    "points": 0
-   },
-   "actifs": 7,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Mathis Laine",
-     "pays": "FIN",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "Jakob Kowalski",
-     "pays": "USA",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Mathis Weiß",
-     "pays": "GER",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 4,
-     "joueur": "Cole Dvořák",
-     "pays": "CZE",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 5,
-     "joueur": "Nils Holm",
-     "pays": "SWE",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 6,
-     "joueur": "Oliver Kučera",
-     "pays": "CZE",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "SVK",
-    "nom": "Slovaquie",
-    "mj": 0,
-    "W": 0,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 0,
-    "points": 0,
-    "statut": "actif"
-   },
-   "rang": 1,
-   "egalite": true,
-   "departage": null
-  },
-  {
-   "participant": "Étienne Roy",
-   "points": 0,
-   "pts_joueurs": 0,
-   "buts": 0,
-   "passes": 0,
-   "pts_equipe": 0,
-   "meilleur": {
-    "joueur": "Tomas Heiskanen",
-    "pays": "FIN",
-    "points": 0
-   },
-   "actifs": 7,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Tomas Heiskanen",
-     "pays": "FIN",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 2,
-     "joueur": "Tomas Sullivan",
-     "pays": "USA",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Aleksi Lund",
-     "pays": "USA",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 4,
-     "joueur": "Aleksi Becker",
-     "pays": "GER",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 5,
-     "joueur": "Elias Johansen",
-     "pays": "NOR",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 6,
-     "joueur": "Mathis Baláž",
-     "pays": "SVK",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "FIN",
-    "nom": "Finlande",
-    "mj": 0,
-    "W": 0,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 0,
-    "points": 0,
-    "statut": "actif"
-   },
-   "rang": 1,
-   "egalite": true,
-   "departage": null
-  },
-  {
-   "participant": "Isabelle Côté",
+   "participant": "Alex Charbonneau",
    "points": 0,
    "pts_joueurs": 0,
    "buts": 0,
@@ -408,23 +156,23 @@
    "departage": null
   },
   {
-   "participant": "Julie Tremblay",
+   "participant": "Alex Gagnon",
    "points": 0,
    "pts_joueurs": 0,
    "buts": 0,
    "passes": 0,
    "pts_equipe": 0,
    "meilleur": {
-    "joueur": "Tomas Heiskanen",
-    "pays": "FIN",
+    "joueur": "Jonas Hayes",
+    "pays": "USA",
     "points": 0
    },
    "actifs": 7,
    "choix": [
     {
      "ronde": 1,
-     "joueur": "Tomas Heiskanen",
-     "pays": "FIN",
+     "joueur": "Jonas Hayes",
+     "pays": "USA",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -439,7 +187,7 @@
     },
     {
      "ronde": 2,
-     "joueur": "Kaspars Doyle",
+     "joueur": "Emil Walker",
      "pays": "USA",
      "debut": null,
      "fin": null,
@@ -455,8 +203,8 @@
     },
     {
      "ronde": 3,
-     "joueur": "Jakob Ahola",
-     "pays": "FIN",
+     "joueur": "Mathis Weiß",
+     "pays": "GER",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -471,8 +219,8 @@
     },
     {
      "ronde": 4,
-     "joueur": "Kaspars Mäkinen",
-     "pays": "FIN",
+     "joueur": "Kaspars Krämer",
+     "pays": "GER",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -487,8 +235,8 @@
     },
     {
      "ronde": 5,
-     "joueur": "Kaspars Bouchard",
-     "pays": "CAN",
+     "joueur": "Nils Holm",
+     "pays": "SWE",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -503,8 +251,8 @@
     },
     {
      "ronde": 6,
-     "joueur": "Oliver Kučera",
-     "pays": "CZE",
+     "joueur": "Elias Müller",
+     "pays": "GER",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -534,7 +282,7 @@
    "departage": null
   },
   {
-   "participant": "Kevin Nguyen",
+   "participant": "Anthony Jennis",
    "points": 0,
    "pts_joueurs": 0,
    "buts": 0,
@@ -565,8 +313,8 @@
     },
     {
      "ronde": 2,
-     "joueur": "Jakob Kowalski",
-     "pays": "USA",
+     "joueur": "Jonas Søreng",
+     "pays": "NOR",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -597,8 +345,8 @@
     },
     {
      "ronde": 4,
-     "joueur": "Kaspars Kramer",
-     "pays": "GER",
+     "joueur": "Cole Moser",
+     "pays": "SUI",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -629,8 +377,134 @@
     },
     {
      "ronde": 6,
-     "joueur": "Leo Horak",
+     "joueur": "Oliver Kucera",
      "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "USA",
+    "nom": "États-Unis",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Antoine Brisson",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Leo Fraser",
+    "pays": "CAN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Leo Fraser",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Emil Walker",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Lukas Ďurica",
+     "pays": "SVK",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Aleksi Becker",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Elias Johansen",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Mathis Baláž",
+     "pays": "SVK",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -660,23 +534,23 @@
    "departage": null
   },
   {
-   "participant": "Marc-André Gagnon",
+   "participant": "Charles-Oli D.",
    "points": 0,
    "pts_joueurs": 0,
    "buts": 0,
    "passes": 0,
    "pts_equipe": 0,
    "meilleur": {
-    "joueur": "Leo Fraser",
-    "pays": "CAN",
+    "joueur": "Leo Veselý",
+    "pays": "CZE",
     "points": 0
    },
    "actifs": 7,
    "choix": [
     {
      "ronde": 1,
-     "joueur": "Leo Fraser",
-     "pays": "CAN",
+     "joueur": "Leo Veselý",
+     "pays": "CZE",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -691,8 +565,8 @@
     },
     {
      "ronde": 2,
-     "joueur": "Jonas Søreng",
-     "pays": "NOR",
+     "joueur": "Jakob Niemi",
+     "pays": "FIN",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -707,101 +581,7 @@
     },
     {
      "ronde": 3,
-     "joueur": "Felix Mercer",
-     "pays": "USA",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 4,
-     "joueur": "Cole Moser",
-     "pays": "SUI",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 5,
-     "joueur": "Oliver Bjørnstad",
-     "pays": "NOR",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 6,
-     "joueur": "Elias Müller",
-     "pays": "GER",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    }
-   ],
-   "equipe": {
-    "code": "CZE",
-    "nom": "Tchéquie",
-    "mj": 0,
-    "W": 0,
-    "OTW": 0,
-    "OTL": 0,
-    "L": 0,
-    "points": 0,
-    "statut": "actif"
-   },
-   "rang": 1,
-   "egalite": true,
-   "departage": null
-  },
-  {
-   "participant": "Maxime Pelletier",
-   "points": 0,
-   "pts_joueurs": 0,
-   "buts": 0,
-   "passes": 0,
-   "pts_equipe": 0,
-   "meilleur": {
-    "joueur": "Leo Fraser",
-    "pays": "CAN",
-    "points": 0
-   },
-   "actifs": 7,
-   "choix": [
-    {
-     "ronde": 1,
-     "joueur": "Leo Fraser",
+     "joueur": "Lukas Mackenzie",
      "pays": "CAN",
      "debut": null,
      "fin": null,
@@ -816,41 +596,9 @@
      "historique": []
     },
     {
-     "ronde": 2,
-     "joueur": "Jonas Søreng",
-     "pays": "NOR",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
-     "ronde": 3,
-     "joueur": "Felix Mercer",
-     "pays": "USA",
-     "debut": null,
-     "fin": null,
-     "buts": 0,
-     "passes": 0,
-     "points": 0,
-     "mj": 0,
-     "trouve": false,
-     "statut": "actif",
-     "blesse": false,
-     "note": "",
-     "historique": []
-    },
-    {
      "ronde": 4,
-     "joueur": "Cole Moser",
-     "pays": "SUI",
+     "joueur": "Cole Dvořák",
+     "pays": "CZE",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -865,8 +613,8 @@
     },
     {
      "ronde": 5,
-     "joueur": "Oliver Bjørnstad",
-     "pays": "NOR",
+     "joueur": "Nils Holm",
+     "pays": "SWE",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -881,8 +629,8 @@
     },
     {
      "ronde": 6,
-     "joueur": "Elias Müller",
-     "pays": "GER",
+     "joueur": "Oskar Tremblay",
+     "pays": "CAN",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -897,8 +645,8 @@
     }
    ],
    "equipe": {
-    "code": "CZE",
-    "nom": "Tchéquie",
+    "code": "USA",
+    "nom": "États-Unis",
     "mj": 0,
     "W": 0,
     "OTW": 0,
@@ -912,7 +660,7 @@
    "departage": null
   },
   {
-   "participant": "Nadia Ouellet",
+   "participant": "Charly Cazes",
    "points": 0,
    "pts_joueurs": 0,
    "buts": 0,
@@ -1038,7 +786,259 @@
    "departage": null
   },
   {
-   "participant": "Patrick Lavoie",
+   "participant": "Éli",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Tomas Heiskanen",
+    "pays": "FIN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Tomas Heiskanen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Tomas Sullivan",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Nils O'Reilly",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Kaspars Kramer",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Oliver Bjørnstad",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kučera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CZE",
+    "nom": "Tchéquie",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "F-A Levasseur",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Leo Veselý",
+    "pays": "CZE",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Leo Veselý",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Emil Walker",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Nils O'Reilly",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Kaspars Mäkinen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Jakob Brennan",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Mathis Baláž",
+     "pays": "SVK",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CZE",
+    "nom": "Tchéquie",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Fred Arsenault",
    "points": 0,
    "pts_joueurs": 0,
    "buts": 0,
@@ -1164,23 +1164,401 @@
    "departage": null
   },
   {
-   "participant": "Sophie Bergeron",
+   "participant": "Gab Carrière",
    "points": 0,
    "pts_joueurs": 0,
    "buts": 0,
    "passes": 0,
    "pts_equipe": 0,
    "meilleur": {
-    "joueur": "Jonas Hayes",
-    "pays": "USA",
+    "joueur": "Oliver Novák",
+    "pays": "CZE",
     "points": 0
    },
    "actifs": 7,
    "choix": [
     {
      "ronde": 1,
-     "joueur": "Jonas Hayes",
+     "joueur": "Oliver Novák",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Kaspars Doyle",
      "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Lukas Ďurica",
+     "pays": "SVK",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Kaspars Kramer",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Oliver Bjørnstad",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kučera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "USA",
+    "nom": "États-Unis",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Hakimo",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Mathis Laine",
+    "pays": "FIN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Mathis Laine",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Emil Walker",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Nils O'Reilly",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Kaspars Mäkinen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Kaspars Bouchard",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oskar Tremblay",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "SVK",
+    "nom": "Slovaquie",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Louis B.",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Tomas Heiskanen",
+    "pays": "FIN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Tomas Heiskanen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Kaspars Doyle",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Jakob Ahola",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Kaspars Mäkinen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Kaspars Bouchard",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kučera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "USA",
+    "nom": "États-Unis",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Marc-Antoine",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Tomas Heiskanen",
+    "pays": "FIN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Tomas Heiskanen",
+     "pays": "FIN",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -1213,6 +1591,510 @@
      "ronde": 3,
      "joueur": "Mathis Weiß",
      "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Cole Moser",
+     "pays": "SUI",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Elias Johansen",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kučera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "USA",
+    "nom": "États-Unis",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Mathieu DL",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Mathis Laine",
+    "pays": "FIN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Mathis Laine",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Jakob Kowalski",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Mathis Weiß",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Cole Dvořák",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Nils Holm",
+     "pays": "SWE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kučera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "SVK",
+    "nom": "Slovaquie",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Mike",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Leo Fraser",
+    "pays": "CAN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Leo Fraser",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Jonas Søreng",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Felix Mercer",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Cole Moser",
+     "pays": "SUI",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Oliver Bjørnstad",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Elias Müller",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CZE",
+    "nom": "Tchéquie",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Mikka Iracà",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Mathis Laine",
+    "pays": "FIN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Mathis Laine",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Emil Walker",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Lukas Mackenzie",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Kaspars Krämer",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Liam Kärkkäinen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kucera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CAN",
+    "nom": "Canada",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Noah Iracà",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Jonas Hayes",
+    "pays": "USA",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Jonas Hayes",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Jakob Niemi",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Lukas Ďurica",
+     "pays": "SVK",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -1275,8 +2157,512 @@
     }
    ],
    "equipe": {
-    "code": "USA",
-    "nom": "États-Unis",
+    "code": "FIN",
+    "nom": "Finlande",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Paul-Raph",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Tomas Heiskanen",
+    "pays": "FIN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Tomas Heiskanen",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Tomas Sullivan",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Aleksi Lund",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Aleksi Becker",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Elias Johansen",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Mathis Baláž",
+     "pays": "SVK",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "FIN",
+    "nom": "Finlande",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Ponik",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Mathis Laine",
+    "pays": "FIN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Mathis Laine",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Kaspars Doyle",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Nils O'Reilly",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Oliver Balcers",
+     "pays": "LAT",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Oliver Bjørnstad",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Oliver Kučera",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CZE",
+    "nom": "Tchéquie",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "Val Morin",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Leo Fraser",
+    "pays": "CAN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Leo Fraser",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Jakob Kowalski",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Jakob Ahola",
+     "pays": "FIN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Kaspars Kramer",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Jakob Brennan",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Leo Horak",
+     "pays": "CZE",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CAN",
+    "nom": "Canada",
+    "mj": 0,
+    "W": 0,
+    "OTW": 0,
+    "OTL": 0,
+    "L": 0,
+    "points": 0,
+    "statut": "actif"
+   },
+   "rang": 1,
+   "egalite": true,
+   "departage": null
+  },
+  {
+   "participant": "William Roy",
+   "points": 0,
+   "pts_joueurs": 0,
+   "buts": 0,
+   "passes": 0,
+   "pts_equipe": 0,
+   "meilleur": {
+    "joueur": "Leo Fraser",
+    "pays": "CAN",
+    "points": 0
+   },
+   "actifs": 7,
+   "choix": [
+    {
+     "ronde": 1,
+     "joueur": "Leo Fraser",
+     "pays": "CAN",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 2,
+     "joueur": "Jonas Søreng",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 3,
+     "joueur": "Felix Mercer",
+     "pays": "USA",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 4,
+     "joueur": "Cole Moser",
+     "pays": "SUI",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 5,
+     "joueur": "Oliver Bjørnstad",
+     "pays": "NOR",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    },
+    {
+     "ronde": 6,
+     "joueur": "Elias Müller",
+     "pays": "GER",
+     "debut": null,
+     "fin": null,
+     "buts": 0,
+     "passes": 0,
+     "points": 0,
+     "mj": 0,
+     "trouve": false,
+     "statut": "actif",
+     "blesse": false,
+     "note": "",
+     "historique": []
+    }
+   ],
+   "equipe": {
+    "code": "CZE",
+    "nom": "Tchéquie",
     "mj": 0,
     "W": 0,
     "OTW": 0,
@@ -1434,8 +2820,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Étienne Roy",
-    "Patrick Lavoie"
+    "Paul-Raph",
+    "Fred Arsenault",
+    "Antoine Brisson"
    ]
   },
   {
@@ -1449,7 +2836,7 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Étienne Roy"
+    "Paul-Raph"
    ]
   },
   {
@@ -1463,7 +2850,8 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Chloé Fortin"
+    "Mathieu DL",
+    "Charles-Oli D."
    ]
   },
   {
@@ -1477,8 +2865,10 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Marc-André Gagnon",
-    "Maxime Pelletier"
+    "William Roy",
+    "Mike",
+    "Anthony Jennis",
+    "Marc-Antoine"
    ]
   },
   {
@@ -1492,8 +2882,10 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Étienne Roy",
-    "Isabelle Côté"
+    "Paul-Raph",
+    "Alex Charbonneau",
+    "Antoine Brisson",
+    "Marc-Antoine"
    ]
   },
   {
@@ -1507,9 +2899,10 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Marc-André Gagnon",
-    "Sophie Bergeron",
-    "Maxime Pelletier"
+    "William Roy",
+    "Alex Gagnon",
+    "Mike",
+    "Noah Iracà"
    ]
   },
   {
@@ -1523,7 +2916,12 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Sophie Bergeron"
+    "Alex Gagnon",
+    "Antoine Brisson",
+    "Hakimo",
+    "Marc-Antoine",
+    "F-A Levasseur",
+    "Mikka Iracà"
    ]
   },
   {
@@ -1537,8 +2935,8 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Marc-André Gagnon",
-    "Maxime Pelletier"
+    "William Roy",
+    "Mike"
    ]
   },
   {
@@ -1552,7 +2950,7 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Nadia Ouellet"
+    "Charly Cazes"
    ]
   },
   {
@@ -1566,8 +2964,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Julie Tremblay",
-    "Kevin Nguyen"
+    "Louis B.",
+    "Val Morin",
+    "Anthony Jennis"
    ]
   },
   {
@@ -1581,7 +2980,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Kevin Nguyen"
+    "Val Morin",
+    "Anthony Jennis",
+    "F-A Levasseur"
    ]
   },
   {
@@ -1595,8 +2996,8 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Kevin Nguyen",
-    "Chloé Fortin"
+    "Val Morin",
+    "Mathieu DL"
    ]
   },
   {
@@ -1610,7 +3011,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Nadia Ouellet"
+    "Charly Cazes",
+    "Noah Iracà",
+    "Charles-Oli D."
    ]
   },
   {
@@ -1624,7 +3027,8 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Sophie Bergeron"
+    "Alex Gagnon",
+    "Noah Iracà"
    ]
   },
   {
@@ -1638,8 +3042,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Marc-André Gagnon",
-    "Maxime Pelletier"
+    "William Roy",
+    "Mike",
+    "Anthony Jennis"
    ]
   },
   {
@@ -1653,7 +3058,8 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Julie Tremblay"
+    "Louis B.",
+    "Hakimo"
    ]
   },
   {
@@ -1667,8 +3073,10 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Julie Tremblay",
-    "Patrick Lavoie"
+    "Louis B.",
+    "Fred Arsenault",
+    "Gab Carrière",
+    "Ponik"
    ]
   },
   {
@@ -1682,8 +3090,12 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Sophie Bergeron",
-    "Kevin Nguyen"
+    "Alex Gagnon",
+    "Val Morin",
+    "Noah Iracà",
+    "Gab Carrière",
+    "Éli",
+    "Mikka Iracà"
    ]
   },
   {
@@ -1697,7 +3109,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Julie Tremblay"
+    "Louis B.",
+    "Hakimo",
+    "F-A Levasseur"
    ]
   },
   {
@@ -1711,9 +3125,11 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Marc-André Gagnon",
-    "Kevin Nguyen",
-    "Maxime Pelletier"
+    "William Roy",
+    "Val Morin",
+    "Mike",
+    "Antoine Brisson",
+    "Anthony Jennis"
    ]
   },
   {
@@ -1727,7 +3143,7 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Kevin Nguyen"
+    "Val Morin"
    ]
   },
   {
@@ -1741,8 +3157,10 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Nadia Ouellet",
-    "Patrick Lavoie"
+    "Charly Cazes",
+    "Fred Arsenault",
+    "Charles-Oli D.",
+    "F-A Levasseur"
    ]
   },
   {
@@ -1756,7 +3174,8 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Patrick Lavoie"
+    "Fred Arsenault",
+    "Mikka Iracà"
    ]
   },
   {
@@ -1770,7 +3189,7 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Isabelle Côté"
+    "Alex Charbonneau"
    ]
   },
   {
@@ -1784,7 +3203,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Nadia Ouellet"
+    "Charly Cazes",
+    "Charles-Oli D.",
+    "Mikka Iracà"
    ]
   },
   {
@@ -1798,7 +3219,10 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Patrick Lavoie"
+    "Fred Arsenault",
+    "Noah Iracà",
+    "Gab Carrière",
+    "Antoine Brisson"
    ]
   },
   {
@@ -1812,7 +3236,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Étienne Roy"
+    "Paul-Raph",
+    "Antoine Brisson",
+    "F-A Levasseur"
    ]
   },
   {
@@ -1826,7 +3252,10 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Chloé Fortin"
+    "Mathieu DL",
+    "Hakimo",
+    "Mikka Iracà",
+    "Ponik"
    ]
   },
   {
@@ -1840,8 +3269,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Sophie Bergeron",
-    "Chloé Fortin"
+    "Alex Gagnon",
+    "Mathieu DL",
+    "Marc-Antoine"
    ]
   },
   {
@@ -1855,8 +3285,10 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Sophie Bergeron",
-    "Chloé Fortin"
+    "Alex Gagnon",
+    "Mathieu DL",
+    "Noah Iracà",
+    "Charles-Oli D."
    ]
   },
   {
@@ -1870,7 +3302,11 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Isabelle Côté"
+    "Alex Charbonneau",
+    "Éli",
+    "Hakimo",
+    "F-A Levasseur",
+    "Ponik"
    ]
   },
   {
@@ -1884,8 +3320,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Nadia Ouellet",
-    "Isabelle Côté"
+    "Charly Cazes",
+    "Alex Charbonneau",
+    "Ponik"
    ]
   },
   {
@@ -1899,8 +3336,11 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Marc-André Gagnon",
-    "Maxime Pelletier"
+    "William Roy",
+    "Mike",
+    "Gab Carrière",
+    "Éli",
+    "Ponik"
    ]
   },
   {
@@ -1914,10 +3354,16 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Julie Tremblay",
-    "Patrick Lavoie",
-    "Isabelle Côté",
-    "Chloé Fortin"
+    "Louis B.",
+    "Fred Arsenault",
+    "Alex Charbonneau",
+    "Mathieu DL",
+    "Gab Carrière",
+    "Éli",
+    "Anthony Jennis",
+    "Marc-Antoine",
+    "Mikka Iracà",
+    "Ponik"
    ]
   },
   {
@@ -1931,7 +3377,8 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Isabelle Côté"
+    "Alex Charbonneau",
+    "Gab Carrière"
    ]
   },
   {
@@ -1945,7 +3392,9 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Nadia Ouellet"
+    "Charly Cazes",
+    "Hakimo",
+    "Charles-Oli D."
    ]
   },
   {
@@ -1959,8 +3408,10 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Julie Tremblay",
-    "Étienne Roy"
+    "Louis B.",
+    "Paul-Raph",
+    "Éli",
+    "Marc-Antoine"
    ]
   },
   {
@@ -1974,7 +3425,8 @@
    "statut": "actif",
    "blesse": false,
    "choisi_par": [
-    "Étienne Roy"
+    "Paul-Raph",
+    "Éli"
    ]
   }
  ],
