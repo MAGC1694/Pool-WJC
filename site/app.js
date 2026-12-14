@@ -652,7 +652,7 @@
       </tr>`).join("");
     $("#hof").innerHTML = `
       <h2 class="hof__titre">Hall of Fame</h2>
-      <p class="hof__intro">Les podiums et le Trash Bowl (dernière place) de chaque édition du pool. L'édition en cours s'ajoute à la fin du tournoi.</p>
+      <p class="hof__intro">Les podiums et le Trash Bowl (dernière place) de chaque édition du pool. L'édition en cours s'y ajoute après la finale, une fois le podium validé par l'administrateur.</p>
       <div class="hof__editions">${editions}</div>
       <h2 class="hof__titre">Tableau des médailles</h2>
       <p class="hof__intro">Classé par or, puis argent, puis bronze. Chaque participant apparaît sous son nom actuel, peu importe le surnom utilisé cette année-là.</p>

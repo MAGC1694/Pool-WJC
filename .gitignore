@@ -5,4 +5,6 @@ __pycache__/
 apercu_pool.html
 data/demo/cache/
 data/demo/historique/
+# Test de Budapest : page retirée (IDEE-002), sortie locale seulement (tests, aperçus)
+data/test/sortie/
 ~$*.xlsx

@@ -35,12 +35,7 @@ jobs:
       - name: Attendre le score des matchs en attente
         id: veille
         run: |
-          ARGS=""
-          # TEST Budapest — à retirer avec la page de test (IDEE-002)
-          if [ -f config/config.test-budapest.json ] && [ -f site/test/data/pool.json ]; then
-            ARGS="--config-veille config/config.test-budapest.json"
-          fi
-          python pool_wjc.py --veille $ARGS | tee -a "$GITHUB_OUTPUT"
+          python pool_wjc.py --veille | tee -a "$GITHUB_OUTPUT"
 
       - name: Relancer la mise à jour
         if: steps.veille.outputs.resultat_arrive == 'oui'

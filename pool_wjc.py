@@ -1409,7 +1409,8 @@ def palmares(cfg: dict, classement: list[dict], matchs: list[Match], statuts: di
     noms = donnees.get("noms", {})
     annee = int(cfg["tournoi"]["date_fin"][:4])
     finale_jouee = any(m.joue and m.ronde == "finale" for m in matchs)
-    # « hof_ajout_auto »: false (page de test de Budapest) : on affiche le HOF sans y ajouter le tournoi en cours
+    # « hof_ajout_auto »: false (IDEE-039, vrai pool 2027 ; aussi le test de Budapest) : le HOF n'ajoute pas le
+    # tournoi en cours. Après la finale, Claude montre l'entrée à l'administrateur et ne passe à true qu'après son « go ».
     if finale_jouee and classement and cfg.get("hof_ajout_auto", True):
         rangs = rang_final_equipes(matchs, statuts)
         auto = {"annee": annee, "lieu": cfg["tournoi"].get("lieu", ""), "auto": True,
