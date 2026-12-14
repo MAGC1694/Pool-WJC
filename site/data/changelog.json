@@ -2,6 +2,22 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.12.1",
+      "date": "2026-12-14",
+      "nouveautes": [
+        "La page de test de Budapest est retirée : le site est prêt pour le vrai tournoi",
+        "Le pool 2027 entrera au Hall of Fame après la finale, une fois le podium validé par l'administrateur"
+      ],
+      "sections": {
+        "Retiré": [
+          "La page de test du tournoi de Budapest (…/test/) et son application « Pool TEST » (IDEE-002). Si vous l'aviez installée, vous pouvez la supprimer de votre téléphone."
+        ],
+        "Modifié": [
+          "Le pool 2027 n'entre plus automatiquement au Hall of Fame le soir de la finale : il y est ajouté après validation du podium par l'administrateur (IDEE-039)."
+        ]
+      }
+    },
+    {
       "version": "1.12.0",
       "date": "2026-12-14",
       "nouveautes": [
