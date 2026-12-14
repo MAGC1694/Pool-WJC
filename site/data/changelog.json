@@ -2,6 +2,24 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.11.0",
+      "date": "2026-12-14",
+      "nouveautes": [
+        "À la fin du tournoi, le Classement s'ouvre sur un grand podium : or, argent, bronze et Trash Bowl",
+        "Un Tournament report raconte tout le tournoi, avec les chiffres : meilleure et pire journée, rang de chacun jour par jour, meilleur et pire choix de chaque ronde",
+        "Les Daily reports restent accessibles depuis le Tournament report"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Podium final en haut du Classement, dès que la finale est jouée : pour chaque médaillé, ses points, son équipe nationale et son meilleur joueur. Le Trash Bowl (dernière place) est mis en vedette à côté. Les égalités donnent une médaille partagée (IDEE-037).",
+          "Tournament report : le récit du tournoi, publié le soir de la finale à la place du Daily report, avec « Les chiffres du tournoi » calculés par le site (courbe des rangs jour par jour, meilleure et pire journée, joueur et équipe les plus payants, meilleur et pire choix de chaque ronde). Un bouton permet de relire les Daily reports (IDEE-038)."
+        ],
+        "Corrigé": [
+          "L'aperçu du site envoyé dans la conversation ne s'ouvrait plus : le lien vers le guide d'installation faisait planter la page quand elle n'avait pas de vraie adresse."
+        ]
+      }
+    },
+    {
       "version": "1.10.5",
       "date": "2026-12-14",
       "nouveautes": [
