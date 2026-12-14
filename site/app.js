@@ -624,10 +624,16 @@
         .filter(([, v]) => couleur(v)).map(([k, v]) => `${k}:${v}`).join(";");
       return `
       <article class="hof__edition" style="${style}">
-        <header class="hof__entete">
-          ${e.logo ? `<img class="hof__logo" src="${esc(image(e.logo))}" alt="Logo du Mondial junior ${esc(e.annee)}" loading="lazy">` : ""}
-          <span class="hof__titre-ed"><span class="hof__annee">${esc(e.annee)}</span>
-            <span class="hof__lieu">${esc(e.lieu)}<small>${e.participants} participants</small></span></span>
+        <header class="hof__entete hof__entete--banniere">
+          ${e.embleme || e.logo ? `<img class="hof__logo${e.embleme ? " hof__logo--embleme" : ""}" src="${esc(image(e.embleme || e.logo))}" alt="Emblème du Mondial junior ${esc(e.annee)}" loading="lazy">` : ""}
+          <span class="hof__titre-ed">
+            <span class="hof__annee">${esc(e.annee)}</span>
+            <span class="hof__surtitre">Pool du</span>
+            <span class="hof__nom-tournoi">Championnat mondial junior</span>
+            ${e.pays ? `<span class="hof__pays">${esc(e.pays)}</span>` : ""}
+            <span class="hof__villes">${esc(e.villes || e.lieu)}</span>
+            <small class="hof__participants">${e.participants} participants</small>
+          </span>
         </header>
         <ol class="hof__podium">${podium}${trash}</ol>
         <details class="hof__complet"><summary>Classement complet</summary>
