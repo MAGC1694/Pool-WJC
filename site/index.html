@@ -78,6 +78,13 @@
     </nav>
 
     <section class="panneau" id="panneau-classement">
+      <!-- IDEE-032, IDEE-042 : carte « Installer l'application », à chaque visite tant que l'app n'est pas installée -->
+      <div class="installer" id="installer" aria-label="Installer l'application" hidden>
+        <img src="img/app/icone-192.png" alt="" width="40" height="40">
+        <div class="installer__texte"><strong>Installer l'application</strong><span id="installer-aide">Le pool en un geste, depuis votre écran d'accueil.</span></div>
+        <button type="button" class="installer__go" id="installer-go">Installer</button>
+        <button type="button" class="installer__x" id="installer-x" aria-label="Fermer">×</button>
+      </div>
       <!-- IDEE-037 : podium final, affiché une fois la finale jouée -->
       <section class="podium-final" id="podium-final" aria-label="Classement final" hidden></section>
       <!-- IDEE-038 : Tournament report (data/tournament_report.json), remplace le Daily report à la fin du tournoi -->
@@ -149,13 +156,6 @@
 
   <footer class="pied" id="pied"></footer>
 
-  <!-- IDEE-032 : invitation à installer l'application (une seule fois, refermable) -->
-  <div class="installer" id="installer" role="dialog" aria-label="Installer l'application" hidden>
-    <img src="img/app/icone-192.png" alt="" width="40" height="40">
-    <div class="installer__texte"><strong>Installer l'application</strong><span id="installer-aide">Le pool en un geste, depuis votre écran d'accueil.</span></div>
-    <button type="button" class="installer__go" id="installer-go">Installer</button>
-    <button type="button" class="installer__x" id="installer-x" aria-label="Fermer">×</button>
-  </div>
 
   <nav class="nav-bas" aria-label="Navigation">
     <button type="button" data-onglet="classement" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Classement</span></button>

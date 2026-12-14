@@ -748,7 +748,6 @@
   // ─── IDEE-032 : application installable ───
   // Bandeau proposé une seule fois (mémorisé dans le navigateur), refermable ; le lien
   // « Installer l'application » du bas de page le rouvre au besoin.
-  const CLE_INSTALLER = "pool-wjc-installer-vu:" + location.pathname; // page de test : bandeau distinct
   const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   // Événement beforeinstallprompt (Chrome, Edge, Samsung Internet) ; capté tôt dans <head>
@@ -767,8 +766,6 @@
   function installee() {
     return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   }
-  function dejaVu() { try { return localStorage.getItem(CLE_INSTALLER) === "1"; } catch (e) { return false; } }
-  function marquerVu() { try { localStorage.setItem(CLE_INSTALLER, "1"); } catch (e) { /* stockage indisponible */ } }
   function montrerInstaller() {
     const b = $("#installer");
     if (!b || installee()) return;
@@ -799,23 +796,26 @@
     b.classList.toggle("installer--large", go.dataset.action === "chrome"); // bouton long : sous le texte
     b.hidden = false;
   }
-  function fermerInstaller() { const b = $("#installer"); if (b) b.hidden = true; if (!estIntegre) marquerVu(); }
+  // IDEE-042 : « × » cache la carte pour cette visite seulement ; elle revient tant que l'app n'est pas installée
+  function fermerInstaller() { const b = $("#installer"); if (b) b.hidden = true; }
   window.addEventListener("beforeinstallprompt", (ev) => {
     ev.preventDefault();
     invite = ev;
     const b = $("#installer");
-    if (b && !b.hidden) montrerInstaller(); // bandeau déjà ouvert : passer au bouton « Installer »
-    else if (!dejaVu()) setTimeout(montrerInstaller, 1500);
+    if (b && (!b.hidden || !estMobile)) montrerInstaller(); // carte ouverte : passer au bouton « Installer »
   });
   window.addEventListener("appinstalled", () => { fermerInstaller(); etat.donnees && rendreTout(); });
-  // Sur téléphone, le bandeau s'affiche même si le navigateur n'a pas (encore) signalé
-  // l'installation : il montre alors le mode d'emploi, puis le bouton dès que possible.
-  // Dans Messenger, le bandeau revient à chaque visite : l'installation y est impossible.
-  if (estIntegre) setTimeout(montrerInstaller, 2500);
-  else if (estMobile && !installee() && !dejaVu()) setTimeout(montrerInstaller, 4000);
-  else if (!installee() && !dejaVu()) setTimeout(() => invite && montrerInstaller(), 4000);
+  // IDEE-042 : sur téléphone, la carte s'affiche à chaque visite tant que l'app n'est pas installée, même si le
+  // navigateur n'a pas (encore) signalé l'installation : mode d'emploi, puis bouton « Installer » dès que possible.
+  // Sur ordinateur : seulement quand le navigateur propose l'installation.
+  if (estMobile || estIntegre) montrerInstaller();
+  else if (invite) montrerInstaller();
   document.addEventListener("click", async (ev) => {
-    if (ev.target.closest("#ouvrir-installer")) montrerInstaller();
+    if (ev.target.closest("#ouvrir-installer")) {
+      ouvrirOnglet("classement");
+      montrerInstaller();
+      $("#installer")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
     if (ev.target.closest("#installer-x")) fermerInstaller();
     if (ev.target.closest("#installer-go") && ev.target.closest("#installer-go").dataset.action === "chrome") {
       location.href = versChrome();
@@ -825,8 +825,8 @@
       invite.prompt();
       const choix = await invite.userChoice.catch(() => null);
       invite = null;
-      fermerInstaller();
-      if (choix && choix.outcome !== "accepted") marquerVu();
+      if (choix && choix.outcome === "accepted") fermerInstaller();
+      else montrerInstaller();   // refusé : la carte reste, avec le mode d'emploi
     }
   });
   // Service worker : nécessaire à l'installation ; « réseau d'abord » (voir sw.js).

@@ -25,10 +25,12 @@ html = re.sub(r'<link rel="stylesheet" href="style.css[^"]*">', lambda m: f"<sty
 html = re.sub(r'<script src="app.js[^"]*"></script>', lambda m: 
                     f"<script>window.POOL_DATA = {json.dumps(json.loads(data), ensure_ascii=False)};\nwindow.POOL_CHANGELOG = {(site / 'data' / 'changelog.json').read_text(encoding='utf-8')};\nwindow.POOL_DRAPEAUX = {json.dumps(drapeaux)};\nwindow.POOL_POINT = {point};\nwindow.POOL_TR = {tr};\nwindow.POOL_IMAGES = {json.dumps(images)};</script>\n<script>\n{js}\n</script>", html)
 import base64
-for img in sorted((site / "img").glob("*.png")) if (site / "img").exists() else []:
+# Images de la page, sous-dossiers compris (ex. img/app/icone-192.png de la carte « Installer l'application »)
+for img in sorted((site / "img").rglob("*.png")) if (site / "img").exists() else []:
+    rel = img.relative_to(site).as_posix()
     b64 = base64.b64encode(img.read_bytes()).decode()
-    html = html.replace(f'src="img/{img.name}"', f'src="data:image/png;base64,{b64}"')
-    html = html.replace(f'href="img/{img.name}"', f'href="data:image/png;base64,{b64}"')
+    html = html.replace(f'src="{rel}"', f'src="data:image/png;base64,{b64}"')
+    html = html.replace(f'href="{rel}"', f'href="data:image/png;base64,{b64}"')
 sortie = Path(sys.argv[1] if len(sys.argv) > 1 else "apercu_pool.html")
 sortie.write_text(html, encoding="utf-8")
 print("Écrit", sortie)
