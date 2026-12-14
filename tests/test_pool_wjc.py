@@ -310,7 +310,7 @@ def test_point_du_jour_format():
     import json, re
     from pathlib import Path
     racine = Path(__file__).resolve().parent.parent
-    for f in [racine / "site/data/point_du_jour.json", racine / "site/test/data/point_du_jour.json"]:
+    for f in [racine / "site/data/point_du_jour.json", racine / "data/test/rapports/point_du_jour.json"]:
         if not f.exists():
             continue
         jours = json.loads(f.read_text(encoding="utf-8"))["jours"]
@@ -510,7 +510,7 @@ def test_bilan_tournoi_budapest_concorde_avec_le_classement():
         shutil.copytree(RACINE_DEPOT, copie, ignore=shutil.ignore_patterns(".git", "__pycache__"))
         subprocess.run([sys.executable, "pool_wjc.py", "--config", "config/config.test-budapest.json", "--hors-ligne"],
                        cwd=copie, check=True, capture_output=True)
-        d = json.loads((copie / "site/test/data/pool.json").read_text(encoding="utf-8"))
+        d = json.loads((copie / "data/test/sortie/pool.json").read_text(encoding="utf-8"))
     b = d["bilan"]
     assert not b["incomplet"]
     for c in d["classement"]:
@@ -522,7 +522,7 @@ def test_bilan_tournoi_budapest_concorde_avec_le_classement():
 
 def test_tournament_report_format():
     """IDEE-038 : le Tournament report de la page de test a les champs attendus par l'interface."""
-    f = RACINE_DEPOT / "site/test/data/tournament_report.json"
+    f = RACINE_DEPOT / "data/test/rapports/tournament_report.json"
     t = json.loads(f.read_text(encoding="utf-8"))
     assert t["titre"] and t["date"]
     assert sum(1 for s in t["sections"] if s.get("chiffres")) == 1

@@ -72,7 +72,8 @@ Quand je dis « Revue roadmap » :
 
 # 7. Calendrier 2027
 - 6 au 12 déc. : test sur le tournoi Division I A de Budapest (page /test/, config/config.test-budapest.json).
-- 13 déc. : bilan du test, retrait de la page de test (IDEE-002).
+- 13-14 déc. : bilan du test ; page de test retirée le 14 déc. (IDEE-002, v1.12.1). Les données de Budapest restent
+  dans data/test/ (tests automatiques, aperçus), sans être publiées.
 - 20 déc. : date limite des nouvelles fonctionnalités.
 - 21 au 24 déc. : répétition générale avec le vrai Excel ; correctifs seulement.
 - 26 déc. au 5 janv. : tournoi, gel des fonctionnalités, correctifs seulement (1.x.y).
@@ -107,7 +108,7 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
      (données, pas de code : pas d'aperçu requis).
   4. Résumer : tableau des buts, points des joueurs repêchés, classement. Si la journée est maintenant complète,
      enchaîner aussitôt sur le Daily report (session « Daily report »).
-  Test de Budapest : data/test/manuel/ ; vrai pool : data/manuel/.
+  Vrai pool : data/manuel/ (data/test/manuel/ = archives du test de Budapest, page retirée).
 - « Feuilles de match : va chercher toi-même les matchs terminés pas encore traités sur <lien du tournoi> »
   (adoptée le 2026-12-07, confirmée au bilan du 14 déc. : les deux façons restent en place pour le tournoi). Requiert le Chrome de l'administrateur
   ouvert avec l'extension Claude, et l'accès en écriture au dépôt (le redemander au besoin).
@@ -135,7 +136,7 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
   feuilles, le dire et s'arrêter). Fichier technique : point_du_jour.json (nom inchangé).
   1. Faits de la journée, calculés et non devinés : scores, buts.csv des matchs de la journée, points du jour de chaque
      participant (joueurs + équipe, barème de config), classement avant / après.
-  2. Rédiger une entrée « jours » dans site/…/data/point_du_jour.json (test : site/test/data/ ; vrai pool : site/data/) :
+  2. Rédiger une entrée « jours » dans site/…/data/point_du_jour.json (vrai pool : site/data/ ; exemple du test : data/test/rapports/) :
      titre, chapeau, scores, sections (joueur du jour, nation du jour, meilleure journée, pire journée en encadré,
      flop…), classement avec gains, et « Mes prédictions » de Claude : or, argent, bronze et bas-fonds du pool à la
      fin du tournoi, avec 1 ou 2 paragraphes (les prédictions peuvent changer d'un jour à l'autre ; dire pourquoi).
@@ -148,13 +149,20 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
   1. Vérifier pool.json → bilan : « incomplet » doit être false (sinon corriger buts.csv d'abord) ; les chiffres
      (courbe des rangs, meilleure et pire journée, choix par ronde, joueur et équipe les plus payants) sont calculés
      par le pipeline, ne pas les recopier à la main.
-  2. Rédiger site/…/data/tournament_report.json (test : site/test/data/ ; vrai pool : site/data/), même format que le
+  2. Rédiger site/…/data/tournament_report.json (vrai pool : site/data/ ; exemple du test : data/test/rapports/), même format que le
      Daily report : date, titre, chapeau, scores du dernier jour, sections (« La dernière journée », puis
      { "chiffres": true } à l'endroit des chiffres, le champion, le podium, le Trash Bowl en encadré…), classement
      final, et « predictions » = bilan de toutes les prédictions de Claude pendant le tournoi.
   3. Montrer le texte à l'administrateur et ATTENDRE son « OK ».
   4. Après le « OK » : commit « chore(data): Tournament report AAAA » sur main (données : pas de version).
   Le podium final (IDEE-037) s'affiche tout seul en haut du Classement dès que la finale est jouée.
+- « HOF 2027 » (IDEE-039, adopté le 2026-12-14) : après la finale, le pool 2027 n'entre PAS au HOF tout seul
+  (config.json : « hof_ajout_auto »: false).
+  1. Montrer à l'administrateur l'entrée prévue : podium (or, argent, bronze, avec les points), Trash Bowl, nombre de
+     participants, et les noms tels qu'ils apparaîtront au tableau des médailles (surnoms de data/palmares/hof.json).
+  2. ATTENDRE son « go ». Corriger au besoin (nom, surnom, égalité).
+  3. Après le « go » : passer « hof_ajout_auto » à true dans config/config.json, commit « chore(data): HOF 2027 » sur
+     main (données : pas de version), puis vérifier l'onglet HOF du site.
 - « Idée : … » → fiche au Roadmap + 2 à 4 questions (section 3). Aucun code.
 - « On travaille sur IDEE-00X » → branche, aperçu, attendre « OK », publier (section 6).
 - « Bogue : … » → fiche de type correction, puis même chemin qu'une idée (aperçu, « OK »).

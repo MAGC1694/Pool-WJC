@@ -9,8 +9,6 @@ on:
     # IDEE-011 : aux 20 minutes pendant le tournoi (dépôt public : minutes GitHub Actions gratuites)
     - cron: "7,27,47 * 26-31 12 *"
     - cron: "7,27,47 * 1-6 1 *"
-    # TEST Division I A à Budapest (6 au 12 décembre) — à retirer après le test
-    - cron: "17,37,57 * 6-13 12 *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -30,11 +28,6 @@ on:
       - "site/data/changelog.json"
       - "site/img/**"
       - ".github/workflows/mise-a-jour.yml"
-      - "data/test/**"
-      - "site/test/index.html"
-      - "site/test/manifest.webmanifest"
-      - "site/test/img/**"
-      - "site/test/installer/**"
 
 permissions:
   contents: write    # pour enregistrer le cache et l'historique dans le dépôt
@@ -68,16 +61,6 @@ jobs:
         env:
           TZ: America/Edmonton
         run: python pool_wjc.py
-
-      # TEST Budapest : page séparée (/test/). N'empêche jamais la mise à jour du vrai pool.
-      - name: Test Division I A (Budapest)
-        continue-on-error: true
-        run: |
-          if [ -f data/test/selections.xlsx ]; then
-            python pool_wjc.py --config config/config.test-budapest.json
-          else
-            echo "Pas encore de sélections de test (data/test/selections.xlsx)."
-          fi
 
       - name: Enregistrer le cache et l'historique dans le dépôt
         run: |
@@ -114,7 +97,7 @@ jobs:
       - name: Estampiller les fichiers du site
         run: |
           V="${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}"
-          sed -i -E "s/\?v=[A-Za-z0-9-]+\"/?v=${V}\"/g" site/index.html site/test/index.html site/installer/index.html site/test/installer/index.html
+          sed -i -E "s/\?v=[A-Za-z0-9-]+\"/?v=${V}\"/g" site/index.html site/installer/index.html
           grep -o 'app.js?v=[^"]*' site/index.html
 
       - uses: actions/configure-pages@v5

@@ -31,7 +31,7 @@
   "dossier_manuel": "data/test/manuel",
   "dossier_cache": "data/test/cache",
   "dossier_historique": "data/test/historique",
-  "sortie": "site/test/data/pool.json",
+  "sortie": "data/test/sortie/pool.json",
   "fichier_hof": "data/palmares/hof.json",
   "hof_ajout_auto": false,
   "points": {
