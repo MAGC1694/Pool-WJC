@@ -1300,6 +1300,9 @@ def diagnostic(cfg: dict) -> None:
     for nom, fn in (("Joueurs (EliteProspects)", recuperer_joueurs_eliteprospects),
                     ("Matchs (Wikipedia)", recuperer_matchs_wikipedia)):
         print(f"\n=== {nom} ===")
+        if fn is recuperer_joueurs_eliteprospects and not cfg["sources"].get("joueurs_eliteprospects"):
+            print("  Désactivée : stats tirées des feuilles de match (data/…/manuel/stats_joueurs.csv).")
+            continue
         try:
             res = fn(session, cfg)
             print(f"{len(res)} éléments reçus. Exemples :")

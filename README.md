@@ -75,6 +75,8 @@ python -m http.server -d site 8000                        # ouvrir http://localh
 ```
 
 ### 3. Vérifier les sources avant le 26 décembre
+Depuis la v1.10.5, la source EliteProspects est désactivée (`"joueurs_eliteprospects": ""`) : elle refuse les serveurs de GitHub (403). Les stats des joueurs viennent des feuilles de match (`data/…/manuel/stats_joueurs.csv`). Pour la réactiver un jour depuis un ordinateur à la maison, remettez l'adresse de la page de stats.
+
 Les pages de 2027 n'auront de stats qu'au premier match. Pour valider le script dès maintenant, pointez temporairement `config.json` sur l'édition 2026 :
 ```json
 "joueurs_eliteprospects": "https://www.eliteprospects.com/league/wjc-20/stats/2025-2026",
