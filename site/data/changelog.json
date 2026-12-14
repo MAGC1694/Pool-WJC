@@ -2,6 +2,24 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.12.0",
+      "date": "2026-12-14",
+      "nouveautes": [
+        "Sur téléphone, une carte « Installer l'application » en haut du Classement, à chaque visite tant que l'app n'est pas installée",
+        "Le Hall of Fame : chaque année a maintenant son en-tête en bannière, avec l'emblème, le pays et les villes du tournoi",
+        "Les statistiques sont contre-vérifiées automatiquement à chaque mise à jour"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Contrôle automatique des statistiques : à chaque mise à jour, le site vérifie que les buts de chaque match correspondent au score et que les buts et passes de chaque joueur concordent avec le sommaire des buts. Tout écart est signalé à l'administrateur (IDEE-041)."
+        ],
+        "Modifié": [
+          "Le bandeau « Installer l'application », qui ne s'affichait qu'une fois, devient une carte en haut du Classement, présente à chaque visite sur téléphone tant que l'app n'est pas installée : bouton « Installer » dans Chrome sur Android, mode d'emploi sur iPhone, « Ouvrir dans Chrome » dans Messenger (IDEE-042).",
+          "Hall of Fame : l'en-tête de chaque édition reprend la bannière du site, dans les couleurs de l'année, avec son emblème, son pays et ses villes hôtes (IDEE-043)."
+        ]
+      }
+    },
+    {
       "version": "1.11.0",
       "date": "2026-12-14",
       "nouveautes": [
