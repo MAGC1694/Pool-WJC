@@ -140,6 +140,18 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
      jamais sur la personne. Seul **gras** est permis dans le texte.
   3. Montrer le texte à l'administrateur dans la conversation et ATTENDRE son approbation (« OK » ou corrections).
   4. Après le « OK » : commit « chore(data): Daily report AAAA-MM-JJ » sur main (données : pas de version).
+- « Tournament report » (IDEE-038, adopté le 2026-12-14) : le soir de la finale, une fois toutes les feuilles de match
+  du dernier jour dans feuilles_traitees.csv. Il REMPLACE le Daily report de ce jour-là.
+  1. Vérifier pool.json → bilan : « incomplet » doit être false (sinon corriger buts.csv d'abord) ; les chiffres
+     (courbe des rangs, meilleure et pire journée, choix par ronde, joueur et équipe les plus payants) sont calculés
+     par le pipeline, ne pas les recopier à la main.
+  2. Rédiger site/…/data/tournament_report.json (test : site/test/data/ ; vrai pool : site/data/), même format que le
+     Daily report : date, titre, chapeau, scores du dernier jour, sections (« La dernière journée », puis
+     { "chiffres": true } à l'endroit des chiffres, le champion, le podium, le Trash Bowl en encadré…), classement
+     final, et « predictions » = bilan de toutes les prédictions de Claude pendant le tournoi.
+  3. Montrer le texte à l'administrateur et ATTENDRE son « OK ».
+  4. Après le « OK » : commit « chore(data): Tournament report AAAA » sur main (données : pas de version).
+  Le podium final (IDEE-037) s'affiche tout seul en haut du Classement dès que la finale est jouée.
 - « Idée : … » → fiche au Roadmap + 2 à 4 questions (section 3). Aucun code.
 - « On travaille sur IDEE-00X » → branche, aperçu, attendre « OK », publier (section 6).
 - « Bogue : … » → fiche de type correction, puis même chemin qu'une idée (aperçu, « OK »).

@@ -10,6 +10,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import pool_wjc as P  # noqa: E402
 
+RACINE_DEPOT = P.RACINE
+
 
 # ── Normalisation et parsing ────────────────────────────────────────────────
 
@@ -497,3 +499,35 @@ def test_series_sommaires_par_date(tmp_path):
     assert [(x["numero"], [b["buteur"]["nom"] for b in x["sommaire"]]) for x in h] == [
         (1, ["Svit Habjanič"]), (2, ["David Niederleitner"])]
     assert P._cle_horaire(h[1]) == P.numeroter_series(_serie_budapest())[1].cle()
+
+
+def test_bilan_tournoi_budapest_concorde_avec_le_classement():
+    """IDEE-038 : sur les données finales de Budapest, la somme des points par journée (matchs + buts.csv)
+    redonne exactement le total de chaque participant, et le dernier jour reprend le rang final."""
+    import subprocess, tempfile, shutil
+    with tempfile.TemporaryDirectory() as tmp:
+        copie = Path(tmp) / "depot"
+        shutil.copytree(RACINE_DEPOT, copie, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        subprocess.run([sys.executable, "pool_wjc.py", "--config", "config/config.test-budapest.json", "--hors-ligne"],
+                       cwd=copie, check=True, capture_output=True)
+        d = json.loads((copie / "site/test/data/pool.json").read_text(encoding="utf-8"))
+    b = d["bilan"]
+    assert not b["incomplet"]
+    for c in d["classement"]:
+        assert sum(j["points"][c["participant"]] for j in b["jours"]) == c["points"]
+        assert b["jours"][-1]["rang"][c["participant"]] == c["rang"]
+    assert {m["participant"] for m in b["meilleures_journees"]} == {"Testeur Alpha"}
+    assert b["rondes"][2]["pire"][0]["joueur"] == "Kamill Drexler"
+
+
+def test_tournament_report_format():
+    """IDEE-038 : le Tournament report de la page de test a les champs attendus par l'interface."""
+    f = RACINE_DEPOT / "site/test/data/tournament_report.json"
+    t = json.loads(f.read_text(encoding="utf-8"))
+    assert t["titre"] and t["date"]
+    assert sum(1 for s in t["sections"] if s.get("chiffres")) == 1
+    for s in t["sections"]:
+        if not s.get("chiffres"):
+            assert s["titre"] and s["texte"]
+            for p in s["texte"]:
+                assert "<" not in p and "](" not in p   # **gras** seulement

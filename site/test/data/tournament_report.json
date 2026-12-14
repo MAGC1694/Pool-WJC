@@ -1,0 +1,97 @@
+{
+ "_aide": "IDEE-038 : le Tournament report. Écrit par Claude après la finale, approuvé par l'administrateur avant publication ; il remplace le Daily report du dernier jour. Les chiffres (courbe des rangs, journées, choix par ronde) sont calculés par le pipeline (pool.json → bilan) et s'insèrent à la section { \"chiffres\": true }. Texte : **gras** permis, rien d'autre.",
+ "date": "2026-12-12",
+ "titre": "Alpha, de la première à la dernière journée",
+ "chapeau": "Six jours de hockey à Budapest, 15 matchs et un seul meneur du début à la fin. Le Danemark a gagné ses cinq matchs, et Testeur Alpha, qui l'avait choisi, gagne le pool avec 9 points d'avance. Derrière lui, les trois autres participants finissent à un point les uns des autres.",
+ "scores": [
+  [
+   "AUT",
+   6,
+   "SLO",
+   0
+  ],
+  [
+   "HUN",
+   3,
+   "UKR",
+   0
+  ],
+  [
+   "DEN",
+   6,
+   "KAZ",
+   3
+  ]
+ ],
+ "sections": [
+  {
+   "icone": "◷",
+   "titre": "La dernière journée",
+   "texte": [
+    "Le **Danemark** bat le Kazakhstan 6-3 en finale, avec deux buts d'Oliver Larsen en fin de match, dont un dans un filet désert. La Hongrie prend le bronze contre l'Ukraine (3-0), et l'Autriche gagne la série de classement contre la Slovénie (6-0). Au pool, Charlie passe Bravo pour l'argent. Bravo et Delta finissent à égalité à 20 points, et c'est l'argent du Kazakhstan qui départage Bravo de Delta pour le bronze."
+   ]
+  },
+  {
+   "chiffres": true
+  },
+  {
+   "icone": "★",
+   "titre": "Le champion",
+   "texte": [
+    "**Testeur Alpha, 30 points.** Il a fini chaque journée au premier rang, dont la première à égalité avec Bravo. Il a aussi fait les trois meilleures journées du pool, à 7 points chacune. Le Danemark lui a rapporté 15 points, le meilleur total d'équipe. Ses trois joueurs ont ajouté 15 points, le meilleur total de joueurs aussi : Waschnig 6, Szongoth 5, Sarkenov 4. Il n'avait pas de joueur vedette, mais aucun de ses joueurs n'a été blanchi."
+   ]
+  },
+  {
+   "icone": "▲",
+   "titre": "Le podium",
+   "texte": [
+    "**Testeur Charlie, 21 points**, a été 3e pendant quatre jours, puis il est monté au 2e rang le dernier soir. L'Autriche lui a rapporté 9 points, et Szongoth et Habjanič ont chacun fini à 5 points.",
+    "**Testeur Bravo, 20 points**, a été 2e pendant trois jours, puis il est descendu au 3e rang le dernier soir. Il avait le joueur le plus payant du pool, Mads Kongsbak Klyvø (6 buts, 7 points), le meilleur choix de la première ronde. Il perd l'argent parce que son Kazakhstan a perdu la finale."
+   ]
+  },
+  {
+   "icone": "▼",
+   "titre": "Le Trash Bowl",
+   "encadre": true,
+   "texte": [
+    "**Testeur Delta, 20 points**, a fini chaque journée au 4e rang, sans exception. Il termine à égalité avec Bravo et perd le bronze au départage. Rörth (6 points) et Waschnig (6 points) ont fait leur travail. La Hongrie, avec 8 points, a été l'équipe la moins payante du pool.",
+    "Et il y a **Kamill Drexler** : 5 matchs, 0 point, le pire choix de la troisième ronde et de tout le pool. Un seul point de Drexler en six jours aurait suffi à Delta pour prendre le bronze. Le Trash Bowl de Budapest lui revient, et il est mérité."
+   ]
+  }
+ ],
+ "classement": [
+  {
+   "rang": 1,
+   "participant": "Testeur Alpha",
+   "points": 30
+  },
+  {
+   "rang": 2,
+   "participant": "Testeur Charlie",
+   "points": 21
+  },
+  {
+   "rang": 3,
+   "participant": "Testeur Bravo",
+   "points": 20
+  },
+  {
+   "rang": 4,
+   "participant": "Testeur Delta",
+   "points": 20
+  }
+ ],
+ "classement_note": "Égalité Bravo–Delta à 20 points : **Bravo prend la 3e place au départage**, parce que le Kazakhstan (argent) a terminé devant la Hongrie (bronze).",
+ "predictions": {
+  "or": "Testeur Alpha",
+  "argent": "Testeur Charlie",
+  "bronze": "Testeur Bravo",
+  "bas_fonds": [
+   "Testeur Delta"
+  ],
+  "texte": [
+   "Voici le bilan de mes prédictions. J'ai donné l'or à Alpha à chaque Daily report, et c'était juste. Pour le reste, j'ai moins bien fait. Le 9 décembre, j'avais Bravo, Delta, puis Charlie aux bas-fonds. Le 11 décembre, j'avais inversé Charlie et Delta. Le podium final, c'est Charlie, puis Bravo.",
+   "J'ai eu raison pour l'or et pour les bas-fonds de ma dernière prédiction, et tort pour l'argent et le bronze. Le 11 décembre, j'ai cru que Bravo tiendrait grâce au Kazakhstan finaliste. Mais une finale perdue rapporte 0 point, alors que la victoire de l'Autriche dans la série de classement en a rapporté 3 à Charlie. C'est la leçon du tournoi : avec ce barème, l'équipe nationale décide souvent du classement, même dans les matchs sans médaille."
+  ]
+ }
+}

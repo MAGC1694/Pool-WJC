@@ -79,6 +79,10 @@
     </nav>
 
     <section class="panneau" id="panneau-classement">
+      <!-- IDEE-037 : podium final, affiché une fois la finale jouée -->
+      <section class="podium-final" id="podium-final" aria-label="Classement final" hidden></section>
+      <!-- IDEE-038 : Tournament report (data/tournament_report.json), remplace le Daily report à la fin du tournoi -->
+      <details class="pdj pdj--tr" id="tournament-report" hidden></details>
       <!-- IDEE-029 : le point du jour (data/point_du_jour.json), caché s'il n'y en a pas -->
       <details class="pdj" id="point-du-jour" hidden></details>
       <div class="barre-outils">
