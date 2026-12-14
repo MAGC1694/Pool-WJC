@@ -106,7 +106,7 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
      enchaîner aussitôt sur le Daily report (session « Daily report »).
   Test de Budapest : data/test/manuel/ ; vrai pool : data/manuel/.
 - « Feuilles de match : va chercher toi-même les matchs terminés pas encore traités sur <lien du tournoi> »
-  (adoptée le 2026-12-07, à évaluer au bilan du 13 déc., IDEE-003). Requiert le Chrome de l'administrateur
+  (adoptée le 2026-12-07, confirmée au bilan du 14 déc. : les deux façons restent en place pour le tournoi). Requiert le Chrome de l'administrateur
   ouvert avec l'extension Claude, et l'accès en écriture au dépôt (le redemander au besoin).
   1. Page du tournoi : liens …/games/N-xxx-yyy. Garder les matchs « FULL TIME » absents de feuilles_traitees.csv ;
      ignorer les matchs en cours.

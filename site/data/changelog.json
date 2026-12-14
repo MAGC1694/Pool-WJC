@@ -2,6 +2,18 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.10.5",
+      "date": "2026-12-14",
+      "nouveautes": [
+        "Les statistiques des joueurs viennent maintenant uniquement des feuilles de match officielles"
+      ],
+      "sections": {
+        "Corrigé": [
+          "Le site n'essaie plus d'aller chercher les statistiques sur EliteProspects, qui refusait chaque mise à jour : l'avertissement correspondant disparaît. Les buts et passes viennent des feuilles de match officielles de l'IIHF, comme pendant le test de Budapest (IDEE-040)."
+        ]
+      }
+    },
+    {
       "version": "1.10.4",
       "date": "2026-12-12",
       "nouveautes": [
