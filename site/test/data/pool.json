@@ -1,11 +1,11 @@
 {
- "version": "1.11.0",
+ "version": "1.12.0",
  "tournoi": {
   "nom": "TEST — Mondial junior Division I A (Budapest)",
   "date_debut": "2026-12-06",
   "date_fin": "2026-12-12"
  },
- "mis_a_jour": "2026-12-14T14:36:18+00:00",
+ "mis_a_jour": "2026-12-14T15:10:37+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -18,7 +18,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-14T15:36:18.013012+01:00"
+   "donnees_du": "2026-12-14T16:10:37.269272+01:00"
   }
  },
  "bareme": {
@@ -3047,6 +3047,9 @@
      "fond2": "#c8102e",
      "accent": "#4aa8e8"
     },
+    "embleme": "img/hof/2026-embleme.png",
+    "pays": "États-Unis",
+    "villes": "Minneapolis – St. Paul",
     "participants": 21,
     "classement": [
      {
@@ -3229,6 +3232,9 @@
      "fond2": "#79242f",
      "accent": "#ff5a5f"
     },
+    "embleme": "img/hof/2025-embleme.png",
+    "pays": "Canada",
+    "villes": "Ottawa",
     "participants": 22,
     "classement": [
      {
@@ -3419,6 +3425,9 @@
      "fond2": "#1c56b0",
      "accent": "#f6c800"
     },
+    "embleme": "img/hof/2024-embleme.png",
+    "pays": "Suède",
+    "villes": "Göteborg",
     "participants": 8,
     "classement": [
      {
