@@ -558,11 +558,9 @@ def test_controle_stats(tmp_path):
 
 
 def test_avant_premier_match_sans_selections(tmp_path):
-    """IDEE-019 : sans Excel, aucun participant (pas d'erreur) ; les inscrits sont lus, commentaires exclus."""
-    (tmp_path / "inscrits.txt").write_text("# commentaire\nLouis B.\n\nPonik\nLouis B.\n", encoding="utf-8")
-    cfg = {"_racine": tmp_path, "fichier_selections": "absent.xlsx", "fichier_inscrits": "inscrits.txt"}
+    """IDEE-019 : sans Excel (avant la mise en jeu), aucun participant et aucune erreur."""
+    cfg = {"_racine": tmp_path, "fichier_selections": "absent.xlsx"}
     assert P.lire_selections(cfg, []) == []
-    assert P.lire_inscrits(cfg) == ["Louis B.", "Ponik"]
 
 
 def test_selections_publiees_sans_courriels():

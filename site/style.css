@@ -778,7 +778,7 @@ h1 { letter-spacing: .005em; }
   .hof__nom-tournoi { font-size: 18px; }
 }
 
-/* ── IDEE-019 : compte à rebours avant le premier match, inscrits, classement sans rang ── */
+/* ── IDEE-019 : compte à rebours avant le premier match, classement sans rang ── */
 .avant-match { text-align: center; margin-bottom: 14px; padding: 18px 14px 16px; border-radius: var(--rayon);
   background: radial-gradient(120% 100% at 50% 0%, rgba(206, 32, 46, .18), transparent 65%), #11151a; border: 1px solid #2a2f36; }
 .avant-match__surtitre { display: block; font-family: var(--chiffres); font-weight: 800; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--corail); }
@@ -791,9 +791,6 @@ h1 { letter-spacing: .005em; }
 .avant-match__match .drapeau { display: inline-block; vertical-align: -2px; }
 .avant-match__match small { color: var(--doux); font-weight: 500; font-size: 13px; }
 .avant-match__note { margin: 12px auto 0; max-width: 460px; font-size: 13px; color: var(--doux); }
-.avant-match__inscrits-titre { margin: 14px 0 8px; font-family: var(--chiffres); font-weight: 800; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
-.avant-match__inscrits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.avant-match__inscrits li { padding: 5px 10px; border-radius: 999px; background: #1c2129; border: 1px solid #2a313b; font-size: 13.5px; color: #e6e1de; }
 .rang--aucun { text-align: center; }
 @media (max-width: 760px) {
   .rebours__bloc { min-width: 64px; } .rebours__bloc b { font-size: 34px; }

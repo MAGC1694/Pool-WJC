@@ -365,7 +365,7 @@
     $("#tuiles").innerHTML = [
       ["tuile--meneur", "Meneur", meneur ? esc(meneur.participant) : "—",
         meneur ? `${meneur.points} pts${coMeneurs > 1 ? ` · égalité à ${coMeneurs}` : ""}` : "aucun point encore"],
-      ["", "Participants", c.length || (d.inscrits || []).length, `${d.matchs_joues} matchs joués sur ${d.matchs_total || "—"}`],
+      ["", "Participants", c.length || "—", `${d.matchs_joues} matchs joués sur ${d.matchs_total || "—"}`],
       ["", "Équipes en lice", `${enLice}<small style="font-size:18px;color:var(--doux);font-weight:600"> / ${d.equipes.length || 10}</small>`, "pour une médaille"],
       ["", "Meilleur repêché", top ? esc(top.joueur) : "—", top ? `${top.points} pts · ${esc(top.pays)} · choisi ${top.choisi_par.length}×` : ""],
     ].map(([cl, lib, val, sous]) => `
@@ -419,7 +419,7 @@
     return p[cle];
   }
 
-  // ─── IDEE-019 : avant le premier match (pas encore de choix publiés) et avant le premier point ───
+  // ─── IDEE-019 : avant le premier match (ni participants ni choix publiés) et avant le premier point ───
   function phaseAvant(d) {
     const debuts = (d.horaire || []).map((m) => m.debut && new Date(m.debut)).filter(Boolean).sort((a, b) => a - b);
     const premier = debuts[0] || null;
@@ -457,11 +457,8 @@
       titre = "En attente du premier point";
       corps = `<p class="avant-match__match">Le classement prendra forme au premier but ou à la première victoire d'une équipe choisie.</p>`;
     }
-    const inscrits = d.inscrits || [];
     const liste = ph.sansChoix ? `
-      <p class="avant-match__note">Les choix de chacun restent secrets jusqu'à la mise en jeu du premier match.</p>
-      ${inscrits.length ? `<h3 class="avant-match__inscrits-titre">${inscrits.length} inscrit${inscrits.length > 1 ? "s" : ""}</h3>
-        <ul class="avant-match__inscrits">${inscrits.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}` : "";
+      <p class="avant-match__note">Les participants et leurs choix seront dévoilés à la mise en jeu du premier match.</p>` : "";
     boite.innerHTML = `<span class="avant-match__surtitre">${esc(titre)}</span>${corps}${liste}`;
     boite.hidden = false;
   }
