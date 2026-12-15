@@ -303,6 +303,7 @@
     rendreTuiles(d);
     rendreTicker(d);
     rendreAvertissements(d);
+    rendreAvantMatch(d);
     rendrePodium(d);
     rendreTR();
     rendreClassement();
@@ -356,15 +357,15 @@
 
   function rendreTuiles(d) {
     const c = d.classement;
-    const meneur = c[0];
+    const meneur = c.length && c[0].points > 0 ? c[0] : null;   // IDEE-019 : pas de meneur à 0 point
     const coMeneurs = c.filter((x) => x.rang === 1).length;
     const enLice = d.equipes.filter((e) => e.statut === "actif").length;
     // IDEE-013 : pas de « meilleur » tant qu'aucun joueur n'a de point
     const top = (d.joueurs_repeches || []).find((j) => j.points > 0);
     $("#tuiles").innerHTML = [
       ["tuile--meneur", "Meneur", meneur ? esc(meneur.participant) : "—",
-        meneur ? `${meneur.points} pts${coMeneurs > 1 ? ` · égalité à ${coMeneurs}` : ""}` : ""],
-      ["", "Participants", c.length, `${d.matchs_joues} matchs joués sur ${d.matchs_total || "—"}`],
+        meneur ? `${meneur.points} pts${coMeneurs > 1 ? ` · égalité à ${coMeneurs}` : ""}` : "aucun point encore"],
+      ["", "Participants", c.length || "—", `${d.matchs_joues} matchs joués sur ${d.matchs_total || "—"}`],
       ["", "Équipes en lice", `${enLice}<small style="font-size:18px;color:var(--doux);font-weight:600"> / ${d.equipes.length || 10}</small>`, "pour une médaille"],
       ["", "Meilleur repêché", top ? esc(top.joueur) : "—", top ? `${top.points} pts · ${esc(top.pays)} · choisi ${top.choisi_par.length}×` : ""],
     ].map(([cl, lib, val, sous]) => `
@@ -418,9 +419,54 @@
     return p[cle];
   }
 
+  // ─── IDEE-019 : avant le premier match (ni participants ni choix publiés) et avant le premier point ───
+  function phaseAvant(d) {
+    const debuts = (d.horaire || []).map((m) => m.debut && new Date(m.debut)).filter(Boolean).sort((a, b) => a - b);
+    const premier = debuts[0] || null;
+    const sansChoix = !d.classement.length;
+    const sansPoint = sansChoix || d.classement.every((c) => c.points === 0);
+    return { premier, sansChoix, sansPoint, actif: sansPoint && !(d.horaire || []).some((m) => m.ronde === "finale" && m.joue) };
+  }
+  function rebours(cible) {
+    let ms = Math.max(0, cible - Date.now());
+    const j = Math.floor(ms / 864e5); ms -= j * 864e5;
+    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+    const mn = Math.ceil(ms / 6e4);
+    const bloc = (v, u) => `<span class="rebours__bloc"><b>${v}</b><small>${u}</small></span>`;
+    return (j ? bloc(j, j > 1 ? "jours" : "jour") : "") + bloc(h, "h") + bloc(mn === 60 ? 59 : mn, "min");
+  }
+  function rendreAvantMatch(d) {
+    const boite = $("#avant-match");
+    if (!boite) return;
+    const ph = phaseAvant(d);
+    $("#panneau-classement .barre-outils").hidden = ph.sansChoix;
+    $("#table-classement").closest(".table-cadre").hidden = ph.sansChoix;
+    if (!ph.actif) { boite.hidden = true; return; }
+    const m0 = (d.horaire || []).find((m) => m.debut && new Date(m.debut).getTime() === ph.premier?.getTime());
+    const quand = ph.premier ? ph.premier.toLocaleString("fr-CA", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }) : "";
+    const avant = ph.premier && Date.now() < ph.premier.getTime();
+    let titre, corps;
+    if (avant) {
+      titre = "Premier match dans";
+      corps = `<div class="rebours">${rebours(ph.premier)}</div>
+        ${m0 ? `<p class="avant-match__match">${drapeau(m0.equipe1)} ${esc(m0.nom1)} – ${esc(m0.nom2)} ${drapeau(m0.equipe2)}<br><small>${esc(quand)}</small></p>` : ""}`;
+    } else if (ph.sansChoix) {
+      titre = "Le tournoi est commencé";
+      corps = `<p class="avant-match__match">Les choix des participants arrivent à la prochaine mise à jour.</p>`;
+    } else {
+      titre = "En attente du premier point";
+      corps = `<p class="avant-match__match">Le classement prendra forme au premier but ou à la première victoire d'une équipe choisie.</p>`;
+    }
+    const liste = ph.sansChoix ? `
+      <p class="avant-match__note">Les participants et leurs choix seront dévoilés à la mise en jeu du premier match.</p>` : "";
+    boite.innerHTML = `<span class="avant-match__surtitre">${esc(titre)}</span>${corps}${liste}`;
+    boite.hidden = false;
+  }
+
   function rendreClassement() {
     const d = etat.donnees;
     const { cle, sens } = etat.tri;
+    const sansPoint = phaseAvant(d).sansPoint;   // IDEE-019 : sans point, pas de rang (ordre alphabétique)
     const f = norm(etat.filtre);
     let lignes = d.classement.filter((p) => !f || norm(p.participant).includes(f)
       || p.choix.some((c) => norm(c.joueur).includes(f) || c.historique.some((h) => norm(h.joueur).includes(f))));
@@ -428,6 +474,7 @@
       const va = valeurTri(a, cle), vb = valeurTri(b, cle);
       // Par défaut, les colonnes numériques se lisent du plus grand au plus petit
       const s = (cle === "rang" || cle === "participant") ? sens : -sens;
+      if (sansPoint && cle === "rang") return a.participant.localeCompare(b.participant, "fr") * sens;
       return (va < vb ? -1 : va > vb ? 1 : 0) * s || a.rang - b.rang;
     });
 
@@ -440,7 +487,7 @@
     $("#table-classement tbody").innerHTML = lignes.length ? lignes.map((p) => {
       const ouvert = etat.ouverts.has(p.participant);
       const dep = p.departage ? `<span class="departage">départagé au bris d'égalité (${esc(p.departage)})</span>` : "";
-      const podium = p.rang <= 3 ? ` podium-${p.rang}` : "";
+      const podium = p.rang <= 3 && !sansPoint ? ` podium-${p.rang}` : "";
       const nbDirect = p.choix.filter((c) => direct.has(c.pays)).length + (p.equipe && direct.has(p.equipe.code) ? 1 : 0);
       const pastille = nbDirect ? ` <span class="pastille-direct" title="${nbDirect} choix en train de jouer">En direct · ${nbDirect}</span>` : "";
       const equipe = p.equipe ? `${esc(p.equipe.nom)} <span class="pts-equipe">· ${p.pts_equipe} pts</span>` : "—";
@@ -450,7 +497,7 @@
         : p.equipe ? `${esc(p.equipe.nom)} · ${p.pts_equipe} pt${p.pts_equipe > 1 ? "s" : ""}` : "";
       return `
       <tr class="ligne-participant${podium}${ouvert ? " ouverte" : ""}" data-p="${esc(p.participant)}" tabindex="0" aria-expanded="${ouvert}">
-        <td class="rang rang--${p.rang}"><span class="rang-pastille">${p.rang}</span>${p.egalite ? '<span class="egal" title="Égalité">É</span>' : ""}</td>
+        <td class="rang ${sansPoint ? "rang--aucun" : `rang--${p.rang}`}">${sansPoint ? '<span class="vide-tiret">—</span>' : `<span class="rang-pastille">${p.rang}</span>${p.egalite ? '<span class="egal" title="Égalité">É</span>' : ""}`}</td>
         <td><span class="nom">${esc(p.participant)}</span>${pastille}${dep}<span class="sous-ligne">${sousLigne}</span></td>
         <td class="num points">${p.points}</td>
         <td class="num chiffre opt">${p.buts}</td>

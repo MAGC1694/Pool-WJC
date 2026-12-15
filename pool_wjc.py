@@ -205,6 +205,11 @@ def _est_joueur(v: str) -> bool:
 
 def lire_selections(cfg: dict, avertissements: list[str]) -> list[Participant]:
     fichier = chemin_projet(cfg, cfg["fichier_selections"])
+    # IDEE-019 : les choix n'entrent dans le dépôt qu'à la mise en jeu du premier match. Avant, pas d'Excel :
+    # le site montre le compte à rebours.
+    if not fichier.exists():
+        log.info("Pas encore de sélections (%s) : affichage avant le premier match", fichier.name)
+        return []
     df = pd.read_excel(fichier, sheet_name=cfg.get("feuille_selections") or 0, dtype=object)
     df.columns = [str(c).strip() for c in df.columns]
 
@@ -942,7 +947,7 @@ def lire_remplacements(cfg: dict, avert: list) -> list[dict]:
                               "sortant": str(l["Sortant"]).strip(), "entrant": str(l["Entrant"]).strip(),
                               "date": pd.Timestamp(d).date().isoformat() if pd.notna(d) else None,
                               "note": "" if pd.isna(l.get("Note")) else str(l.get("Note"))})
-    except (ValueError, KeyError):
+    except (ValueError, KeyError, FileNotFoundError):
         pass  # pas d'onglet Remplacements : normal
     for r in liste:
         if not r.get("date"):
