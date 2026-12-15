@@ -2,6 +2,27 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.13.0",
+      "date": "2026-12-15",
+      "nouveautes": [
+        "Compte à rebours jusqu'au premier match du Mondial junior",
+        "Les participants et leurs choix restent secrets jusqu'à la mise en jeu du premier match",
+        "Plus de « 1 » partout : le classement s'affiche sans rang tant que personne n'a de point"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Compte à rebours en haut du Classement jusqu'au premier match (Tchéquie–Norvège, 26 décembre), à votre heure locale (IDEE-019).",
+          "Les participants et leurs choix ne sont publiés qu'à la mise en jeu du premier match, sans adresse courriel (IDEE-019)."
+        ],
+        "Modifié": [
+          "Tant qu'aucun point n'est marqué, le classement s'affiche en ordre alphabétique, sans rang ni couleurs de podium, avec le message « En attente du premier point » (IDEE-019)."
+        ],
+        "Retiré": [
+          "Les sélections d'exemple affichées sur le site."
+        ]
+      }
+    },
+    {
       "version": "1.12.1",
       "date": "2026-12-14",
       "nouveautes": [
