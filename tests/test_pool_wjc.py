@@ -555,3 +555,22 @@ def test_controle_stats(tmp_path):
     assert "UKR-AUT (2026-12-06) — score 2-1, mais buts.csv en compte 1-1" in av[0]
     assert "HUN-DEN" in av[1] and "aucun but" in av[1]
     assert "Leon Kolarik (AUT) — stats_joueurs.csv 0 B 2 A, sommaire des buts 0 B 1 A" in av[2]
+
+
+def test_avant_premier_match_sans_selections(tmp_path):
+    """IDEE-019 : sans Excel, aucun participant (pas d'erreur) ; les inscrits sont lus, commentaires exclus."""
+    (tmp_path / "inscrits.txt").write_text("# commentaire\nLouis B.\n\nPonik\nLouis B.\n", encoding="utf-8")
+    cfg = {"_racine": tmp_path, "fichier_selections": "absent.xlsx", "fichier_inscrits": "inscrits.txt"}
+    assert P.lire_selections(cfg, []) == []
+    assert P.lire_inscrits(cfg) == ["Louis B.", "Ponik"]
+
+
+def test_selections_publiees_sans_courriels():
+    """IDEE-019 : l'Excel publié dans le dépôt (public) ne contient aucune adresse courriel."""
+    import pandas as pd
+    f = RACINE_DEPOT / "data" / "selections.xlsx"
+    if not f.exists():
+        return
+    df = pd.read_excel(f, dtype=str)
+    assert not df.apply(lambda col: col.str.contains("@", regex=False, na=False)).any().any()
+    assert not any("messagerie" in c.lower() or "courriel" in c.lower() for c in df.columns)

@@ -1,0 +1,3 @@
+# IDEE-019 : participants inscrits au pool 2027, publiés AVANT la mise en jeu (noms seulement, jamais les choix).
+# Un nom par ligne, écrit comme dans le formulaire. Les choix (data/selections.xlsx) ne sont publiés
+# qu'après la mise en jeu du premier match, sans courriels (outils/preparer_selections.py).

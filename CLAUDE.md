@@ -163,6 +163,15 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
   2. ATTENDRE son « go ». Corriger au besoin (nom, surnom, égalité).
   3. Après le « go » : passer « hof_ajout_auto » à true dans config/config.json, commit « chore(data): HOF 2027 » sur
      main (données : pas de version), puis vérifier l'onglet HOF du site.
+- « Inscrits : nom, nom, … » (IDEE-019) : ajouter les noms à data/inscrits.txt (un par ligne, noms seulement),
+  commit « chore(data): inscrits » sur main. Ne JAMAIS publier un choix avant la mise en jeu du premier match.
+- « Sélections » (IDEE-019, + export Microsoft Forms joint), le 26 déc. au matin :
+  1. python outils/preparer_selections.py <export> : retire courriels et heures de soumission, vérifie (nombre de
+     choix, doublons, équipe, format « Prénom Nom (PAYS) ») ; montrer le rapport à l'administrateur, corriger avec lui.
+  2. NE RIEN PUBLIER avant la mise en jeu du premier match (26 déc. 2026, 13 h heure de Toronto ; voir l'horaire).
+     Si l'administrateur n'est pas là à 13 h : send_later dans la même conversation à 13 h 01 pour publier.
+  3. Après la mise en jeu : --ecrire, tests (dont « aucun @ »), commit « chore(data): sélections 2027 » sur main.
+     Le site révèle les choix à la mise à jour suivante (au plus 20 min) ; vérifier le Classement.
 - « Idée : … » → fiche au Roadmap + 2 à 4 questions (section 3). Aucun code.
 - « On travaille sur IDEE-00X » → branche, aperçu, attendre « OK », publier (section 6).
 - « Bogue : … » → fiche de type correction, puis même chemin qu'une idée (aperçu, « OK »).

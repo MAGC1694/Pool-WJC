@@ -203,8 +203,23 @@ def _est_joueur(v: str) -> bool:
     return bool(p and p[1]) and not _est_equipe(v)
 
 
+def lire_inscrits(cfg: dict) -> list[str]:
+    """IDEE-019 : noms des participants inscrits, publiés avant la mise en jeu, SANS leurs choix
+    (data/inscrits.txt, un nom par ligne ; # = commentaire)."""
+    f = chemin_projet(cfg, cfg.get("fichier_inscrits", "data/inscrits.txt"))
+    if not f.exists():
+        return []
+    noms = [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]
+    return list(dict.fromkeys(noms))
+
+
 def lire_selections(cfg: dict, avertissements: list[str]) -> list[Participant]:
     fichier = chemin_projet(cfg, cfg["fichier_selections"])
+    # IDEE-019 : les choix n'entrent dans le dépôt qu'à la mise en jeu du premier match. Avant, pas d'Excel :
+    # le site montre le compte à rebours et la liste des inscrits.
+    if not fichier.exists():
+        log.info("Pas encore de sélections (%s) : affichage avant le premier match", fichier.name)
+        return []
     df = pd.read_excel(fichier, sheet_name=cfg.get("feuille_selections") or 0, dtype=object)
     df.columns = [str(c).strip() for c in df.columns]
 
@@ -942,7 +957,7 @@ def lire_remplacements(cfg: dict, avert: list) -> list[dict]:
                               "sortant": str(l["Sortant"]).strip(), "entrant": str(l["Entrant"]).strip(),
                               "date": pd.Timestamp(d).date().isoformat() if pd.notna(d) else None,
                               "note": "" if pd.isna(l.get("Note")) else str(l.get("Note"))})
-    except (ValueError, KeyError):
+    except (ValueError, KeyError, FileNotFoundError):
         pass  # pas d'onglet Remplacements : normal
     for r in liste:
         if not r.get("date"):
@@ -1592,6 +1607,7 @@ def main(argv: list[str] | None = None) -> int:
     resultat = calculer(cfg, participants, index, matchs, historique, avert)
     repeches = {" ".join(sorted(normaliser(j["joueur"]).split())) + f"|{j['pays']}" for j in resultat["joueurs_repeches"]}
     resultat["horaire"] = horaire(cfg, matchs, repeches)
+    resultat["inscrits"] = lire_inscrits(cfg) if not participants else []   # IDEE-019
     bilan = bilan_tournoi(cfg, resultat["classement"], matchs, resultat["joueurs_repeches"], avert)
     if bilan:
         resultat["bilan"] = bilan
