@@ -798,3 +798,4 @@ h1 { letter-spacing: .005em; }
 @media (max-width: 760px) {
   .rebours__bloc { min-width: 64px; } .rebours__bloc b { font-size: 34px; }
 }
+.barre-outils[hidden], .table-cadre[hidden] { display: none; }
