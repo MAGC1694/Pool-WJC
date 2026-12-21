@@ -2,6 +2,18 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.13.1",
+      "date": "2026-12-21",
+      "nouveautes": [
+        "Le compte à rebours jusqu'au premier match affiche maintenant les secondes"
+      ],
+      "sections": {
+        "Modifié": [
+          "Le compte à rebours en haut du Classement affiche les secondes, qui défilent en direct ; à la mise en jeu, la carte change d'elle-même, sans recharger la page (IDEE-046)."
+        ]
+      }
+    },
+    {
       "version": "1.13.0",
       "date": "2026-12-15",
       "nouveautes": [
