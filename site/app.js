@@ -428,12 +428,14 @@
     return { premier, sansChoix, sansPoint, actif: sansPoint && !(d.horaire || []).some((m) => m.ronde === "finale" && m.joue) };
   }
   function rebours(cible) {
-    let ms = Math.max(0, cible - Date.now());
-    const j = Math.floor(ms / 864e5); ms -= j * 864e5;
-    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
-    const mn = Math.ceil(ms / 6e4);
+    // Secondes restantes, arrondies vers le haut : 0 s seulement à la mise en jeu.
+    let s = Math.max(0, Math.ceil((cible - Date.now()) / 1000));
+    const j = Math.floor(s / 86400); s -= j * 86400;
+    const h = Math.floor(s / 3600); s -= h * 3600;
+    const mn = Math.floor(s / 60); s -= mn * 60;
+    const deux = (v) => String(v).padStart(2, "0");
     const bloc = (v, u) => `<span class="rebours__bloc"><b>${v}</b><small>${u}</small></span>`;
-    return (j ? bloc(j, j > 1 ? "jours" : "jour") : "") + bloc(h, "h") + bloc(mn === 60 ? 59 : mn, "min");
+    return (j ? bloc(j, j > 1 ? "jours" : "jour") : "") + bloc(h, "h") + bloc(deux(mn), "min") + bloc(deux(s), "s");
   }
   function rendreAvantMatch(d) {
     const boite = $("#avant-match");
@@ -448,7 +450,7 @@
     let titre, corps;
     if (avant) {
       titre = "Premier match dans";
-      corps = `<div class="rebours">${rebours(ph.premier)}</div>
+      corps = `<div class="rebours" data-cible="${ph.premier.getTime()}">${rebours(ph.premier)}</div>
         ${m0 ? `<p class="avant-match__match">${drapeau(m0.equipe1)} ${esc(m0.nom1)} – ${esc(m0.nom2)} ${drapeau(m0.equipe2)}<br><small>${esc(quand)}</small></p>` : ""}`;
     } else if (ph.sansChoix) {
       titre = "Le tournoi est commencé";
@@ -893,4 +895,12 @@
   setInterval(charger, RAFRAICHIR_MS);
   // Chaque minute : âge de la mise à jour et indicateurs « En direct » (calculés d'après l'heure)
   setInterval(() => etat.donnees && rendreTout(), 60 * 1000);
+  // Compte à rebours : les secondes défilent ; à la mise en jeu, la carte se met à jour.
+  setInterval(() => {
+    const r = document.querySelector(".rebours[data-cible]");
+    if (!r || r.closest("[hidden]")) return;
+    const cible = Number(r.dataset.cible);
+    if (Date.now() >= cible) { etat.donnees && rendreTout(); return; }
+    r.innerHTML = rebours(cible);
+  }, 1000);
 })();
