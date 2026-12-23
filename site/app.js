@@ -110,7 +110,7 @@
       <div class="${s.encadre ? "pdj__encadre" : ""}">${(s.texte || []).map((t) => `<p>${enrichir(t)}</p>`).join("")}</div>`;
     }).join("") + (place ? "" : chiffres);
     const cl = j.classement?.length ? `
-      <h3><span class="pdj__ic" aria-hidden="true">≡</span>Le classement</h3>
+      <h3><span class="pdj__ic" aria-hidden="true">≡</span>Le classement${j.date ? ` au soir du ${esc(dateLongue(j.date))}` : ""}</h3>
       <table class="pdj__classement">${j.classement.map((c, i) => `<tr><td>${esc(c.rang ?? i + 1)}. ${esc(c.participant)}</td>
         <td class="num">${esc(c.points)} ${c.gain != null ? `<span class="pdj__gain">${c.gain >= 0 ? "+" : ""}${esc(c.gain)}</span>` : ""}</td></tr>`).join("")}</table>
       ${j.classement_note ? `<p>${enrichir(j.classement_note)}</p>` : ""}` : "";
