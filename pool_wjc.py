@@ -778,8 +778,12 @@ def controler_stats(cfg: dict, matchs: list[Match]) -> list[str]:
             continue
         n1 = sum(1 for b in buts if b["equipe"] == m.equipe1)
         n2 = sum(1 for b in buts if b["equipe"] == m.equipe2)
-        if (n1, n2) != (m.buts1, m.buts2):
-            avert.append(f"Contrôle des stats : {nom} — score {m.buts1}-{m.buts2}, mais buts.csv en compte {n1}-{n2}")
+        attendus = [m.buts1, m.buts2]
+        if m.decision == "SO":   # tirs de barrage : le but gagnant compte au score, pas au sommaire des buts
+            attendus[0 if m.buts1 > m.buts2 else 1] -= 1
+        if (n1, n2) != tuple(attendus):
+            avert.append(f"Contrôle des stats : {nom} — score {m.buts1}-{m.buts2}" + (" (tirs de barrage)" if m.decision == "SO" else "")
+                         + f", mais buts.csv en compte {n1}-{n2}")
         for b in buts:
             for j, i in [(b["buteur"], 0)] + [(a, 1) for a in b["passes"]]:
                 if j:
@@ -1045,7 +1049,8 @@ def calculer(cfg: dict, participants: list[Participant], index: dict[str, StatJo
     def stats_courantes(nom, pays) -> tuple[StatJoueur | None, list[int]]:
         s, methode = corr.trouver(nom, pays)
         if s is None:
-            if tournoi_commence(cfg):
+            # Alerte seulement si l'équipe du joueur a déjà joué (sinon, 0 point est normal) — répétition du 22 déc.
+            if tournoi_commence(cfg) and fiches.get(pays, {}).get("mj", 0) > 0:
                 introuvables.add(f"{nom} ({pays or '?'})")
             return None, [0, 0]
         return s, [s.buts, s.passes]

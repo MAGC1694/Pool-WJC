@@ -1,0 +1,88 @@
+# Options du Forms 2027 (IDEE-045), une par ligne, « Prénom Nom (PAYS) ». Une réponse absente de cette liste
+# (réponse « Autre » ou faute) est signalée par outils/preparer_selections.py.
+# Ronde 1 — MVP
+Cole Reschny (CAN)
+Brady Martin (CAN)
+Vojtěch Čihař (CZE)
+Eddie Genborg (SWE)
+# Ronde 2 — Quarts-arrières
+Daxon Rudolph (CAN)
+Chase Reid (USA)
+Vladimír Dravecký (CZE)
+Sascha Boumedienne (SWE)
+# Ronde 3 — Quarts-arrières 2
+Luka Radivojevič (SVK)
+Radim Mrtka (CZE)
+Axel Elofsson (SWE)
+Juho Piiparinen (FIN)
+Keaton Verhoeff (CAN)
+# Ronde 4 — Team Canada A
+Landon DuPont (CAN)
+Dima Zhilkin (CAN)
+Caleb Desnoyers (CAN)
+Braeden Cootes (CAN)
+# Ronde 5 — Team Canada B
+Caleb Malhotra (CAN)
+Tynan Lawrence (CAN)
+Maddox Schultz (CAN)
+Mathis Preston (CAN)
+# Ronde 6 — Team USA
+Wyatt Cullen (USA)
+Ethan Wyttenbach (USA)
+L.J. Mooney (USA)
+Mikey Berchild (USA)
+# Ronde 7 — Les Tchèques
+Adam Benák (CZE)
+Adam Novotný (CZE)
+Václav Nestrašil (CZE)
+Tomáš Poletín (CZE)
+# Ronde 8 — Tre Kronor
+Viktor Klingsell (SWE)
+Eric Nilson (SWE)
+Theo Stockselius (SWE)
+Alexander Command (SWE)
+# Ronde 9 — Suomi
+Oscar Hemming (FIN)
+Oliver Suvanto (FIN)
+Max Westergård (FIN)
+Matias Vanhanen (FIN)
+# Ronde 10 — Slovaquie
+Adam Nemec (SVK)
+Tomáš Chrenko (SVK)
+Tobias Tomík (SVK)
+Ján Chovan (SVK)
+# Ronde 11 — 2027 draft class
+Milan Sundström (SWE)
+Jonah Neuenschwander (SUI)
+Bosse Meijer (SWE)
+Petr Tomek (CZE)
+# Ronde 12 — Les négligés
+Lars Steiner (SUI)
+David Lewandowski (GER)
+Niklas Aaram-Olsen (NOR)
+Roberts Naudiņš (LAT)
+# Ronde 13 — Wildcard attaquants
+Maddox Dagenais (CAN)
+JP Hurlbert (USA)
+Carter Sanderson (USA)
+Cullen Potter (USA)
+Jan Matouš Kucharčík (CZE)
+Gustav Hillström (SWE)
+Paavo Fugleberg (FIN)
+Timothy Kazda (SVK)
+Maxime Sauthier (SUI)
+Dustin Willhöft (GER)
+Tinus Luc Koblar (NOR)
+# Ronde 14 — Wildcard défenseurs
+Carson Carels (CAN)
+Ryan Lin (CAN)
+Cameron Reid (CAN)
+Henry Brzustewicz (USA)
+Asher Barnett (USA)
+Ondřej Ruml (CZE)
+Malte Gustafsson (SWE)
+Lasse Boelius (FIN)
+Adam Goljer (SVK)
+Filip Kovalčík (SVK)
+Elia Pedrotti (SUI)
+Carlos Händel (GER)

@@ -572,3 +572,21 @@ def test_selections_publiees_sans_courriels():
     df = pd.read_excel(f, dtype=str)
     assert not df.apply(lambda col: col.str.contains("@", regex=False, na=False)).any().any()
     assert not any("messagerie" in c.lower() or "courriel" in c.lower() for c in df.columns)
+
+
+def test_controle_stats_tirs_de_barrage(tmp_path):
+    """Répétition du 22 déc. : en tirs de barrage, le but gagnant compte au score mais pas au sommaire des buts."""
+    m = tmp_path / "manuel"
+    m.mkdir()
+    (m / "buts.csv").write_text(
+        "ronde,equipe1,equipe2,temps,equipe,type,buteur,passe1,passe2\n"
+        "preliminaire,SUI,NOR,10:00,SUI,EQ,Lars Steiner (SUI),,\n"
+        "preliminaire,SUI,NOR,20:00,NOR,EQ,Niklas Aaram-Olsen (NOR),,\n", encoding="utf-8")
+    (m / "stats_joueurs.csv").write_text(
+        "joueur,buts,passes,mj\nLars Steiner (SUI),1,0,1\nNiklas Aaram-Olsen (NOR),1,0,1\n", encoding="utf-8")
+    (m / "feuilles_traitees.csv").write_text("match,date,score,fichier,traite_le\nMatch 7 SUI-NOR,x,x,x,x\n", encoding="utf-8")
+    cfg = {"dossier_manuel": "manuel", "_racine": tmp_path}
+    so = P.Match("preliminaire", "SUI", "NOR", 2, 1, debut="2026-12-27T16:00", decision="SO")
+    assert P.controler_stats(cfg, [so]) == []
+    reg = P.Match("preliminaire", "SUI", "NOR", 2, 1, debut="2026-12-27T16:00", decision="REG")
+    assert len(P.controler_stats(cfg, [reg])) == 1

@@ -27,6 +27,13 @@ COLONNES_RETIREES = ("messagerie", "courriel", "e-mail", "email", "heure de déb
                      "heure de la dernière modification", "start time", "completion time", "last modified")
 
 
+def lire_liste(nom: str) -> list[str]:
+    f = RACINE / "data" / nom
+    if not f.exists():
+        return []
+    return [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+
+
 def nettoyer(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
     retirees = []
     for c in list(df.columns):
@@ -67,6 +74,19 @@ def main() -> int:
             avert.append(f"{p.nom} : le même joueur choisi deux fois")
         if not p.equipe:
             avert.append(f"{p.nom} : aucune équipe nationale")
+    # Répétition du 22 déc. : réponses « Autre » et noms absents des alignements officiels
+    options = {P.cle_joueur(*P.parser_joueur(o)) for o in lire_liste("forms_2027_options.txt")}
+    alignements = {}
+    for l in lire_liste("alignements_2027.csv")[1:]:
+        pays, nom = l.split(",", 1)
+        alignements.setdefault(pays, set()).add(P.cle_joueur(nom, pays))
+    for p in participants:
+        for (nom, pays), brut in zip(p.choix, p.choix_bruts):
+            k = P.cle_joueur(nom, pays)
+            if options and k not in options:
+                avert.append(f"{p.nom} : « {brut} » n'est pas une option du Forms (réponse « Autre » ?) — vérifier l'orthographe")
+            if alignements and k not in alignements.get(pays, set()):
+                avert.append(f"{p.nom} : « {brut} » introuvable dans l'alignement {pays} — 0 point assuré si le nom ne concorde pas")
     print("\nJoueurs les plus choisis : " + ", ".join(f"{j} ({n})" for j, n in compte.most_common(5)))
     print("\nÀ vérifier :" if avert else "\nAucun problème détecté.")
     for a in dict.fromkeys(avert):
