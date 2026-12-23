@@ -2,6 +2,23 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.13.2",
+      "date": "2026-12-22",
+      "nouveautes": [
+        "Le classement du Daily report indique maintenant le soir auquel il correspond",
+        "Aucun remplacement en 2027 : tous les joueurs choisis comptent jusqu'à la fin, même blessés"
+      ],
+      "sections": {
+        "Corrigé": [
+          "Le classement affiché dans le Daily report porte maintenant sa date (« au soir du … »), pour ne pas le confondre avec le classement du moment.",
+          "Corrections trouvées pendant la répétition générale du 22 décembre : un match gagné en tirs de barrage n'est plus signalé à tort, les alertes de joueurs sans statistiques ne visent que les équipes qui ont déjà joué, et les réponses « Autre » du formulaire sont vérifiées avant la publication des choix."
+        ],
+        "Modifié": [
+          "Aucun remplacement de joueur en 2027 : tous les joueurs choisis comptent jusqu'à la fin du tournoi, même s'ils sont blessés. L'étiquette « Blessé » reste, à titre informatif."
+        ]
+      }
+    },
+    {
       "version": "1.13.1",
       "date": "2026-12-21",
       "nouveautes": [
