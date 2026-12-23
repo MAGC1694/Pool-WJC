@@ -85,9 +85,10 @@ Quand je dis « Revue roadmap » :
   (plan A, décidé le 2026-12-06), dans data/…/manuel/stats_joueurs.csv (session « Feuilles de match »).
   Option automatique explorée jusqu'au bilan du 13 déc. (IDEE-003).
 - Données de l'administrateur pendant le tournoi (décision du 14 déc. 2026, IDEE-001 abandonnée pour 2027) :
-  blessés, remplacements et corrections de résultats passent par une conversation avec Claude (sessions
-  « Blessé », « Remplacement », ou « Correction : … »), qui vérifie les noms avant de publier dans
-  config/remplacements.json ou data/manuel/resultats.csv. Repli si Claude est indisponible : fiche
+  blessés et corrections de résultats passent par une conversation avec Claude (sessions « Blessé » ou
+  « Correction : … »), qui vérifie les noms avant de publier dans config/remplacements.json (clé « blesses »)
+  ou data/manuel/resultats.csv. AUCUN REMPLACEMENT en 2027 (décision du 22 déc. 2026) : tous les joueurs
+  choisis comptent jusqu'à la fin, même blessés ; l'étiquette « Blessé » est informative seulement. Repli si Claude est indisponible : fiche
   « Dépannage – Pool Mondial junior » → https://claude.ai/artifact/F82vGSbCWmjeCS6xY4PjtV
 - Site : site/ (index.html, style.css, app.js) publié par .github/workflows/mise-a-jour.yml toutes les
   heures pendant le tournoi ; ?admin dans l'adresse affiche les avertissements.
@@ -103,6 +104,8 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
       colonne date AAAA-MM-JJ à remplir quand deux équipes se rencontrent plus d'une fois dans la même ronde,
       ex. série de classement, IDEE-036) :
       c'est le sommaire affiché en touchant le résultat dans l'onglet Horaire (IDEE-012).
+      Tirs de barrage : le but gagnant (GWS) n'est PAS inscrit dans buts.csv ni dans les stats (pas un but de joueur) ;
+      le contrôle automatique en tient compte (score 3-2 TB = 2-2 au sommaire).
   3. Ajouter aux TOTAUX CUMULÉS de data/…/manuel/stats_joueurs.csv (« Prénom Nom (PAYS) », nom identique au choix
      du participant), ajouter une ligne à feuilles_traitees.csv, commit « chore(data): … » directement sur main
      (données, pas de code : pas d'aperçu requis).
@@ -142,6 +145,10 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
      fin du tournoi, avec 1 ou 2 paragraphes (les prédictions peuvent changer d'un jour à l'autre ; dire pourquoi).
      Ton : sérieux avec des passages taquins ; mordant permis pour la pire journée, sur les choix et les résultats,
      jamais sur la personne. Seul **gras** est permis dans le texte.
+     Contexte (répétition du 22 déc.) : chaque participant nommé est situé (rang et points au soir de la journée,
+     ex. « Charly Cazes, 3e à égalité avec 14 points ») ; une comparaison, dans les prédictions surtout, se fait
+     entre participants proches au classement, et dit pourquoi ; un titre comme « tombe au fond » doit être vrai
+     au soir de la journée ET le rester lisible plus tard (préciser « après un soir », « au soir du 26 »).
   3. Montrer le texte à l'administrateur dans la conversation et ATTENDRE son approbation (« OK » ou corrections).
   4. Après le « OK » : commit « chore(data): Daily report AAAA-MM-JJ » sur main (données : pas de version).
 - « Tournament report » (IDEE-038, adopté le 2026-12-14) : le soir de la finale, une fois toutes les feuilles de match
@@ -165,7 +172,9 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
      main (données : pas de version), puis vérifier l'onglet HOF du site.
 - « Sélections » (IDEE-019, + export Microsoft Forms joint), le 26 déc. au matin :
   1. python outils/preparer_selections.py <export> : retire courriels et heures de soumission, vérifie (nombre de
-     choix, doublons, équipe, format « Prénom Nom (PAYS) ») ; montrer le rapport à l'administrateur, corriger avec lui.
+     choix, doublons, équipe, format « Prénom Nom (PAYS) »), signale toute réponse hors des options du Forms
+     (data/forms_2027_options.txt : réponse « Autre » ou faute) et tout nom absent des alignements
+     (data/alignements_2027.csv, à mettre à jour le 24 déc.) ; montrer le rapport à l'administrateur, corriger avec lui.
   2. NE RIEN PUBLIER (ni choix ni noms des participants) avant la mise en jeu du premier match (26 déc. 2026, 13 h heure de Toronto ; voir l'horaire).
      Si l'administrateur n'est pas là à 13 h : send_later dans la même conversation à 13 h 01 pour publier.
   3. Après la mise en jeu : --ecrire, tests (dont « aucun @ »), commit « chore(data): sélections 2027 » sur main.
@@ -173,9 +182,9 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
 - « Idée : … » → fiche au Roadmap + 2 à 4 questions (section 3). Aucun code.
 - « On travaille sur IDEE-00X » → branche, aperçu, attendre « OK », publier (section 6).
 - « Bogue : … » → fiche de type correction, puis même chemin qu'une idée (aperçu, « OK »).
-- « Blessé : Prénom Nom (PAYS) » ou « Remplacement : A → B pour <participant> à partir du <date> » →
-  vérifier que le joueur existe dans stats_joueurs.csv ou parmi les choix, et le nom exact du participant,
-  puis mise à jour de config/remplacements.json (données : publication directe, puis confirmation).
+- « Blessé : Prénom Nom (PAYS) » → vérifier que le joueur existe dans stats_joueurs.csv ou parmi les choix, puis
+  l'ajouter à « blesses » dans config/remplacements.json (données : publication directe, puis confirmation).
+  Pas de remplacement en 2027 : si l'administrateur en demande un, rappeler la décision du 22 déc. 2026.
 - « Correction : <match> <score> (REG/OT/SO) » → ligne dans data/manuel/resultats.csv (ronde,equipe1,equipe2,
   buts1,buts2,decision ; ordre des équipes comme dans l'horaire), publication directe, puis confirmation.
 - « Rédige l'annonce » → section 2. « Revue roadmap » → section 4.
