@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-26T14:37:04.126159-06:00",
+ "recupere_le": "2026-12-26T15:14:44.805941-06:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -106,8 +106,8 @@
    "ronde": "preliminaire",
    "equipe1": "CZE",
    "equipe2": "NOR",
-   "buts1": null,
-   "buts2": null,
+   "buts1": 8,
+   "buts2": 3,
    "decision": "REG",
    "debut": "2026-12-26T12:00",
    "numero": 1
