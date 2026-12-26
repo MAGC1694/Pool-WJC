@@ -5,7 +5,7 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-26T18:19:16+00:00",
+ "mis_a_jour": "2026-12-26T18:24:45+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -17,7 +17,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-26T12:19:16.423044-06:00"
+   "donnees_du": "2026-12-26T12:24:45.142849-06:00"
   }
  },
  "bareme": {
@@ -2983,8 +2983,8 @@
     },
     {
      "ronde": 10,
-     "joueur": "Juho Piiparinen",
-     "pays": "FIN",
+     "joueur": "Axel Elofsson",
+     "pays": "SWE",
      "debut": null,
      "fin": null,
      "buts": 0,
@@ -5587,6 +5587,7 @@
    "choisi_par": [
     "Eli",
     "Alex Charb",
+    "Louis Baillargeon",
     "Hakim"
    ]
   },
@@ -5962,20 +5963,6 @@
     "Brisson",
     "Louis-Charles Gaudreau",
     "Charly Caz"
-   ]
-  },
-  {
-   "joueur": "Juho Piiparinen",
-   "pays": "FIN",
-   "trouve": false,
-   "mj": 0,
-   "buts": 0,
-   "passes": 0,
-   "points": 0,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "Louis Baillargeon"
    ]
   },
   {
