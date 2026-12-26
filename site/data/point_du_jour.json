@@ -1,0 +1,64 @@
+{
+  "_aide": "IDEE-029 : le Daily report. Écrit par Claude (session « Daily report »), approuvé par l'administrateur avant publication. Un élément par jour dans « jours » ; le plus récent s'affiche. Texte : **gras** permis, rien d'autre.",
+  "jours": [
+    {
+      "date": "2026-12-25",
+      "titre": "Draft report : 21 directeurs généraux, 20 Canada et un pari tchèque",
+      "chapeau": "Le repêchage 2027 est terminé. 294 choix, 63 joueurs différents, et un consensus si fort sur Team Canada qu'il faudra chercher ailleurs pour faire la différence.",
+      "sections": [
+        {
+          "icone": "★",
+          "titre": "Les chouchous",
+          "texte": [
+            "**Caleb Malhotra (CAN)** est le joueur le plus populaire du pool : 15 participants sur 21 l'ont pris en ronde 5. Suivent **Caleb Desnoyers (CAN)** et **Tomáš Chrenko (SVK)**, avec 13 choix chacun, puis **Ethan Wyttenbach (USA)**, avec 11.",
+            "En ronde MVP, **Brady Martin (CAN)** l'emporte de justesse sur Cole Reschny, 9 choix contre 7. Vojtěch Čihař en a 4. Eddie Genborg, lui, n'a qu'un seul partisan : Mathieu (dit l'oracle) Dumulon-Lauzière. Un oracle, ça ne suit pas la foule."
+          ]
+        },
+        {
+          "icone": "⚖",
+          "titre": "Les rondes qui ont divisé",
+          "texte": [
+            "La ronde Team USA s'est jouée à 11 contre 10 entre Wyttenbach et Wyatt Cullen. Chez les négligés, égalité parfaite : 9 pour **Lars Steiner (SUI)**, 9 pour **David Lewandowski (GER)**. En ronde 3, Radivojevič (7) devance de peu Dravecký (6)."
+          ]
+        },
+        {
+          "icone": "◆",
+          "titre": "Les choix uniques",
+          "texte": [
+            "Douze joueurs n'ont été choisis qu'une seule fois. Mention spéciale à **JS qui connait fuckall joueurs!!!**, seul à miser sur Bosse Meijer (SWE) et sur le Norvégien Niklas Aaram-Olsen : pour quelqu'un qui dit ne connaître aucun joueur, il en connaît deux que personne d'autre n'a vus.",
+            "Les autres solitaires : Zhilkin (Anthony Jennis), Cootes (Paul-Raph), Poletín (Laurence Turbide-Paquet), Westergård (Eli), Mrtka (Louis Baillargeon), Kazda (Alex Gagnon), McKinney (Louis-Charles Gaudreau), Sanderson (Charly Caz) et Brzustewicz (Valérie Morinzki)."
+          ]
+        },
+        {
+          "icone": "⚑",
+          "titre": "La nation",
+          "texte": [
+            "Vingt participants ont choisi le **Canada** comme équipe nationale. Les points d'équipe ne départageront donc presque personne, sauf **Frédéric Arsenault I**, seul à miser sur la **Tchéquie**. Si les Tchèques battent le Canada un soir, il sera le seul à sourire au classement.",
+            "Côté joueurs, le Canada fournit 80 des 294 choix. Noah est le plus patriote, avec 7 Canadiens sur 14."
+          ]
+        },
+        {
+          "icone": "≈",
+          "titre": "Les jumeaux et les opposés",
+          "texte": [
+            "**Mikka** et **Will Roy** ont 10 joueurs en commun sur 14 : ils vont passer le tournoi à se regarder dans le miroir. À l'autre bout, Marc n'a aucun joueur en commun ni avec Laurence Turbide-Paquet ni avec Charly Caz.",
+            "Laurence a l'équipe la plus originale du pool : elle a laissé passer Malhotra, le choix de tout le monde, pour Tynan Lawrence. Will Roy, Mikka et Alex Gagnon ont les équipes les plus proches du consensus."
+          ]
+        }
+      ],
+      "predictions": {
+        "or": "Noah",
+        "argent": "Will Roy",
+        "bronze": "Frédéric Arsenault I",
+        "bas_fonds": [
+          "JS qui connait fuckall joueurs!!!",
+          "Laurence Turbide-Paquet"
+        ],
+        "texte": [
+          "Je mets **Noah** en tête parce qu'il a le plus de Canadiens (7), dont Reschny, DuPont, Malhotra et Rudolph : face aux équipes plus faibles du groupe, ce sont eux qui risquent d'empiler les points. **Will Roy** suit avec l'équipe du consensus : peu de risque, beaucoup de vedettes. **Frédéric Arsenault I** complète le podium avec le seul vrai pari du pool, la Tchéquie, appuyée par Čihař, DuPont et Wyttenbach.",
+          "Dans les bas-fonds, je place **JS** et **Laurence**, les deux équipes les plus originales. Originalité ne veut pas dire mauvaise équipe : si leurs paris rapportent, ce sont eux qui me feront mentir les premiers. Ces prédictions changeront au fil des soirs."
+        ]
+      }
+    }
+  ]
+}
