@@ -5,7 +5,7 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-27T05:44:38+00:00",
+ "mis_a_jour": "2026-12-27T06:22:35+00:00",
  "sources": {
   "joueurs": {
    "statut": "attente",
@@ -20,7 +20,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-26T23:44:37.991450-06:00"
+   "donnees_du": "2026-12-27T00:22:35.808987-06:00"
   }
  },
  "bareme": {
@@ -8316,5 +8316,18 @@
    }
   ]
  },
- "avertissements": []
+ "avertissements": [
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Axel Elofsson (SWE)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Carter Sanderson (USA)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Chase Reid (USA)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Cole McKinney (USA)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Cullen Potter (USA)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : David Lewandowski (GER)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Ethan Wyttenbach (USA)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Henry Brzustewicz (USA)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Max Calce (GER)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Sammy Nelson (USA)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Tommy Bleyl (USA)",
+  "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Wyatt Cullen (USA)"
+ ]
 }
