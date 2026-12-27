@@ -629,6 +629,6 @@ def test_options_2027_concordent_avec_les_choix(tmp_path):
     assert len(offertes) == 14
     for i, titre in enumerate(cfg["_titres_rondes"]):
         n = int(titre.split()[1])
-        if n <= 10:
+        if n <= 12:   # « Autre » seulement dans les rondes 13 et 14
             offerts = {P._cle_nom(*o) for o in offertes[n]["options"]}
             assert {P._cle_nom(*p.choix[i]) for p in participants} <= offerts, titre
