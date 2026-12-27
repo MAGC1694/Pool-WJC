@@ -519,7 +519,7 @@
         `<span class="choix__hist">↳ remplace ${esc(h.joueur)}${h.blesse ? " (blessé)" : ""} : ${h.points} pt${h.points > 1 ? "s" : ""} conservé${h.points > 1 ? "s" : ""} (avant le ${dateCourte(h.fin)})${c.note ? ` · ${esc(c.note)}` : ""}</span>`).join("");
       const absent = c.trouve ? "" : `<span class="introuvable" title="Aucune statistique trouvée pour ce nom">sans stats</span>`;
       return `
-        <div class="choix">
+        <div class="choix${attrComparer([c.ronde], c, p.participant)}>
           <span class="choix__ronde">R${c.ronde}</span>
           <span class="choix__nom ${c.statut === "elimine" ? "elimine-texte" : ""}"><strong>${esc(c.joueur)}</strong>${rond(direct.has(c.pays))}${code(c.pays)}${absent}<span class="choix__mini">${c.buts} B · ${c.passes} A · ${c.mj} MJ</span>${hist}</span>
           <span class="choix__stat choix__stat--mj">${c.mj} <small>MJ</small></span>
@@ -543,6 +543,47 @@
     return `<div class="detail">${lignesJoueurs}${ligneEquipe}</div>`;
   }
 
+  // ─── IDEE-049 : toucher un joueur ouvre les autres choix de sa ronde ───
+  const memeJoueur = (a, b) => a.joueur === b.joueur && a.pays === b.pays;
+  const rondesDe = (x) => (etat.donnees?.rondes || [])
+    .filter((r) => r.joueurs.some((j) => memeJoueur(j, x) && j.choisi_par.length)).map((r) => r.ronde);
+  // Termine l'attribut class et ajoute le reste ; sans données de ronde, la ligne reste non cliquable
+  function attrComparer(rondes, x, participant = "") {
+    const connues = rondes.filter((n) => (etat.donnees?.rondes || []).some((r) => r.ronde === n));
+    if (!connues.length) return '"';
+    return ` comparable" data-comparer="${esc(JSON.stringify({ rondes: connues, joueur: x.joueur, pays: x.pays, participant }))}" tabindex="0" role="button" aria-haspopup="dialog" title="Voir les autres choix de la ronde"`;
+  }
+  function ouvrirComparaison(brut) {
+    const cible = JSON.parse(brut);
+    const rondes = etat.donnees.rondes.filter((r) => cible.rondes.includes(r.ronde));
+    const joues = new Map((etat.donnees.equipes || []).map((e) => [e.code, e.mj]));
+    const fenetre = $("#comparaison");
+    $("#titre-comparaison").textContent = rondes.map((r) => r.titre).join(" · ");
+    $(".nouveautes__corps", fenetre).innerHTML = rondes.map((r) => `
+      ${rondes.length > 1 ? `<h3>${esc(r.titre)}</h3>` : ""}
+      <ul class="comparaison__liste">${r.joueurs.map((j) => {
+        const vise = memeJoueur(j, cible);
+        const note = joues.get(j.pays) ? "" : '<span class="comparaison__note">pas encore joué</span>';
+        const qui = j.choisi_par.map((n) => n === cible.participant ? `<b>${esc(n)}</b>` : esc(n)).join(", ");
+        return `<li class="comparaison__joueur${vise ? " comparaison__joueur--vise" : ""}"${vise ? ' aria-current="true"' : ""}>
+          <span class="comparaison__nom"><strong>${esc(j.joueur)}</strong>${code(j.pays)}${j.autre ? '<span class="comparaison__note">réponse « Autre »</span>' : ""}${note}</span>
+          <span class="comparaison__pts">${j.points}<small> pt${j.points > 1 ? "s" : ""}</small></span>
+          <span class="comparaison__qui">${qui ? `Choisi par ${qui}` : "Choisi par personne"}</span>
+        </li>`;
+      }).join("")}</ul>`).join("");
+    fenetre.showModal();
+    $(".nouveautes__corps", fenetre).scrollTop = 0;
+  }
+  document.addEventListener("click", (ev) => {
+    if (ev.target.closest("#fermer-comparaison") || ev.target.id === "comparaison") return $("#comparaison").close();
+    const el = ev.target.closest("[data-comparer]");
+    if (el) ouvrirComparaison(el.dataset.comparer);
+  });
+  document.addEventListener("keydown", (ev) => {
+    const el = ev.target.closest?.("[data-comparer]");
+    if (el && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); ouvrirComparaison(el.dataset.comparer); }
+  });
+
   // ─── Équipes et joueurs ───
   function rendreEquipes(d) {
     const direct = enDirect();
@@ -560,7 +601,7 @@
     const direct = enDirect();
     const j = d.joueurs_repeches || [];
     $("#table-joueurs tbody").innerHTML = j.length ? j.map((x) => `
-      <tr>
+      <tr class="${attrComparer(rondesDe(x), x)}>
         <td class="${x.statut === "elimine" ? "elimine-texte" : ""}"><strong>${esc(x.joueur)}</strong>${x.trouve ? "" : ' <span class="introuvable" style="color:var(--ambre);font-size:12px">sans stats</span>'}</td>
         <td>${code(x.pays)}</td>
         <td class="num chiffre opt">${x.mj}</td><td class="num chiffre">${x.buts}</td><td class="num chiffre">${x.passes}</td>
