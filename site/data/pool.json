@@ -5,7 +5,7 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-27T23:32:18+00:00",
+ "mis_a_jour": "2026-12-27T23:55:47+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -18,7 +18,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-27T17:32:18.384032-06:00",
+   "donnees_du": "2026-12-27T17:55:47.709488-06:00",
    "corrections_manuelles": 1
   }
  },
@@ -1642,7 +1642,7 @@
      "buts": 0,
      "passes": 0,
      "points": 0,
-     "mj": 2,
+     "mj": 1,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -4182,7 +4182,7 @@
      "buts": 0,
      "passes": 0,
      "points": 0,
-     "mj": 2,
+     "mj": 1,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -5198,7 +5198,7 @@
      "buts": 0,
      "passes": 0,
      "points": 0,
-     "mj": 2,
+     "mj": 1,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -6329,7 +6329,7 @@
    "joueur": "Alexander Command",
    "pays": "SWE",
    "trouve": true,
-   "mj": 2,
+   "mj": 1,
    "buts": 0,
    "passes": 0,
    "points": 0,
