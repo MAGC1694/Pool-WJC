@@ -127,6 +127,10 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
      montrer l'écart à l'administrateur.
   6. Puis étapes 2b à 4 de la procédure ci-dessus (buts.csv, stats_joueurs.csv, feuilles_traitees.csv,
      tests, commit « chore(data): … » sur main, résumé).
+  6b. Score absent de Wikipédia (décision du 27 déc. 2026) : si data/cache/matchs.json n'a pas encore le score d'un
+     match terminé, l'ajouter aussitôt dans data/manuel/resultats.csv, sans demander, seulement si le site de l'IIHF
+     et la feuille officielle donnent le même score final et la même décision (REG/OT/SO). Sinon, ne rien écrire et
+     montrer l'écart. Le mentionner dans le résumé.
   7. Si la journée est maintenant complète : rédiger aussitôt le Daily report (session « Daily report ») et le
      soumettre à l'approbation.
   Ne pas lancer de mise à jour manuelle du site après le push : le push déclenche déjà le workflow
