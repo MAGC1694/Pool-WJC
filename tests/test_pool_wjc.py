@@ -590,3 +590,45 @@ def test_controle_stats_tirs_de_barrage(tmp_path):
     assert P.controler_stats(cfg, [so]) == []
     reg = P.Match("preliminaire", "SUI", "NOR", 2, 1, debut="2026-12-27T16:00", decision="REG")
     assert len(P.controler_stats(cfg, [reg])) == 1
+
+
+# ── IDEE-049 : autres choix de la ronde ─────────────────────────────────────
+
+def test_comparer_rondes(tmp_path):
+    (tmp_path / "options.txt").write_text(
+        "# Aide\n# Ronde 1 — MVP\nAnna Un (CAN)\nBéa Deux (CAN)\n# Ronde 2 — Suomi\nJan Matouš Trois (FIN)\nEmil Karlsson (FIN)\n",
+        encoding="utf-8")
+    cfg = {"_racine": tmp_path, "fichier_options": "options.txt", "points": {"but": 1, "passe": 1},
+           "_titres_rondes": ["Ronde 2 - Suomi", "Ronde 1 - MVP"]}   # colonnes dans un autre ordre que le Forms
+    index = {P.cle_joueur(s.nom, s.pays): s for s in (
+        P.StatJoueur("Matouš Jan Trois", "FIN", 1, 2, 1), P.StatJoueur("Emil Karlssen", "FIN", 1, 4, 0),
+        P.StatJoueur("Béa Deux", "CAN", 1, 0, 1))}
+    def choix(r, nom, pays):
+        return {"ronde": r, "joueur": nom, "pays": pays, "historique": []}
+    resultat = {
+        "classement": [{"participant": "X", "choix": [choix(1, "Matouš Jan Trois", "FIN"), choix(2, "Zoé Autre", "USA")]}],
+        "joueurs_repeches": [{"joueur": "Matouš Jan Trois", "pays": "FIN", "points": 3},
+                             {"joueur": "Zoé Autre", "pays": "USA", "points": 5}]}
+    avert = []
+    suomi, mvp = P.comparer_rondes(cfg, resultat, index, avert)
+    assert (suomi["ronde"], suomi["titre"]) == (1, "Suomi")
+    assert [(j["joueur"], j["points"], j["choisi_par"], j["autre"]) for j in suomi["joueurs"]] == [
+        ("Matouš Jan Trois", 3, ["X"], False), ("Emil Karlsson", 0, [], False)]   # pas les points de Karlssen
+    assert len(avert) == 1
+    assert [(j["joueur"], j["points"], j["autre"]) for j in mvp["joueurs"]] == [
+        ("Zoé Autre", 5, True), ("Béa Deux", 1, False), ("Anna Un", 0, False)]
+    cfg["fichier_options"] = "absent.txt"
+    assert P.comparer_rondes(cfg, resultat, index, avert) == []
+
+
+def test_options_2027_concordent_avec_les_choix(tmp_path):
+    """Hors wildcards et réponses « Autre », chaque joueur choisi est offert dans sa ronde."""
+    cfg = P.charger_config(RACINE_DEPOT / "config" / "config.json")
+    participants = P.lire_selections(cfg, [])
+    offertes = P.lire_options_rondes(cfg)
+    assert len(offertes) == 14
+    for i, titre in enumerate(cfg["_titres_rondes"]):
+        n = int(titre.split()[1])
+        if n <= 10:
+            offerts = {P._cle_nom(*o) for o in offertes[n]["options"]}
+            assert {P._cle_nom(*p.choix[i]) for p in participants} <= offerts, titre

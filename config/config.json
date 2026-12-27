@@ -26,6 +26,7 @@
   },
   "fichier_selections": "data/selections.xlsx",
   "feuille_selections": null,
+  "fichier_options": "data/forms_2027_options.txt",
   "colonnes_participant": [
     "Nom",
     "Name",

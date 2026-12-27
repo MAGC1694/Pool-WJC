@@ -226,6 +226,7 @@ def lire_selections(cfg: dict, avertissements: list[str]) -> list[Participant]:
         (c for c in df.columns if c not in cols_rondes and c != col_nom
          and _part_valeurs(df[c], _est_equipe) >= 0.6), None)
     log.info("Excel : participant=%r, %d rondes, équipe=%r", col_nom, len(cols_rondes), col_equipe)
+    cfg["_titres_rondes"] = list(cols_rondes)   # IDEE-049 : relie chaque case à sa ronde du Forms
     if not cols_rondes:
         raise SystemExit("Aucune colonne de ronde détectée : renseignez 'colonnes_rondes' dans la config.")
 
@@ -1375,6 +1376,67 @@ def bilan_tournoi(cfg: dict, classement: list[dict], matchs: list[Match], joueur
 MEDAILLES = {1: "or", 2: "argent", 3: "bronze"}
 
 
+def lire_options_rondes(cfg: dict) -> dict[int, dict]:
+    """IDEE-049 : joueurs offerts dans chaque ronde du Forms, {numéro du Forms: {"titre", "options"}}.
+    Fichier : « # Ronde N — Titre », puis un « Prénom Nom (PAYS) » par ligne."""
+    f = chemin_projet(cfg, cfg["fichier_options"]) if cfg.get("fichier_options") else None
+    if not f or not f.exists():
+        return {}
+    rondes: dict[int, dict] = {}
+    courante = None
+    for ligne in f.read_text(encoding="utf-8").splitlines():
+        ligne = ligne.strip()
+        m = re.match(r"#\s*Ronde\s+(\d+)\s*[—–-]\s*(.+)$", ligne)
+        if m:
+            courante = rondes.setdefault(int(m.group(1)), {"titre": m.group(2).strip(), "options": []})
+        elif ligne and not ligne.startswith("#") and courante is not None:
+            joueur = parser_joueur(ligne)
+            if joueur and joueur[1]:
+                courante["options"].append(joueur)
+    return rondes
+
+
+def comparer_rondes(cfg: dict, resultat: dict, index: dict[str, StatJoueur], avert: list) -> list[dict]:
+    """IDEE-049 : pour chaque ronde du site, tous les joueurs offerts (plus les réponses « Autre »), leurs points
+    et qui les a choisis. Affichage seulement : ne change jamais le pointage."""
+    offertes = lire_options_rondes(cfg)
+    if not offertes or not resultat["classement"]:
+        return []
+    corr = Correspondance(index, cfg.get("alias_joueurs", {}))
+    bareme = cfg["points"]
+    fiches = {_cle_nom(j["joueur"], j["pays"]): j for j in resultat["joueurs_repeches"]}
+    rondes = []
+    for i, titre in enumerate(cfg.get("_titres_rondes", []), start=1):
+        m = re.match(r"\s*Ronde\s+(\d+)\b", titre)   # l'ordre des colonnes n'est pas celui des numéros du Forms
+        offerte = offertes.get(int(m.group(1))) if m else None
+        if not offerte:
+            continue
+        joueurs: dict[str, dict] = {}
+        for nom, pays in offerte["options"]:
+            stat, methode = corr.trouver(nom, pays)
+            if stat and methode.startswith("similarité") and _cle_nom(stat.nom, pays) not in fiches:
+                # Joueur jamais choisi : un simple air de famille ne suffit pas à lui donner les points d'un autre
+                avert.append(f"Comparaison des rondes : « {nom} ({pays}) » ressemble à « {stat.nom} » ({methode}) ; "
+                             f"ses points ne sont pas affichés")
+                stat = None
+            joueurs[_cle_nom(stat.nom if stat else nom, pays)] = {
+                "joueur": stat.nom if stat else nom, "pays": pays, "autre": False, "choisi_par": [],
+                "points": stat.buts * bareme["but"] + stat.passes * bareme["passe"] if stat else 0}
+        for p in resultat["classement"]:
+            case = next((c for c in p["choix"] if c["ronde"] == i), None)
+            if not case:
+                continue
+            choix = (case["historique"] or [case])[0]   # choix d'origine
+            k = _cle_nom(choix["joueur"], choix["pays"])
+            j = joueurs.setdefault(k, {"joueur": choix["joueur"], "pays": choix["pays"], "autre": True,
+                                       "choisi_par": [], "points": fiches[k]["points"] if k in fiches else 0})
+            j["choisi_par"].append(p["participant"])
+        rondes.append({"ronde": i, "titre": offerte["titre"],
+                       "joueurs": sorted(joueurs.values(), key=lambda j: (-j["points"], -len(j["choisi_par"]),
+                                                                          normaliser(j["joueur"])))})
+    return rondes
+
+
 def rang_final_equipes(matchs: list[Match], statuts: dict[str, str]) -> dict[str, int]:
     """Rang final approximatif de chaque équipe, pour le bris d'égalité du HOF :
     or 1, argent 2, bronze 3, perdant du match de bronze 4, perdant d'un quart 5, les autres 9."""
@@ -1602,6 +1664,9 @@ def main(argv: list[str] | None = None) -> int:
     resultat = calculer(cfg, participants, index, matchs, historique, avert)
     repeches = {" ".join(sorted(normaliser(j["joueur"]).split())) + f"|{j['pays']}" for j in resultat["joueurs_repeches"]}
     resultat["horaire"] = horaire(cfg, matchs, repeches)
+    rondes = comparer_rondes(cfg, resultat, index, avert)
+    if rondes:
+        resultat["rondes"] = rondes
     bilan = bilan_tournoi(cfg, resultat["classement"], matchs, resultat["joueurs_repeches"], avert)
     if bilan:
         resultat["bilan"] = bilan
