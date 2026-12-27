@@ -5,20 +5,22 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-27T00:58:24+00:00",
+ "mis_a_jour": "2026-12-27T01:57:20+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 38,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "CAN-SUI"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-26T18:58:24.523963-06:00"
+   "donnees_du": "2026-12-26T19:57:20.095557-06:00"
   }
  },
  "bareme": {
@@ -286,11 +288,11 @@
   },
   {
    "participant": "Louis-Charles Gaudreau",
-   "points": 10,
+   "points": 13,
    "pts_joueurs": 10,
    "buts": 3,
    "passes": 7,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Matias Vanhanen",
     "pays": "FIN",
@@ -526,12 +528,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 2,
@@ -540,11 +542,11 @@
   },
   {
    "participant": "Marc",
-   "points": 10,
+   "points": 13,
    "pts_joueurs": 10,
    "buts": 3,
    "passes": 7,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Matias Vanhanen",
     "pays": "FIN",
@@ -780,12 +782,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 2,
@@ -794,11 +796,11 @@
   },
   {
    "participant": "Brisson",
-   "points": 9,
+   "points": 12,
    "pts_joueurs": 9,
    "buts": 5,
    "passes": 4,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Vojtěch Čihař",
     "pays": "CZE",
@@ -1034,12 +1036,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 4,
@@ -1048,11 +1050,11 @@
   },
   {
    "participant": "Alex Gagnon",
-   "points": 8,
+   "points": 11,
    "pts_joueurs": 8,
    "buts": 2,
    "passes": 6,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Matias Vanhanen",
     "pays": "FIN",
@@ -1288,12 +1290,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 5,
@@ -1302,11 +1304,11 @@
   },
   {
    "participant": "Anthony Jennis",
-   "points": 8,
+   "points": 11,
    "pts_joueurs": 8,
    "buts": 4,
    "passes": 4,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oliver Suvanto",
     "pays": "FIN",
@@ -1542,12 +1544,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 5,
@@ -1556,11 +1558,11 @@
   },
   {
    "participant": "Laurence Turbide-Paquet",
-   "points": 8,
+   "points": 11,
    "pts_joueurs": 8,
    "buts": 2,
    "passes": 6,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oscar Hemming",
     "pays": "FIN",
@@ -1796,12 +1798,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 5,
@@ -1810,11 +1812,11 @@
   },
   {
    "participant": "Mathieu (dit l’oracle) Dumulon-Lauzière",
-   "points": 8,
+   "points": 11,
    "pts_joueurs": 8,
    "buts": 5,
    "passes": 3,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oliver Suvanto",
     "pays": "FIN",
@@ -2050,12 +2052,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 5,
@@ -2064,11 +2066,11 @@
   },
   {
    "participant": "Paul-Raph",
-   "points": 8,
+   "points": 11,
    "pts_joueurs": 8,
    "buts": 2,
    "passes": 6,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oscar Hemming",
     "pays": "FIN",
@@ -2304,12 +2306,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 5,
@@ -2318,11 +2320,11 @@
   },
   {
    "participant": "Charly Caz",
-   "points": 7,
+   "points": 10,
    "pts_joueurs": 7,
    "buts": 4,
    "passes": 3,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oliver Suvanto",
     "pays": "FIN",
@@ -2558,12 +2560,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 10,
@@ -2572,11 +2574,11 @@
   },
   {
    "participant": "JS qui connait fuckall joueurs!!!",
-   "points": 7,
+   "points": 10,
    "pts_joueurs": 7,
    "buts": 2,
    "passes": 5,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oscar Hemming",
     "pays": "FIN",
@@ -2812,12 +2814,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 10,
@@ -2826,11 +2828,11 @@
   },
   {
    "participant": "Mikka",
-   "points": 7,
+   "points": 10,
    "pts_joueurs": 7,
    "buts": 2,
    "passes": 5,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Matias Vanhanen",
     "pays": "FIN",
@@ -3066,12 +3068,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 10,
@@ -3080,11 +3082,11 @@
   },
   {
    "participant": "Valérie Morinzki",
-   "points": 7,
+   "points": 10,
    "pts_joueurs": 7,
    "buts": 2,
    "passes": 5,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Matias Vanhanen",
     "pays": "FIN",
@@ -3320,12 +3322,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 10,
@@ -3334,11 +3336,11 @@
   },
   {
    "participant": "Will Roy",
-   "points": 7,
+   "points": 10,
    "pts_joueurs": 7,
    "buts": 2,
    "passes": 5,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Matias Vanhanen",
     "pays": "FIN",
@@ -3574,12 +3576,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 10,
@@ -3588,11 +3590,11 @@
   },
   {
    "participant": "Chales-Olivier Deschênes",
-   "points": 6,
+   "points": 9,
    "pts_joueurs": 6,
    "buts": 2,
    "passes": 4,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Matias Vanhanen",
     "pays": "FIN",
@@ -3828,12 +3830,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 15,
@@ -3842,11 +3844,11 @@
   },
   {
    "participant": "Noah",
-   "points": 6,
+   "points": 9,
    "pts_joueurs": 6,
    "buts": 2,
    "passes": 4,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oscar Hemming",
     "pays": "FIN",
@@ -4082,12 +4084,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 15,
@@ -4096,11 +4098,11 @@
   },
   {
    "participant": "Ponik",
-   "points": 6,
+   "points": 9,
    "pts_joueurs": 6,
    "buts": 3,
    "passes": 3,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oscar Hemming",
     "pays": "FIN",
@@ -4336,12 +4338,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 15,
@@ -4350,11 +4352,11 @@
   },
   {
    "participant": "Alex Charb",
-   "points": 5,
+   "points": 8,
    "pts_joueurs": 5,
    "buts": 2,
    "passes": 3,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oscar Hemming",
     "pays": "FIN",
@@ -4590,12 +4592,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 18,
@@ -4604,11 +4606,11 @@
   },
   {
    "participant": "Hakim",
-   "points": 5,
+   "points": 8,
    "pts_joueurs": 5,
    "buts": 4,
    "passes": 1,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oliver Suvanto",
     "pays": "FIN",
@@ -4844,12 +4846,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 18,
@@ -4858,11 +4860,11 @@
   },
   {
    "participant": "Louis Baillargeon",
-   "points": 5,
+   "points": 8,
    "pts_joueurs": 5,
    "buts": 4,
    "passes": 1,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oliver Suvanto",
     "pays": "FIN",
@@ -5098,12 +5100,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 18,
@@ -5112,11 +5114,11 @@
   },
   {
    "participant": "Eli",
-   "points": 2,
+   "points": 5,
    "pts_joueurs": 2,
    "buts": 1,
    "passes": 1,
-   "pts_equipe": 0,
+   "pts_equipe": 3,
    "meilleur": {
     "joueur": "Václav Nestrašil",
     "pays": "CZE",
@@ -5352,12 +5354,12 @@
    "equipe": {
     "code": "CAN",
     "nom": "Canada",
-    "mj": 0,
-    "W": 0,
+    "mj": 1,
+    "W": 1,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 0,
+    "points": 3,
     "statut": "actif"
    },
    "rang": 21,
@@ -5380,6 +5382,19 @@
    "statut": "actif"
   },
   {
+   "code": "CAN",
+   "nom": "Canada",
+   "mj": 1,
+   "W": 1,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 7,
+   "bc": 3,
+   "points": 3,
+   "statut": "actif"
+  },
+  {
    "code": "FIN",
    "nom": "Finlande",
    "mj": 1,
@@ -5395,19 +5410,6 @@
   {
    "code": "GER",
    "nom": "Allemagne",
-   "mj": 0,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 0,
-   "bc": 0,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
-   "code": "CAN",
-   "nom": "Canada",
    "mj": 0,
    "W": 0,
    "OTW": 0,
@@ -5445,19 +5447,6 @@
    "statut": "actif"
   },
   {
-   "code": "SUI",
-   "nom": "Suisse",
-   "mj": 0,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 0,
-   "bc": 0,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
    "code": "USA",
    "nom": "États-Unis",
    "mj": 0,
@@ -5480,6 +5469,19 @@
    "L": 1,
    "bp": 2,
    "bc": 5,
+   "points": 0,
+   "statut": "actif"
+  },
+  {
+   "code": "SUI",
+   "nom": "Suisse",
+   "mj": 1,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 1,
+   "bp": 3,
+   "bc": 7,
    "points": 0,
    "statut": "actif"
   },
@@ -6599,7 +6601,7 @@
    ]
   }
  ],
- "matchs_joues": 2,
+ "matchs_joues": 3,
  "matchs_total": 20,
  "horaire": [
   {
@@ -6991,10 +6993,10 @@
    "equipe2": "SUI",
    "nom1": "Canada",
    "nom2": "Suisse",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 7,
+   "buts2": 3,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
