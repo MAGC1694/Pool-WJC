@@ -59,6 +59,222 @@
           "Dans les bas-fonds, je place **JS** et **Laurence**, les deux équipes les plus originales. Originalité ne veut pas dire mauvaise équipe : si leurs paris rapportent, ce sont eux qui me feront mentir les premiers. Ces prédictions changeront au fil des soirs."
         ]
       }
+    },
+    {
+      "date": "2026-12-26",
+      "titre": "Frédéric Arsenault I en tête après un soir, Eli déjà 16 points derrière",
+      "chapeau": "Quatre matchs, 37 buts et un trio finlandais qui a fait la soirée de presque tout le monde. Presque : il y a toujours quelqu'un pour choisir l'autre Finlandais.",
+      "scores": [
+        [
+          "CZE",
+          8,
+          "NOR",
+          3
+        ],
+        [
+          "SWE",
+          2,
+          "FIN",
+          5
+        ],
+        [
+          "CAN",
+          7,
+          "SUI",
+          3
+        ],
+        [
+          "USA",
+          6,
+          "GER",
+          3
+        ]
+      ],
+      "sections": [
+        {
+          "icone": "★",
+          "titre": "Le joueur du jour",
+          "texte": [
+            "**Matias Vanhanen (FIN)** : un but et quatre passes, donc un point sur chacun des cinq buts de la Finlande. Huit participants l'ont dans leur équipe, dont les deux premiers du classement.",
+            "Mention à **Braeden Cootes (CAN)**, trois buts contre la Suisse. Un seul participant y a cru : Paul-Raph, 11e à égalité avec 21 points."
+          ]
+        },
+        {
+          "icone": "⚑",
+          "titre": "La nation du jour",
+          "texte": [
+            "La **Finlande** bat la Suède 5-2, avec trois buts en avantage numérique. Vanhanen, Oliver Suvanto (trois buts) et Oscar Hemming ont marqué les cinq buts et récolté 13 points à eux trois.",
+            "Côté suédois, c'est moins joyeux : les deux buteurs, Pettersson et Sjöström, n'ont été repêchés par personne. Les 21 choix de la ronde Tre Kronor ont rapporté 3 points en tout, un pour chaque partisan de Theo Stockselius."
+          ]
+        },
+        {
+          "icone": "▲",
+          "titre": "La meilleure journée",
+          "texte": [
+            "**Frédéric Arsenault I, +28**, seul en tête. Dix de ses 14 joueurs ont au moins un point, et Vanhanen (5), Vojtěch Čihař (4) et Ethan Wyttenbach (4) en font 13 à eux seuls. Louis-Charles Gaudreau (2e, 27 points) et Marc (5e à égalité, 24 points) ont le même trio.",
+            "Son fameux pari tchèque, lui, n'a encore rien changé : la Tchéquie a gagné, le Canada aussi, et tout le monde a reçu ses 3 points."
+          ]
+        },
+        {
+          "icone": "▼",
+          "titre": "La pire journée",
+          "encadre": true,
+          "texte": [
+            "**Eli, +12**, 21e et dernier au soir du 26, à 3 points de Louis Baillargeon (20e, 15 points). Dans la ronde Suomi, 20 participants sur 21 ont pris Vanhanen, Suvanto ou Hemming. Eli a pris Max Westergård. Résultat : 1 point pour Westergård, contre 4 ou 5 pour chacun des trois autres.",
+            "Ses trois Suédois ont fait zéro point, dont Axel Elofsson, qui n'était même pas en uniforme. Aucun de ses 14 joueurs n'a dépassé 2 points. La bonne nouvelle : le Canada lui en a donné 3, soit le quart de sa récolte."
+          ]
+        },
+        {
+          "icone": "✕",
+          "titre": "Le flop",
+          "texte": [
+            "**Brady Martin (CAN)**, le premier choix de neuf participants : aucun point dans un match où le Canada a marqué sept fois. Il a quand même contribué à un but, celui de la Suisse, marqué pendant sa punition. Les trois derniers du classement l'ont tous les trois dans leur équipe.",
+            "À l'inverse, **JS qui connait fuckall joueurs!!!** est 8e à égalité avec 22 points, et ses deux choix que personne d'autre n'avait, Meijer et Aaram-Olsen, ont chacun un point. Le nom d'équipe commence à ressembler à de la fausse modestie."
+          ]
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "participant": "Frédéric Arsenault I",
+          "points": 28,
+          "gain": 28
+        },
+        {
+          "rang": 2,
+          "participant": "Louis-Charles Gaudreau",
+          "points": 27,
+          "gain": 27
+        },
+        {
+          "rang": 3,
+          "participant": "Brisson",
+          "points": 25,
+          "gain": 25
+        },
+        {
+          "rang": 3,
+          "participant": "Mikka",
+          "points": 25,
+          "gain": 25
+        },
+        {
+          "rang": 5,
+          "participant": "Alex Gagnon",
+          "points": 24,
+          "gain": 24
+        },
+        {
+          "rang": 5,
+          "participant": "Marc",
+          "points": 24,
+          "gain": 24
+        },
+        {
+          "rang": 7,
+          "participant": "Noah",
+          "points": 23,
+          "gain": 23
+        },
+        {
+          "rang": 8,
+          "participant": "Chales-Olivier Deschênes",
+          "points": 22,
+          "gain": 22
+        },
+        {
+          "rang": 8,
+          "participant": "JS qui connait fuckall joueurs!!!",
+          "points": 22,
+          "gain": 22
+        },
+        {
+          "rang": 8,
+          "participant": "Valérie Morinzki",
+          "points": 22,
+          "gain": 22
+        },
+        {
+          "rang": 11,
+          "participant": "Alex Charb",
+          "points": 21,
+          "gain": 21
+        },
+        {
+          "rang": 11,
+          "participant": "Charly Caz",
+          "points": 21,
+          "gain": 21
+        },
+        {
+          "rang": 11,
+          "participant": "Paul-Raph",
+          "points": 21,
+          "gain": 21
+        },
+        {
+          "rang": 11,
+          "participant": "Will Roy",
+          "points": 21,
+          "gain": 21
+        },
+        {
+          "rang": 15,
+          "participant": "Mathieu (dit l’oracle) Dumulon-Lauzière",
+          "points": 20,
+          "gain": 20
+        },
+        {
+          "rang": 15,
+          "participant": "Ponik",
+          "points": 20,
+          "gain": 20
+        },
+        {
+          "rang": 17,
+          "participant": "Anthony Jennis",
+          "points": 18,
+          "gain": 18
+        },
+        {
+          "rang": 17,
+          "participant": "Hakim",
+          "points": 18,
+          "gain": 18
+        },
+        {
+          "rang": 19,
+          "participant": "Laurence Turbide-Paquet",
+          "points": 16,
+          "gain": 16
+        },
+        {
+          "rang": 20,
+          "participant": "Louis Baillargeon",
+          "points": 15,
+          "gain": 15
+        },
+        {
+          "rang": 21,
+          "participant": "Eli",
+          "points": 12,
+          "gain": 12
+        }
+      ],
+      "classement_note": "Dimanche, le Canada est en congé : avec **Lettonie – Tchéquie (13 h)**, Frédéric Arsenault I est le seul qui peut gagner des points d'équipe. À **15 h 30, Slovaquie – Suède** lance le tournoi de Tomáš Chrenko, choisi par 13 participants. Suivent **Suisse – Norvège (18 h)** et **Allemagne – Finlande (20 h 30)**.",
+      "predictions": {
+        "or": "Louis-Charles Gaudreau",
+        "argent": "Frédéric Arsenault I",
+        "bronze": "Mikka",
+        "bas_fonds": [
+          "Eli",
+          "Louis Baillargeon"
+        ],
+        "texte": [
+          "Je change déjà d'idée. **Louis-Charles Gaudreau** n'est qu'à 1 point de **Frédéric Arsenault I**, avec le même trio de tête, mais il lui reste deux Slovaques à voir jouer (Chrenko et Radivojevič) contre un seul pour Frédéric. Et à long terme, je fais plus confiance au Canada qu'à la Tchéquie. Dimanche soir pourrait me donner tort très vite. Pour le bronze, je départage **Mikka** et Brisson, à égalité au 3e rang avec 25 points : Mikka a Vanhanen, et un Brady Martin qui ne peut que faire mieux.",
+          "**Noah**, mon champion d'avant-tournoi, est 7e avec 23 points. Ses sept Canadiens ont tous un point ou deux, mais aucun n'a explosé. Dans les bas-fonds, je sors JS, avec mes excuses, et je garde les deux derniers : **Eli** et **Louis Baillargeon** ont chacun trois Suédois sans point, dont Elofsson. Laurence Turbide-Paquet, 19e avec 16 points, s'en sauve de justesse grâce à Hemming."
+        ]
+      }
     }
   ]
 }
