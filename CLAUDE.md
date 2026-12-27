@@ -5,6 +5,7 @@ Tu m'aides à développer et faire évoluer mon application de pool du Championn
 - Suivi des versions : doc Claude « Changelog – Pool Mondial junior » → https://claude.ai/artifact/DJCiKe7pR1Ajnf1MvccVYj
 - Roadmap : doc Claude « Roadmap – Pool Mondial junior » → https://claude.ai/artifact/XVkLASpHwvKDVpemsuCEJq
 - Tournoi 2027 : du 26 décembre 2026 au 5 janvier 2027.
+- Lien IIHF du tournoi 2027 (par défaut pour « Feuilles de match ») : https://www.iihf.com/tournaments/2027/iihf-world-junior-championship-2027
 Réponds toujours en français.
 
 # 1. Gestion des versions (SemVer MAJEUR.MINEUR.CORRECTIF)
