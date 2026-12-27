@@ -5,20 +5,22 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-27T03:51:15+00:00",
+ "mis_a_jour": "2026-12-27T04:51:23+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 60,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "USA-GER"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-26T21:51:15.961107-06:00"
+   "donnees_du": "2026-12-26T22:51:23.005783-06:00"
   }
  },
  "bareme": {
@@ -5406,16 +5408,16 @@
    "statut": "actif"
   },
   {
-   "code": "GER",
-   "nom": "Allemagne",
-   "mj": 0,
-   "W": 0,
+   "code": "USA",
+   "nom": "États-Unis",
+   "mj": 1,
+   "W": 1,
    "OTW": 0,
    "OTL": 0,
    "L": 0,
-   "bp": 0,
-   "bc": 0,
-   "points": 0,
+   "bp": 6,
+   "bc": 3,
+   "points": 3,
    "statut": "actif"
   },
   {
@@ -5445,15 +5447,15 @@
    "statut": "actif"
   },
   {
-   "code": "USA",
-   "nom": "États-Unis",
-   "mj": 0,
+   "code": "GER",
+   "nom": "Allemagne",
+   "mj": 1,
    "W": 0,
    "OTW": 0,
    "OTL": 0,
-   "L": 0,
-   "bp": 0,
-   "bc": 0,
+   "L": 1,
+   "bp": 3,
+   "bc": 6,
    "points": 0,
    "statut": "actif"
   },
@@ -6599,7 +6601,7 @@
    ]
   }
  ],
- "matchs_joues": 3,
+ "matchs_joues": 4,
  "matchs_total": 20,
  "horaire": [
   {
@@ -7200,10 +7202,10 @@
    "equipe2": "GER",
    "nom1": "États-Unis",
    "nom2": "Allemagne",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 6,
+   "buts2": 3,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
