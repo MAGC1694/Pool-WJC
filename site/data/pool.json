@@ -5,7 +5,7 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-27T21:15:11+00:00",
+ "mis_a_jour": "2026-12-27T21:16:55+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -18,7 +18,8 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-27T15:15:11.287990-06:00"
+   "donnees_du": "2026-12-27T15:16:54.985996-06:00",
+   "corrections_manuelles": 1
   }
  },
  "bareme": {
@@ -32,11 +33,11 @@
  "classement": [
   {
    "participant": "Frédéric Arsenault I",
-   "points": 30,
+   "points": 33,
    "pts_joueurs": 27,
    "buts": 7,
    "passes": 20,
-   "pts_equipe": 3,
+   "pts_equipe": 6,
    "meilleur": {
     "joueur": "Vojtěch Čihař",
     "pays": "CZE",
@@ -272,12 +273,12 @@
    "equipe": {
     "code": "CZE",
     "nom": "Tchéquie",
-    "mj": 1,
-    "W": 1,
+    "mj": 2,
+    "W": 2,
     "OTW": 0,
     "OTL": 0,
     "L": 0,
-    "points": 3,
+    "points": 6,
     "statut": "actif"
    },
    "rang": 1,
@@ -5369,14 +5370,14 @@
   {
    "code": "CZE",
    "nom": "Tchéquie",
-   "mj": 1,
-   "W": 1,
+   "mj": 2,
+   "W": 2,
    "OTW": 0,
    "OTL": 0,
    "L": 0,
-   "bp": 8,
-   "bc": 3,
-   "points": 3,
+   "bp": 12,
+   "bc": 4,
+   "points": 6,
    "statut": "actif"
   },
   {
@@ -5419,19 +5420,6 @@
    "statut": "actif"
   },
   {
-   "code": "LAT",
-   "nom": "Lettonie",
-   "mj": 0,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 0,
-   "bc": 0,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
    "code": "SVK",
    "nom": "Slovaquie",
    "mj": 0,
@@ -5454,6 +5442,19 @@
    "L": 1,
    "bp": 3,
    "bc": 6,
+   "points": 0,
+   "statut": "actif"
+  },
+  {
+   "code": "LAT",
+   "nom": "Lettonie",
+   "mj": 1,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 1,
+   "bp": 1,
+   "bc": 4,
    "points": 0,
    "statut": "actif"
   },
@@ -6599,7 +6600,7 @@
    ]
   }
  ],
- "matchs_joues": 4,
+ "matchs_joues": 5,
  "matchs_total": 20,
  "horaire": [
   {
@@ -7409,10 +7410,10 @@
    "equipe2": "CZE",
    "nom1": "Lettonie",
    "nom2": "Tchéquie",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 1,
+   "buts2": 4,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": [
     {
@@ -9568,18 +9569,6 @@
   ]
  },
  "avertissements": [
-  "Contrôle des stats : Adam Benák (CZE) — stats_joueurs.csv 1 B 1 A, sommaire des buts 1 B 0 A",
-  "Contrôle des stats : Adam Novotný (CZE) — stats_joueurs.csv 1 B 1 A, sommaire des buts 1 B 0 A",
-  "Contrôle des stats : Daniels Reidzans (LAT) — stats_joueurs.csv 0 B 1 A, sommaire des buts 0 B 0 A",
-  "Contrôle des stats : Jakub Lev (CZE) — stats_joueurs.csv 1 B 0 A, sommaire des buts 0 B 0 A",
-  "Contrôle des stats : Martins Klaucans (LAT) — stats_joueurs.csv 0 B 1 A, sommaire des buts 0 B 0 A",
-  "Contrôle des stats : Matouš Jan Kucharčík (CZE) — stats_joueurs.csv 0 B 3 A, sommaire des buts 0 B 1 A",
-  "Contrôle des stats : Petr Tomek (CZE) — stats_joueurs.csv 1 B 1 A, sommaire des buts 0 B 1 A",
-  "Contrôle des stats : Ricards Lisovskis (LAT) — stats_joueurs.csv 1 B 0 A, sommaire des buts 0 B 0 A",
-  "Contrôle des stats : Václav Nestrašil (CZE) — stats_joueurs.csv 2 B 0 A, sommaire des buts 1 B 0 A",
-  "Contrôle des stats : Vít Macek (CZE) — stats_joueurs.csv 1 B 0 A, sommaire des buts 0 B 0 A",
-  "Contrôle des stats : Vít Záhejský (CZE) — stats_joueurs.csv 1 B 4 A, sommaire des buts 1 B 2 A",
-  "Contrôle des stats : Vojtěch Čihař (CZE) — stats_joueurs.csv 1 B 4 A, sommaire des buts 1 B 3 A",
   "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Axel Elofsson (SWE)",
   "Joueur sans statistiques (0 pt pour l'instant ; vérifier l'orthographe ou ajouter un alias) : Henry Brzustewicz (USA)"
  ]
