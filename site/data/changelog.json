@@ -2,6 +2,21 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.14.0",
+      "date": "2026-12-27",
+      "nouveautes": [
+        "Touchez un joueur pour voir les autres choix de sa ronde et leurs points",
+        "Voyez qui a choisi chaque joueur, et lesquels n'ont été choisis par personne",
+        "Disponible dans les choix d'un participant (Classement) et dans l'onglet Joueurs"
+      ],
+      "sections": {
+        "Ajouté": [
+          "Un toucher sur un joueur, dans le Classement ou l'onglet Joueurs, ouvre la liste de tous les joueurs offerts dans sa ronde, du plus payant au moins payant, avec leurs points et les participants qui les ont choisis (IDEE-049).",
+          "Dans les rondes Wildcard, les réponses « Autre » sont identifiées (IDEE-049)."
+        ]
+      }
+    },
+    {
       "version": "1.13.2",
       "date": "2026-12-22",
       "nouveautes": [
