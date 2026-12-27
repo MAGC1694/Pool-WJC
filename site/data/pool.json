@@ -1,11 +1,11 @@
 {
- "version": "1.13.2",
+ "version": "1.14.0",
  "tournoi": {
   "nom": "Championnat mondial junior 2027 — Edmonton / Red Deer",
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-27T14:37:00+00:00",
+ "mis_a_jour": "2026-12-27T14:55:41+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -18,7 +18,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-27T08:37:00.183092-06:00"
+   "donnees_du": "2026-12-27T08:55:41.703852-06:00"
   }
  },
  "bareme": {
@@ -7640,6 +7640,959 @@
    "joue": false,
    "numero": 1,
    "sommaire": null
+  }
+ ],
+ "rondes": [
+  {
+   "ronde": 1,
+   "titre": "MVP",
+   "joueurs": [
+    {
+     "joueur": "Vojtěch Čihař",
+     "pays": "CZE",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Louis-Charles Gaudreau",
+      "Brisson",
+      "Marc"
+     ],
+     "points": 4
+    },
+    {
+     "joueur": "Cole Reschny",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Alex Gagnon",
+      "Noah",
+      "Chales-Olivier Deschênes",
+      "Valérie Morinzki",
+      "Alex Charb",
+      "Will Roy",
+      "Anthony Jennis"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Brady Martin",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Mikka",
+      "JS qui connait fuckall joueurs!!!",
+      "Charly Caz",
+      "Paul-Raph",
+      "Ponik",
+      "Hakim",
+      "Laurence Turbide-Paquet",
+      "Louis Baillargeon",
+      "Eli"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Eddie Genborg",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [
+      "Mathieu (dit l’oracle) Dumulon-Lauzière"
+     ],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 2,
+   "titre": "Team Canada A",
+   "joueurs": [
+    {
+     "joueur": "Braeden Cootes",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Paul-Raph"
+     ],
+     "points": 3
+    },
+    {
+     "joueur": "Caleb Desnoyers",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Louis-Charles Gaudreau",
+      "Brisson",
+      "Mikka",
+      "Alex Gagnon",
+      "Chales-Olivier Deschênes",
+      "JS qui connait fuckall joueurs!!!",
+      "Valérie Morinzki",
+      "Charly Caz",
+      "Will Roy",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Laurence Turbide-Paquet",
+      "Louis Baillargeon",
+      "Eli"
+     ],
+     "points": 2
+    },
+    {
+     "joueur": "Landon DuPont",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Marc",
+      "Noah",
+      "Alex Charb",
+      "Ponik",
+      "Hakim"
+     ],
+     "points": 2
+    },
+    {
+     "joueur": "Dima Zhilkin",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Anthony Jennis"
+     ],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 3,
+   "titre": "Team Canada B",
+   "joueurs": [
+    {
+     "joueur": "Caleb Malhotra",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Louis-Charles Gaudreau",
+      "Brisson",
+      "Mikka",
+      "Alex Gagnon",
+      "Marc",
+      "Noah",
+      "Chales-Olivier Deschênes",
+      "JS qui connait fuckall joueurs!!!",
+      "Alex Charb",
+      "Paul-Raph",
+      "Will Roy",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Ponik",
+      "Anthony Jennis",
+      "Hakim"
+     ],
+     "points": 2
+    },
+    {
+     "joueur": "Mathis Preston",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Louis Baillargeon"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Maddox Schultz",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Charly Caz",
+      "Eli"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Tynan Lawrence",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Valérie Morinzki",
+      "Laurence Turbide-Paquet"
+     ],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 4,
+   "titre": "Les Tchèques",
+   "joueurs": [
+    {
+     "joueur": "Tomáš Poletín",
+     "pays": "CZE",
+     "autre": false,
+     "choisi_par": [
+      "Laurence Turbide-Paquet"
+     ],
+     "points": 2
+    },
+    {
+     "joueur": "Adam Benák",
+     "pays": "CZE",
+     "autre": false,
+     "choisi_par": [
+      "Mikka",
+      "Alex Gagnon",
+      "Marc",
+      "Chales-Olivier Deschênes",
+      "Valérie Morinzki",
+      "Will Roy",
+      "Hakim",
+      "Louis Baillargeon"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Adam Novotný",
+     "pays": "CZE",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Brisson",
+      "Noah",
+      "Alex Charb",
+      "Charly Caz",
+      "Paul-Raph",
+      "Ponik",
+      "Anthony Jennis"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Václav Nestrašil",
+     "pays": "CZE",
+     "autre": false,
+     "choisi_par": [
+      "Louis-Charles Gaudreau",
+      "JS qui connait fuckall joueurs!!!",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Eli"
+     ],
+     "points": 1
+    }
+   ]
+  },
+  {
+   "ronde": 5,
+   "titre": "Tre Kronor",
+   "joueurs": [
+    {
+     "joueur": "Theo Stockselius",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [
+      "Noah",
+      "Valérie Morinzki",
+      "Laurence Turbide-Paquet"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Eric Nilson",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Louis-Charles Gaudreau",
+      "Alex Charb",
+      "Will Roy",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Ponik",
+      "Anthony Jennis",
+      "Hakim",
+      "Eli"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Viktor Klingsell",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [
+      "Brisson",
+      "Mikka",
+      "Alex Gagnon",
+      "Marc",
+      "Chales-Olivier Deschênes",
+      "JS qui connait fuckall joueurs!!!"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Alexander Command",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [
+      "Charly Caz",
+      "Paul-Raph",
+      "Louis Baillargeon"
+     ],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 6,
+   "titre": "Slovaquie",
+   "joueurs": [
+    {
+     "joueur": "Tomáš Chrenko",
+     "pays": "SVK",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Louis-Charles Gaudreau",
+      "Brisson",
+      "Mikka",
+      "Alex Gagnon",
+      "Marc",
+      "Chales-Olivier Deschênes",
+      "JS qui connait fuckall joueurs!!!",
+      "Valérie Morinzki",
+      "Will Roy",
+      "Ponik",
+      "Anthony Jennis",
+      "Hakim"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Adam Nemec",
+     "pays": "SVK",
+     "autre": false,
+     "choisi_par": [
+      "Noah",
+      "Alex Charb",
+      "Charly Caz",
+      "Paul-Raph",
+      "Laurence Turbide-Paquet",
+      "Louis Baillargeon"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Tobias Tomík",
+     "pays": "SVK",
+     "autre": false,
+     "choisi_par": [
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Eli"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Ján Chovan",
+     "pays": "SVK",
+     "autre": false,
+     "choisi_par": [],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 7,
+   "titre": "Suomi",
+   "joueurs": [
+    {
+     "joueur": "Matias Vanhanen",
+     "pays": "FIN",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Louis-Charles Gaudreau",
+      "Mikka",
+      "Alex Gagnon",
+      "Marc",
+      "Chales-Olivier Deschênes",
+      "Valérie Morinzki",
+      "Will Roy"
+     ],
+     "points": 5
+    },
+    {
+     "joueur": "Oliver Suvanto",
+     "pays": "FIN",
+     "autre": false,
+     "choisi_par": [
+      "Brisson",
+      "Charly Caz",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Anthony Jennis",
+      "Hakim",
+      "Louis Baillargeon"
+     ],
+     "points": 4
+    },
+    {
+     "joueur": "Oscar Hemming",
+     "pays": "FIN",
+     "autre": false,
+     "choisi_par": [
+      "Noah",
+      "JS qui connait fuckall joueurs!!!",
+      "Alex Charb",
+      "Paul-Raph",
+      "Ponik",
+      "Laurence Turbide-Paquet"
+     ],
+     "points": 4
+    },
+    {
+     "joueur": "Max Westergård",
+     "pays": "FIN",
+     "autre": false,
+     "choisi_par": [
+      "Eli"
+     ],
+     "points": 1
+    }
+   ]
+  },
+  {
+   "ronde": 8,
+   "titre": "Team USA",
+   "joueurs": [
+    {
+     "joueur": "Ethan Wyttenbach",
+     "pays": "USA",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Louis-Charles Gaudreau",
+      "Brisson",
+      "Mikka",
+      "Alex Gagnon",
+      "Marc",
+      "Chales-Olivier Deschênes",
+      "JS qui connait fuckall joueurs!!!",
+      "Valérie Morinzki",
+      "Alex Charb",
+      "Ponik"
+     ],
+     "points": 4
+    },
+    {
+     "joueur": "Mikey Berchild",
+     "pays": "USA",
+     "autre": false,
+     "choisi_par": [],
+     "points": 2
+    },
+    {
+     "joueur": "Wyatt Cullen",
+     "pays": "USA",
+     "autre": false,
+     "choisi_par": [
+      "Noah",
+      "Charly Caz",
+      "Paul-Raph",
+      "Will Roy",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Anthony Jennis",
+      "Hakim",
+      "Laurence Turbide-Paquet",
+      "Louis Baillargeon",
+      "Eli"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "L.J. Mooney",
+     "pays": "USA",
+     "autre": false,
+     "choisi_par": [],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 9,
+   "titre": "Quarts-arrières",
+   "joueurs": [
+    {
+     "joueur": "Chase Reid",
+     "pays": "USA",
+     "autre": false,
+     "choisi_par": [
+      "Louis-Charles Gaudreau",
+      "Brisson",
+      "Mikka",
+      "Alex Gagnon",
+      "Marc",
+      "Valérie Morinzki",
+      "Alex Charb",
+      "Will Roy",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Hakim"
+     ],
+     "points": 2
+    },
+    {
+     "joueur": "Daxon Rudolph",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Noah",
+      "Chales-Olivier Deschênes",
+      "JS qui connait fuckall joueurs!!!",
+      "Charly Caz",
+      "Anthony Jennis"
+     ],
+     "points": 2
+    },
+    {
+     "joueur": "Sascha Boumedienne",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [
+      "Paul-Raph",
+      "Ponik",
+      "Laurence Turbide-Paquet",
+      "Eli"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Radim Mrtka",
+     "pays": "CZE",
+     "autre": false,
+     "choisi_par": [
+      "Louis Baillargeon"
+     ],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 10,
+   "titre": "Quarts-arrières 2",
+   "joueurs": [
+    {
+     "joueur": "Vladimír Dravecký",
+     "pays": "CZE",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Alex Gagnon",
+      "Charly Caz",
+      "Paul-Raph",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Anthony Jennis"
+     ],
+     "points": 2
+    },
+    {
+     "joueur": "Keaton Verhoeff",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Noah",
+      "Chales-Olivier Deschênes",
+      "JS qui connait fuckall joueurs!!!",
+      "Laurence Turbide-Paquet"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Luka Radivojevič",
+     "pays": "SVK",
+     "autre": false,
+     "choisi_par": [
+      "Louis-Charles Gaudreau",
+      "Brisson",
+      "Mikka",
+      "Marc",
+      "Valérie Morinzki",
+      "Will Roy",
+      "Ponik"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Axel Elofsson",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [
+      "Alex Charb",
+      "Hakim",
+      "Louis Baillargeon",
+      "Eli"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Juho Piiparinen",
+     "pays": "FIN",
+     "autre": false,
+     "choisi_par": [],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 11,
+   "titre": "2027 draft class",
+   "joueurs": [
+    {
+     "joueur": "Sammy Nelson",
+     "pays": "USA",
+     "autre": false,
+     "choisi_par": [
+      "Noah",
+      "Valérie Morinzki"
+     ],
+     "points": 2
+    },
+    {
+     "joueur": "Jonah Neuenschwander",
+     "pays": "SUI",
+     "autre": false,
+     "choisi_par": [
+      "Louis-Charles Gaudreau",
+      "Brisson",
+      "Mikka",
+      "Alex Gagnon",
+      "Charly Caz",
+      "Will Roy",
+      "Ponik",
+      "Eli"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Petr Tomek",
+     "pays": "CZE",
+     "autre": false,
+     "choisi_par": [
+      "Paul-Raph",
+      "Anthony Jennis",
+      "Laurence Turbide-Paquet"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Bosse Meijer",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [
+      "JS qui connait fuckall joueurs!!!"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Milan Sundström",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Marc",
+      "Chales-Olivier Deschênes",
+      "Alex Charb",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Hakim",
+      "Louis Baillargeon"
+     ],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 12,
+   "titre": "Les négligés",
+   "joueurs": [
+    {
+     "joueur": "David Lewandowski",
+     "pays": "GER",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Brisson",
+      "Mikka",
+      "Charly Caz",
+      "Paul-Raph",
+      "Will Roy",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Ponik",
+      "Louis Baillargeon"
+     ],
+     "points": 2
+    },
+    {
+     "joueur": "Lars Steiner",
+     "pays": "SUI",
+     "autre": false,
+     "choisi_par": [
+      "Louis-Charles Gaudreau",
+      "Alex Gagnon",
+      "Marc",
+      "Noah",
+      "Chales-Olivier Deschênes",
+      "Alex Charb",
+      "Anthony Jennis",
+      "Hakim",
+      "Eli"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Niklas Aaram-Olsen",
+     "pays": "NOR",
+     "autre": false,
+     "choisi_par": [
+      "JS qui connait fuckall joueurs!!!"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Rūdolfs Bērzkalns",
+     "pays": "LAT",
+     "autre": false,
+     "choisi_par": [
+      "Valérie Morinzki",
+      "Laurence Turbide-Paquet"
+     ],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 13,
+   "titre": "Wildcard attaquants",
+   "joueurs": [
+    {
+     "joueur": "Maddox Dagenais",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Noah",
+      "Valérie Morinzki",
+      "Paul-Raph",
+      "Eli"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Matouš Jan Kucharčík",
+     "pays": "CZE",
+     "autre": false,
+     "choisi_par": [
+      "Mikka",
+      "Will Roy"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Tinus Luc Koblar",
+     "pays": "NOR",
+     "autre": false,
+     "choisi_par": [
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Ponik"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Carter Sanderson",
+     "pays": "USA",
+     "autre": false,
+     "choisi_par": [
+      "Charly Caz"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Cole McKinney",
+     "pays": "USA",
+     "autre": true,
+     "choisi_par": [
+      "Louis-Charles Gaudreau"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Maxime Sauthier",
+     "pays": "SUI",
+     "autre": false,
+     "choisi_par": [],
+     "points": 1
+    },
+    {
+     "joueur": "Cullen Potter",
+     "pays": "USA",
+     "autre": false,
+     "choisi_par": [
+      "Chales-Olivier Deschênes",
+      "Alex Charb",
+      "Hakim",
+      "Louis Baillargeon"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Max Calce",
+     "pays": "GER",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Brisson",
+      "JS qui connait fuckall joueurs!!!",
+      "Laurence Turbide-Paquet"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Paavo Fugleberg",
+     "pays": "FIN",
+     "autre": false,
+     "choisi_par": [
+      "Marc",
+      "Anthony Jennis"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Timothy Kazda",
+     "pays": "SVK",
+     "autre": false,
+     "choisi_par": [
+      "Alex Gagnon"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Gustav Hillström",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [],
+     "points": 0
+    }
+   ]
+  },
+  {
+   "ronde": 14,
+   "titre": "Wildcard défenseurs",
+   "joueurs": [
+    {
+     "joueur": "Tommy Bleyl",
+     "pays": "USA",
+     "autre": false,
+     "choisi_par": [
+      "Frédéric Arsenault I",
+      "Mikka",
+      "Charly Caz",
+      "Hakim"
+     ],
+     "points": 2
+    },
+    {
+     "joueur": "Carlos Händel",
+     "pays": "GER",
+     "autre": false,
+     "choisi_par": [],
+     "points": 2
+    },
+    {
+     "joueur": "Cameron Reid",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "JS qui connait fuckall joueurs!!!",
+      "Louis Baillargeon",
+      "Eli"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Carson Carels",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Louis-Charles Gaudreau",
+      "Alex Charb",
+      "Paul-Raph"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Ryan Lin",
+     "pays": "CAN",
+     "autre": false,
+     "choisi_par": [
+      "Noah",
+      "Laurence Turbide-Paquet"
+     ],
+     "points": 1
+    },
+    {
+     "joueur": "Lasse Boelius",
+     "pays": "FIN",
+     "autre": false,
+     "choisi_par": [
+      "Brisson",
+      "Alex Gagnon",
+      "Marc",
+      "Will Roy",
+      "Mathieu (dit l’oracle) Dumulon-Lauzière",
+      "Ponik"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Ondřej Ruml",
+     "pays": "CZE",
+     "autre": false,
+     "choisi_par": [
+      "Chales-Olivier Deschênes",
+      "Anthony Jennis"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Henry Brzustewicz",
+     "pays": "USA",
+     "autre": false,
+     "choisi_par": [
+      "Valérie Morinzki"
+     ],
+     "points": 0
+    },
+    {
+     "joueur": "Adam Goljer",
+     "pays": "SVK",
+     "autre": false,
+     "choisi_par": [],
+     "points": 0
+    },
+    {
+     "joueur": "Elia Pedrotti",
+     "pays": "SUI",
+     "autre": false,
+     "choisi_par": [],
+     "points": 0
+    },
+    {
+     "joueur": "Filip Kovalčík",
+     "pays": "SVK",
+     "autre": false,
+     "choisi_par": [],
+     "points": 0
+    },
+    {
+     "joueur": "Malte Gustafsson",
+     "pays": "SWE",
+     "autre": false,
+     "choisi_par": [],
+     "points": 0
+    }
+   ]
   }
  ],
  "hof": {
