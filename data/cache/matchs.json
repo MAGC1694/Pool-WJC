@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-28T16:44:29.987426-06:00",
+ "recupere_le": "2026-12-28T17:26:02.341853-06:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -46,8 +46,8 @@
    "ronde": "preliminaire",
    "equipe1": "SVK",
    "equipe2": "USA",
-   "buts1": null,
-   "buts2": null,
+   "buts1": 3,
+   "buts2": 4,
    "decision": "REG",
    "debut": "2026-12-28T14:30",
    "numero": 1

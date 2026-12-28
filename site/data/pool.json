@@ -5,20 +5,22 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-28T22:44:30+00:00",
+ "mis_a_jour": "2026-12-28T23:26:02+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 101,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "SVK-USA"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-28T16:44:29.987711-06:00",
+   "donnees_du": "2026-12-28T17:26:02.342118-06:00",
    "corrections_manuelles": 2
   }
  },
@@ -5394,6 +5396,19 @@
    "statut": "actif"
   },
   {
+   "code": "USA",
+   "nom": "États-Unis",
+   "mj": 2,
+   "W": 2,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 10,
+   "bc": 6,
+   "points": 6,
+   "statut": "actif"
+  },
+  {
    "code": "CAN",
    "nom": "Canada",
    "mj": 1,
@@ -5402,19 +5417,6 @@
    "OTL": 0,
    "L": 0,
    "bp": 7,
-   "bc": 3,
-   "points": 3,
-   "statut": "actif"
-  },
-  {
-   "code": "USA",
-   "nom": "États-Unis",
-   "mj": 1,
-   "W": 1,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 6,
    "bc": 3,
    "points": 3,
    "statut": "actif"
@@ -5474,13 +5476,13 @@
   {
    "code": "SVK",
    "nom": "Slovaquie",
-   "mj": 1,
+   "mj": 2,
    "W": 0,
    "OTW": 0,
    "OTL": 0,
-   "L": 1,
-   "bp": 2,
-   "bc": 5,
+   "L": 2,
+   "bp": 5,
+   "bc": 9,
    "points": 0,
    "statut": "actif"
   },
@@ -6600,7 +6602,7 @@
    ]
   }
  ],
- "matchs_joues": 8,
+ "matchs_joues": 9,
  "matchs_total": 20,
  "horaire": [
   {
@@ -7944,10 +7946,10 @@
    "equipe2": "USA",
    "nom1": "Slovaquie",
    "nom2": "États-Unis",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 3,
+   "buts2": 4,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
