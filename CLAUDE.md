@@ -154,6 +154,7 @@ Chaque nouvelle conversation commence par : « Lis le CLAUDE.md du dépôt MAGC1
      ex. « Charly Cazes, 3e à égalité avec 14 points ») ; une comparaison, dans les prédictions surtout, se fait
      entre participants proches au classement, et dit pourquoi ; un titre comme « tombe au fond » doit être vrai
      au soir de la journée ET le rester lisible plus tard (préciser « après un soir », « au soir du 26 »).
+     Accords : Eli est une fille (dernière, elle, la voilà…).
   3. Montrer le texte à l'administrateur dans la conversation et ATTENDRE son approbation (« OK » ou corrections).
   4. Après le « OK » : commit « chore(data): Daily report AAAA-MM-JJ » sur main (données : pas de version).
 - « Tournament report » (IDEE-038, adopté le 2026-12-14) : le soir de la finale, une fois toutes les feuilles de match
