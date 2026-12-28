@@ -5,20 +5,22 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-28T03:14:43+00:00",
+ "mis_a_jour": "2026-12-28T04:30:34+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 97,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "GER-FIN"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-27T21:14:43.916315-06:00",
+   "donnees_du": "2026-12-27T22:30:34.594259-06:00",
    "corrections_manuelles": 2
   }
  },
@@ -5381,6 +5383,19 @@
    "statut": "actif"
   },
   {
+   "code": "FIN",
+   "nom": "Finlande",
+   "mj": 2,
+   "W": 2,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 0,
+   "bp": 10,
+   "bc": 4,
+   "points": 6,
+   "statut": "actif"
+  },
+  {
    "code": "CAN",
    "nom": "Canada",
    "mj": 1,
@@ -5390,19 +5405,6 @@
    "L": 0,
    "bp": 7,
    "bc": 3,
-   "points": 3,
-   "statut": "actif"
-  },
-  {
-   "code": "FIN",
-   "nom": "Finlande",
-   "mj": 1,
-   "W": 1,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 5,
-   "bc": 2,
    "points": 3,
    "statut": "actif"
   },
@@ -5459,19 +5461,6 @@
    "statut": "actif"
   },
   {
-   "code": "GER",
-   "nom": "Allemagne",
-   "mj": 1,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 1,
-   "bp": 3,
-   "bc": 6,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
    "code": "LAT",
    "nom": "Lettonie",
    "mj": 1,
@@ -5494,6 +5483,19 @@
    "L": 1,
    "bp": 2,
    "bc": 5,
+   "points": 0,
+   "statut": "actif"
+  },
+  {
+   "code": "GER",
+   "nom": "Allemagne",
+   "mj": 2,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 2,
+   "bp": 5,
+   "bc": 11,
    "points": 0,
    "statut": "actif"
   }
@@ -6600,7 +6602,7 @@
    ]
   }
  ],
- "matchs_joues": 7,
+ "matchs_joues": 8,
  "matchs_total": 20,
  "horaire": [
   {
@@ -7795,10 +7797,10 @@
    "equipe2": "FIN",
    "nom1": "Allemagne",
    "nom2": "Finlande",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 2,
+   "buts2": 5,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
