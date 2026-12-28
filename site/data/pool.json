@@ -5,21 +5,21 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-28T01:05:28+00:00",
+ "mis_a_jour": "2026-12-28T02:02:31+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
    "source": "Feuilles de match",
    "donnees_du": null,
-   "corrections_manuelles": 91,
+   "corrections_manuelles": 97,
    "manquantes": 0,
    "matchs_manquants": []
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-27T19:05:28.144833-06:00",
-   "corrections_manuelles": 1
+   "donnees_du": "2026-12-27T20:02:31.553417-06:00",
+   "corrections_manuelles": 2
   }
  },
  "bareme": {
@@ -468,7 +468,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -484,7 +484,7 @@
      "buts": 0,
      "passes": 1,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -722,7 +722,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -976,7 +976,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -1246,7 +1246,7 @@
      "buts": 0,
      "passes": 1,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -1484,7 +1484,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -1516,7 +1516,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -1992,7 +1992,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -2246,7 +2246,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -2262,7 +2262,7 @@
      "buts": 0,
      "passes": 1,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -2314,15 +2314,15 @@
     "statut": "actif"
    },
    "rang": 9,
-   "egalite": false,
+   "egalite": true,
    "departage": null
   },
   {
    "participant": "JS qui connait fuckall joueurs!!!",
-   "points": 26,
-   "pts_joueurs": 23,
+   "points": 27,
+   "pts_joueurs": 24,
    "buts": 8,
-   "passes": 15,
+   "passes": 16,
    "pts_equipe": 3,
    "meilleur": {
     "joueur": "Oscar Hemming",
@@ -2514,9 +2514,9 @@
      "debut": null,
      "fin": null,
      "buts": 0,
-     "passes": 1,
-     "points": 1,
-     "mj": 1,
+     "passes": 2,
+     "points": 2,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -2567,7 +2567,7 @@
     "points": 3,
     "statut": "actif"
    },
-   "rang": 10,
+   "rang": 9,
    "egalite": true,
    "departage": null
   },
@@ -2786,7 +2786,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -2821,7 +2821,7 @@
     "points": 3,
     "statut": "actif"
    },
-   "rang": 10,
+   "rang": 11,
    "egalite": true,
    "departage": null
   },
@@ -3024,7 +3024,7 @@
      "buts": 0,
      "passes": 1,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -3075,7 +3075,7 @@
     "points": 3,
     "statut": "actif"
    },
-   "rang": 10,
+   "rang": 11,
    "egalite": true,
    "departage": null
   },
@@ -3329,7 +3329,7 @@
     "points": 3,
     "statut": "actif"
    },
-   "rang": 10,
+   "rang": 11,
    "egalite": true,
    "departage": null
   },
@@ -3532,7 +3532,7 @@
      "buts": 0,
      "passes": 1,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -3786,7 +3786,7 @@
      "buts": 0,
      "passes": 1,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -4040,7 +4040,7 @@
      "buts": 0,
      "passes": 1,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -4278,7 +4278,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -4802,7 +4802,7 @@
      "buts": 0,
      "passes": 1,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -5040,7 +5040,7 @@
      "buts": 1,
      "passes": 0,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -5056,7 +5056,7 @@
      "buts": 0,
      "passes": 1,
      "points": 1,
-     "mj": 1,
+     "mj": 2,
      "trouve": true,
      "statut": "actif",
      "blesse": false,
@@ -5433,6 +5433,32 @@
    "statut": "actif"
   },
   {
+   "code": "SUI",
+   "nom": "Suisse",
+   "mj": 2,
+   "W": 0,
+   "OTW": 1,
+   "OTL": 0,
+   "L": 1,
+   "bp": 6,
+   "bc": 9,
+   "points": 2,
+   "statut": "actif"
+  },
+  {
+   "code": "NOR",
+   "nom": "Norvège",
+   "mj": 2,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 1,
+   "L": 1,
+   "bp": 5,
+   "bc": 11,
+   "points": 1,
+   "statut": "actif"
+  },
+  {
    "code": "GER",
    "nom": "Allemagne",
    "mj": 1,
@@ -5468,32 +5494,6 @@
    "L": 1,
    "bp": 2,
    "bc": 5,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
-   "code": "SUI",
-   "nom": "Suisse",
-   "mj": 1,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 1,
-   "bp": 3,
-   "bc": 7,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
-   "code": "NOR",
-   "nom": "Norvège",
-   "mj": 1,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 1,
-   "bp": 3,
-   "bc": 8,
    "points": 0,
    "statut": "actif"
   }
@@ -5922,6 +5922,20 @@
    ]
   },
   {
+   "joueur": "Niklas Aaram-Olsen",
+   "pays": "NOR",
+   "trouve": true,
+   "mj": 2,
+   "buts": 0,
+   "passes": 2,
+   "points": 2,
+   "statut": "actif",
+   "blesse": false,
+   "choisi_par": [
+    "JS qui connait fuckall joueurs!!!"
+   ]
+  },
+  {
    "joueur": "Sammy Nelson",
    "pays": "USA",
    "trouve": true,
@@ -6025,7 +6039,7 @@
    "joueur": "Jonah Neuenschwander",
    "pays": "SUI",
    "trouve": true,
-   "mj": 1,
+   "mj": 2,
    "buts": 1,
    "passes": 0,
    "points": 1,
@@ -6063,7 +6077,7 @@
    "joueur": "Tinus Luc Koblar",
    "pays": "NOR",
    "trouve": true,
-   "mj": 1,
+   "mj": 2,
    "buts": 1,
    "passes": 0,
    "points": 1,
@@ -6184,7 +6198,7 @@
    "joueur": "Lars Steiner",
    "pays": "SUI",
    "trouve": true,
-   "mj": 1,
+   "mj": 2,
    "buts": 0,
    "passes": 1,
    "points": 1,
@@ -6249,20 +6263,6 @@
    "blesse": false,
    "choisi_par": [
     "Eli"
-   ]
-  },
-  {
-   "joueur": "Niklas Aaram-Olsen",
-   "pays": "NOR",
-   "trouve": true,
-   "mj": 1,
-   "buts": 0,
-   "passes": 1,
-   "points": 1,
-   "statut": "actif",
-   "blesse": false,
-   "choisi_par": [
-    "JS qui connait fuckall joueurs!!!"
    ]
   },
   {
@@ -6600,7 +6600,7 @@
    ]
   }
  ],
- "matchs_joues": 6,
+ "matchs_joues": 7,
  "matchs_total": 20,
  "horaire": [
   {
@@ -7680,12 +7680,112 @@
    "equipe2": "NOR",
    "nom1": "Suisse",
    "nom2": "Norvège",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 3,
+   "buts2": 2,
+   "decision": "OT",
+   "joue": true,
    "numero": 1,
-   "sommaire": null
+   "sommaire": [
+    {
+     "temps": "26:01",
+     "equipe": "SUI",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Nik Lehmann",
+      "pays": "SUI",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Dennis van Gessel",
+       "pays": "SUI",
+       "repeche": false
+      },
+      {
+       "nom": "Noah Franzina",
+       "pays": "SUI",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "39:03",
+     "equipe": "NOR",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Tor Elis Hansson",
+      "pays": "NOR",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Linus Loob Trygg",
+       "pays": "NOR",
+       "repeche": false
+      },
+      {
+       "nom": "Mikkel Eriksen",
+       "pays": "NOR",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "43:22",
+     "equipe": "NOR",
+     "type": "PP1",
+     "buteur": {
+      "nom": "Tor Elis Hansson",
+      "pays": "NOR",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Niklas Aaram-Olsen",
+       "pays": "NOR",
+       "repeche": true
+      },
+      {
+       "nom": "Mikkel Eriksen",
+       "pays": "NOR",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "50:39",
+     "equipe": "SUI",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Maxime Sauthier",
+      "pays": "SUI",
+      "repeche": false
+     },
+     "passes": [
+      {
+       "nom": "Cyrill Henry",
+       "pays": "SUI",
+       "repeche": false
+      },
+      {
+       "nom": "Elia Pedrotti",
+       "pays": "SUI",
+       "repeche": false
+      }
+     ]
+    },
+    {
+     "temps": "64:47",
+     "equipe": "SUI",
+     "type": "EQ",
+     "buteur": {
+      "nom": "Marc Bissig",
+      "pays": "SUI",
+      "repeche": false
+     },
+     "passes": []
+    }
+   ]
   },
   {
    "ronde": "preliminaire",
@@ -8567,6 +8667,15 @@
      "points": 2
     },
     {
+     "joueur": "Niklas Aaram-Olsen",
+     "pays": "NOR",
+     "autre": false,
+     "choisi_par": [
+      "JS qui connait fuckall joueurs!!!"
+     ],
+     "points": 2
+    },
+    {
      "joueur": "Lars Steiner",
      "pays": "SUI",
      "autre": false,
@@ -8580,15 +8689,6 @@
       "Anthony Jennis",
       "Hakim",
       "Eli"
-     ],
-     "points": 1
-    },
-    {
-     "joueur": "Niklas Aaram-Olsen",
-     "pays": "NOR",
-     "autre": false,
-     "choisi_par": [
-      "JS qui connait fuckall joueurs!!!"
      ],
      "points": 1
     },
@@ -8617,6 +8717,13 @@
       "Will Roy"
      ],
      "points": 3
+    },
+    {
+     "joueur": "Maxime Sauthier",
+     "pays": "SUI",
+     "autre": false,
+     "choisi_par": [],
+     "points": 2
     },
     {
      "joueur": "Maddox Dagenais",
@@ -8656,13 +8763,6 @@
      "choisi_par": [
       "Louis-Charles Gaudreau"
      ],
-     "points": 1
-    },
-    {
-     "joueur": "Maxime Sauthier",
-     "pays": "SUI",
-     "autre": false,
-     "choisi_par": [],
      "points": 1
     },
     {
@@ -8773,6 +8873,13 @@
      "points": 1
     },
     {
+     "joueur": "Elia Pedrotti",
+     "pays": "SUI",
+     "autre": false,
+     "choisi_par": [],
+     "points": 1
+    },
+    {
      "joueur": "Lasse Boelius",
      "pays": "FIN",
      "autre": false,
@@ -8808,13 +8915,6 @@
     {
      "joueur": "Adam Goljer",
      "pays": "SVK",
-     "autre": false,
-     "choisi_par": [],
-     "points": 0
-    },
-    {
-     "joueur": "Elia Pedrotti",
-     "pays": "SUI",
      "autre": false,
      "choisi_par": [],
      "points": 0
