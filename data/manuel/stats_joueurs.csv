@@ -1,7 +1,7 @@
 joueur,buts,passes,mj
 Vít Záhejský (CZE),1,4,2
 Matouš Jan Kucharčík (CZE),0,3,2
-Tinus Luc Koblar (NOR),1,0,1
+Tinus Luc Koblar (NOR),1,0,2
 Adam Benák (CZE),1,1,2
 Vladimír Dravecký (CZE),0,2,2
 Petr Tomek (CZE),1,1,2
@@ -9,15 +9,15 @@ Jakub Vaněček (CZE),1,0,2
 Dominik Řípa (CZE),0,1,2
 Tomáš Poletín (CZE),1,1,2
 Vojtěch Čihař (CZE),1,4,2
-Tor Elis Hansson (NOR),1,0,1
+Tor Elis Hansson (NOR),3,0,2
 Alexander Moltu Kiønig (NOR),0,1,1
-Romeo Sørensen (NOR),0,1,1
+Romeo Sørensen (NOR),0,1,2
 Adam Novotný (CZE),1,1,2
 Václav Nestrašil (CZE),2,0,2
 Lukáš Kachlíř (CZE),1,0,2
-Mikkel Eriksen (NOR),1,0,1
-Niklas Aaram-Olsen (NOR),0,1,1
-Fredrik Lunde (NOR),0,1,1
+Mikkel Eriksen (NOR),1,2,2
+Niklas Aaram-Olsen (NOR),0,2,2
+Fredrik Lunde (NOR),0,1,2
 Ondřej Ruml (CZE),0,0,2
 Radim Mrtka (CZE),0,0,1
 Oliver Suvanto (FIN),3,1,1
@@ -44,17 +44,17 @@ Daxon Rudolph (CAN),0,2,1
 Cameron Reid (CAN),0,1,1
 Carson Carels (CAN),0,1,1
 Cole Reschny (CAN),0,1,1
-Anton Besanidis (SUI),1,0,1
-Jonah Neuenschwander (SUI),1,0,1
-Nik Lehmann (SUI),0,2,1
-Lars Steiner (SUI),0,1,1
+Anton Besanidis (SUI),1,0,2
+Jonah Neuenschwander (SUI),1,0,2
+Nik Lehmann (SUI),1,2,2
+Lars Steiner (SUI),0,1,2
 Maddox Dagenais (CAN),1,0,1
 Ryan Lin (CAN),0,1,1
 Keaton Verhoeff (CAN),0,1,1
 Caleb Malhotra (CAN),1,1,1
 Mathis Preston (CAN),0,1,1
-Maxime Sauthier (SUI),1,0,1
-Florian Schenk (SUI),0,1,1
+Maxime Sauthier (SUI),2,0,2
+Florian Schenk (SUI),0,1,2
 Brady Martin (CAN),0,0,1
 Dima Zhilkin (CAN),0,0,1
 Maddox Schultz (CAN),0,0,1
@@ -90,3 +90,9 @@ Tomáš Chrenko (SVK),0,1,1
 Luka Radivojevič (SVK),0,1,1
 Timothy Kazda (SVK),0,0,1
 Tobias Tomík (SVK),0,0,1
+Dennis van Gessel (SUI),0,1,1
+Noah Franzina (SUI),0,1,1
+Linus Loob Trygg (NOR),0,1,1
+Cyrill Henry (SUI),0,1,1
+Elia Pedrotti (SUI),0,1,1
+Marc Bissig (SUI),1,0,1
