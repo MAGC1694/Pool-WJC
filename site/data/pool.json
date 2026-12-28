@@ -5,7 +5,7 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-27T23:55:47+00:00",
+ "mis_a_jour": "2026-12-28T01:05:28+00:00",
  "sources": {
   "joueurs": {
    "statut": "ok",
@@ -18,7 +18,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-27T17:55:47.709488-06:00",
+   "donnees_du": "2026-12-27T19:05:28.144833-06:00",
    "corrections_manuelles": 1
   }
  },
