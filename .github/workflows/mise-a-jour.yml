@@ -26,6 +26,8 @@ on:
       - "pool_wjc.py"
       - "VERSION"
       - "site/data/changelog.json"
+      - "site/data/point_du_jour.json"      # IDEE-050 : Daily report en ligne dès son approbation
+      - "site/data/tournament_report.json"
       - "site/img/**"
       - ".github/workflows/mise-a-jour.yml"
 
