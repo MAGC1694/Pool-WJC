@@ -2,6 +2,18 @@
   "_aide": "Copie publique du doc « Changelog – Pool Mondial junior ». Une entrée par version publiée, ajoutée au moment même de la publication.",
   "versions": [
     {
+      "version": "1.14.1",
+      "date": "2026-12-27",
+      "nouveautes": [
+        "Le Daily report apparaît sur le site quelques minutes après son approbation"
+      ],
+      "sections": {
+        "Corrigé": [
+          "Le Daily report et le Tournament report sont mis en ligne dès leur approbation, sans attendre la prochaine mise à jour automatique, qui pouvait tarder jusqu'à deux heures (IDEE-050)."
+        ]
+      }
+    },
+    {
       "version": "1.14.0",
       "date": "2026-12-27",
       "nouveautes": [
