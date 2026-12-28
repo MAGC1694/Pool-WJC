@@ -275,6 +275,222 @@
           "**Noah**, mon champion d'avant-tournoi, est 7e avec 23 points. Ses sept Canadiens ont tous un point ou deux, mais aucun n'a explosé. Dans les bas-fonds, je sors JS, avec mes excuses, et je garde les deux derniers : **Eli** et **Louis Baillargeon** ont chacun trois Suédois sans point, dont Elofsson. Laurence Turbide-Paquet, 19e avec 16 points, s'en sauve de justesse grâce à Hemming."
         ]
       }
+    },
+    {
+      "date": "2026-12-27",
+      "titre": "Frédéric Arsenault I garde la tête au soir du 27, Ponik bondit de dix rangs",
+      "chapeau": "Quatre matchs, 24 buts, et un congé pour le Canada et les États-Unis. Les Européens ont donc fait tout le travail, et un défenseur suédois en a fait plus que les autres.",
+      "scores": [
+        [
+          "LAT",
+          1,
+          "CZE",
+          4
+        ],
+        [
+          "SVK",
+          2,
+          "SWE",
+          5
+        ],
+        [
+          "SUI",
+          3,
+          "NOR",
+          2
+        ],
+        [
+          "GER",
+          2,
+          "FIN",
+          5
+        ]
+      ],
+      "sections": [
+        {
+          "icone": "★",
+          "titre": "Le joueur du jour",
+          "texte": [
+            "**Sascha Boumedienne (SWE)** : un but et trois passes, donc un point sur quatre des cinq buts de la Suède. Quatre participants l'ont : Ponik (5e à égalité, 33 points), Paul-Raph (9e, 30 points), Laurence Turbide-Paquet (16e, 25 points) et Eli (20e, 20 points).",
+            "Mention à **Eddie Genborg (SWE)**, trois buts dans le même match. Son seul partisan est Mathieu (dit l’oracle) Dumulon-Lauzière, 10e à égalité avec 29 points. Un oracle, finalement, ça voit parfois juste."
+          ]
+        },
+        {
+          "icone": "⚑",
+          "titre": "La nation du jour",
+          "texte": [
+            "La **Suède** se reprend et bat la Slovaquie 5-2. Les 21 choix de la ronde Tre Kronor avaient rapporté 3 points le 26 ; ils en ajoutent 27 le 27, dont 18 grâce aux deux passes d'Eric Nilson, choisi par neuf participants.",
+            "La **Finlande** suit de près, avec une deuxième victoire de 5-2 en deux soirs. **Matias Vanhanen** ajoute trois passes et mène tout le tournoi au soir du 27 avec 8 points. Les quatre premiers du classement l'ont tous dans leur équipe."
+          ]
+        },
+        {
+          "icone": "▲",
+          "titre": "La meilleure journée",
+          "texte": [
+            "**Ponik, +13**, passe du 15e au 5e rang, à égalité avec 33 points. Boumedienne lui en donne 4, puis Nilson, Oscar Hemming et Lasse Boelius 2 chacun. Will Roy, 5e à égalité lui aussi, le suit de près avec +12.",
+            "En tête, **Frédéric Arsenault I** (1er, 39 points) touche enfin son pari : la Tchéquie bat la Lettonie, et il est le seul à recevoir 3 points d'équipe. C'est exactement son avance sur Louis-Charles Gaudreau (2e, 36 points)."
+          ]
+        },
+        {
+          "icone": "▼",
+          "titre": "La pire journée",
+          "encadre": true,
+          "texte": [
+            "**Louis Baillargeon, +3**, 21e et dernier au soir du 27 avec 18 points. Huit de ses 14 joueurs avaient un match. Trois d'entre eux, Alexander Command, Axel Elofsson et Radim Mrtka, n'étaient même pas en uniforme. Difficile de marquer depuis les gradins.",
+            "**Charly Caz** fait aussi +3 et glisse du 11e au 17e rang, à égalité avec 24 points. Lui n'avait qu'un seul absent, ce qui n'est pas forcément une meilleure excuse. Eli, dernier la veille, en profite : +8, et le voilà 20e avec 20 points."
+          ]
+        },
+        {
+          "icone": "✕",
+          "titre": "Le flop",
+          "texte": [
+            "**Axel Elofsson (SWE)** : deux matchs de la Suède, zéro présence en uniforme. Alex Charb, Hakim, Eli et Louis Baillargeon attendent toujours de le voir jouer. Trois des quatre sont dans les trois derniers rangs au soir du 27.",
+            "**Milan Sundström (SWE)**, lui, joue, mais n'a toujours aucun point en deux matchs. Sept participants l'ont choisi, dont Frédéric Arsenault I, à qui ça ne semble pas nuire."
+          ]
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "participant": "Frédéric Arsenault I",
+          "points": 39,
+          "gain": 11
+        },
+        {
+          "rang": 2,
+          "participant": "Louis-Charles Gaudreau",
+          "points": 36,
+          "gain": 9
+        },
+        {
+          "rang": 3,
+          "participant": "Marc",
+          "points": 34,
+          "gain": 10
+        },
+        {
+          "rang": 3,
+          "participant": "Mikka",
+          "points": 34,
+          "gain": 9
+        },
+        {
+          "rang": 5,
+          "participant": "Brisson",
+          "points": 33,
+          "gain": 8
+        },
+        {
+          "rang": 5,
+          "participant": "Ponik",
+          "points": 33,
+          "gain": 13
+        },
+        {
+          "rang": 5,
+          "participant": "Will Roy",
+          "points": 33,
+          "gain": 12
+        },
+        {
+          "rang": 8,
+          "participant": "Alex Gagnon",
+          "points": 32,
+          "gain": 8
+        },
+        {
+          "rang": 9,
+          "participant": "Paul-Raph",
+          "points": 30,
+          "gain": 9
+        },
+        {
+          "rang": 10,
+          "participant": "JS qui connait fuckall joueurs!!!",
+          "points": 29,
+          "gain": 7
+        },
+        {
+          "rang": 10,
+          "participant": "Mathieu (dit l’oracle) Dumulon-Lauzière",
+          "points": 29,
+          "gain": 9
+        },
+        {
+          "rang": 10,
+          "participant": "Valérie Morinzki",
+          "points": 29,
+          "gain": 7
+        },
+        {
+          "rang": 13,
+          "participant": "Chales-Olivier Deschênes",
+          "points": 28,
+          "gain": 6
+        },
+        {
+          "rang": 13,
+          "participant": "Noah",
+          "points": 28,
+          "gain": 5
+        },
+        {
+          "rang": 15,
+          "participant": "Alex Charb",
+          "points": 27,
+          "gain": 6
+        },
+        {
+          "rang": 16,
+          "participant": "Laurence Turbide-Paquet",
+          "points": 25,
+          "gain": 9
+        },
+        {
+          "rang": 17,
+          "participant": "Anthony Jennis",
+          "points": 24,
+          "gain": 6
+        },
+        {
+          "rang": 17,
+          "participant": "Charly Caz",
+          "points": 24,
+          "gain": 3
+        },
+        {
+          "rang": 19,
+          "participant": "Hakim",
+          "points": 23,
+          "gain": 5
+        },
+        {
+          "rang": 20,
+          "participant": "Eli",
+          "points": 20,
+          "gain": 8
+        },
+        {
+          "rang": 21,
+          "participant": "Louis Baillargeon",
+          "points": 18,
+          "gain": 3
+        }
+      ],
+      "classement_note": "Lundi, deux matchs seulement, mais les favoris du pool reviennent : **Slovaquie – États-Unis (15 h 30)**, avec Ethan Wyttenbach et Tomáš Chrenko, puis **Canada – Lettonie (18 h)**. Vingt participants sur 21 ont le Canada comme équipe : une victoire en temps réglementaire effacerait l'avance de Frédéric en points d'équipe.",
+      "predictions": {
+        "or": "Louis-Charles Gaudreau",
+        "argent": "Frédéric Arsenault I",
+        "bronze": "Mikka",
+        "bas_fonds": [
+          "Louis Baillargeon",
+          "Eli"
+        ],
+        "texte": [
+          "Je garde le même podium, et les chiffres m'aident. **Louis-Charles Gaudreau** (2e, 36 points) et **Frédéric Arsenault I** (1er, 39 points) ont exactement 33 points chacun avec leurs joueurs. Tout l'écart vient de la victoire tchèque, et le Canada a un match de moins. Lundi, Louis-Charles a huit joueurs en action contre six pour Frédéric. Pour le bronze, **Mikka** et Marc sont à égalité au 3e rang avec 34 points : je garde Mikka, qui a huit joueurs en action lundi contre six pour Marc.",
+          "Dans les bas-fonds, les deux noms restent, mais l'ordre change. **Louis Baillargeon** (21e, 18 points) passe devant, si on peut dire : quatre de ses joueurs européens n'ont encore aucun point. **Eli** (20e, 20 points) a Boumedienne pour remonter, et Hakim (19e, 23 points) n'est que 3 points plus haut. Noah, mon champion d'avant-tournoi, est 13e à égalité avec 28 points. Ses neuf Canadiens et Américains reviennent lundi : c'est le moment de me donner raison."
+        ]
+      }
     }
   ]
 }
