@@ -5,20 +5,22 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-29T23:16:48+00:00",
+ "mis_a_jour": "2026-12-29T23:37:46+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 107,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "FIN-USA"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-29T17:16:48.056474-06:00",
+   "donnees_du": "2026-12-29T17:37:46.430862-06:00",
    "corrections_manuelles": 2
   }
  },
@@ -5381,6 +5383,32 @@
    "statut": "actif"
   },
   {
+   "code": "USA",
+   "nom": "États-Unis",
+   "mj": 3,
+   "W": 2,
+   "OTW": 1,
+   "OTL": 0,
+   "L": 0,
+   "bp": 12,
+   "bc": 7,
+   "points": 8,
+   "statut": "actif"
+  },
+  {
+   "code": "FIN",
+   "nom": "Finlande",
+   "mj": 3,
+   "W": 2,
+   "OTW": 0,
+   "OTL": 1,
+   "L": 0,
+   "bp": 11,
+   "bc": 6,
+   "points": 7,
+   "statut": "actif"
+  },
+  {
    "code": "CAN",
    "nom": "Canada",
    "mj": 2,
@@ -5390,32 +5418,6 @@
    "L": 0,
    "bp": 15,
    "bc": 4,
-   "points": 6,
-   "statut": "actif"
-  },
-  {
-   "code": "FIN",
-   "nom": "Finlande",
-   "mj": 2,
-   "W": 2,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 10,
-   "bc": 4,
-   "points": 6,
-   "statut": "actif"
-  },
-  {
-   "code": "USA",
-   "nom": "États-Unis",
-   "mj": 2,
-   "W": 2,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 0,
-   "bp": 10,
-   "bc": 6,
    "points": 6,
    "statut": "actif"
   },
@@ -6600,7 +6602,7 @@
    ]
   }
  ],
- "matchs_joues": 11,
+ "matchs_joues": 12,
  "matchs_total": 20,
  "horaire": [
   {
@@ -8369,10 +8371,10 @@
    "equipe2": "USA",
    "nom1": "Finlande",
    "nom2": "États-Unis",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 1,
+   "buts2": 2,
+   "decision": "OT",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
