@@ -1,7 +1,7 @@
 joueur,buts,passes,mj
 Vít Záhejský (CZE),2,4,3
 Matouš Jan Kucharčík (CZE),0,3,3
-Tinus Luc Koblar (NOR),1,1,3
+Tinus Luc Koblar (NOR),1,2,4
 Adam Benák (CZE),1,2,3
 Vladimír Dravecký (CZE),0,2,2
 Petr Tomek (CZE),1,1,3
@@ -9,15 +9,15 @@ Jakub Vaněček (CZE),1,0,3
 Dominik Řípa (CZE),0,1,3
 Tomáš Poletín (CZE),1,1,3
 Vojtěch Čihař (CZE),2,4,3
-Tor Elis Hansson (NOR),3,0,2
-Alexander Moltu Kiønig (NOR),0,1,2
-Romeo Sørensen (NOR),1,1,3
+Tor Elis Hansson (NOR),3,0,3
+Alexander Moltu Kiønig (NOR),0,1,3
+Romeo Sørensen (NOR),1,1,4
 Adam Novotný (CZE),1,1,3
 Václav Nestrašil (CZE),4,1,3
 Lukáš Kachlíř (CZE),1,0,3
-Mikkel Eriksen (NOR),1,2,3
-Niklas Aaram-Olsen (NOR),0,3,3
-Fredrik Lunde (NOR),0,1,3
+Mikkel Eriksen (NOR),1,3,4
+Niklas Aaram-Olsen (NOR),2,3,4
+Fredrik Lunde (NOR),0,2,4
 Ondřej Ruml (CZE),0,0,3
 Radim Mrtka (CZE),0,1,2
 Oliver Suvanto (FIN),3,2,3
@@ -79,10 +79,10 @@ Cullen Potter (USA),0,1,3
 Max Calce (GER),0,0,2
 Jakub Lev (CZE),1,0,2
 Vít Macek (CZE),1,0,2
-Ricards Lisovskis (LAT),1,0,2
-Daniels Reidzans (LAT),1,1,2
-Martins Klaucans (LAT),0,2,2
-Rūdolfs Bērzkalns (LAT),0,0,2
+Ricards Lisovskis (LAT),1,0,3
+Daniels Reidzans (LAT),1,1,3
+Martins Klaucans (LAT),0,2,3
+Rūdolfs Bērzkalns (LAT),1,1,3
 Casper Juustovaara Karlsson (SWE),0,1,2
 Ivan Bercik (SVK),1,0,2
 Adam Nemec (SVK),1,0,2
@@ -92,7 +92,7 @@ Timothy Kazda (SVK),1,0,2
 Tobias Tomík (SVK),0,1,2
 Dennis van Gessel (SUI),0,1,2
 Noah Franzina (SUI),0,1,2
-Linus Loob Trygg (NOR),0,1,2
+Linus Loob Trygg (NOR),0,1,3
 Cyrill Henry (SUI),0,1,2
 Elia Pedrotti (SUI),0,1,2
 Marc Bissig (SUI),1,0,1
@@ -110,3 +110,9 @@ Jere Somervuori (FIN),1,0,1
 Jesse Pärssinen (FIN),0,1,1
 Samu Alalauri (FIN),0,1,1
 Axel Elofsson (SWE),0,0,1
+Karlis Tamenieks (LAT),1,0,1
+Andrejs Losans (LAT),0,1,1
+Daniels Serkins (LAT),1,1,1
+Roberts Naudiņš (LAT),0,1,1
+Nils Sunde (NOR),0,1,1
+Oskars Luks (LAT),0,1,1
