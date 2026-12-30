@@ -695,6 +695,222 @@
           "Dans les bas-fonds, **Louis Baillargeon** (21e, 24 points) garde sa place. **Anthony Jennis** (20e, 30 points) remplace Eli (19e, 31 points) : un seul point les sépare, mais Eli a maintenant Maddox Schultz en marche, alors que trois joueurs d'Anthony cherchent encore leur premier point. Quant à Noah, mon champion d'avant-tournoi, il est 15e à égalité avec 36 points. Ses dix joueurs en action le 28 lui ont rapporté 5 points. Je commence à regarder ailleurs."
         ]
       }
+    },
+    {
+      "date": "2026-12-29",
+      "titre": "Louis-Charles Gaudreau seul en tête au soir du 29, Will Roy bondit au 2e rang",
+      "chapeau": "Quatre matchs, 19 buts, et une morale : il fait bon être nommé flop dans ces pages. Les deux joueurs montrés du doigt le 28 ont répondu dès le lendemain.",
+      "scores": [
+        [
+          "SUI",
+          1,
+          "CZE",
+          4
+        ],
+        [
+          "FIN",
+          1,
+          "USA",
+          2
+        ],
+        [
+          "NOR",
+          1,
+          "CAN",
+          7
+        ],
+        [
+          "SWE",
+          2,
+          "GER",
+          1
+        ]
+      ],
+      "sections": [
+        {
+          "icone": "★",
+          "titre": "Le joueur du jour",
+          "texte": [
+            "**Cole Reschny (CAN)** : un but et trois passes contre la Norvège, après un gros zéro dans le 8-1 de la veille. Ses sept partisans respirent, dont Will Roy (2e, 58 points), Valérie Morinzki (3e, 57 points) et Anthony Jennis (19e, 44 points). Je retire tout ce que j'ai dit. **Cullen Potter (USA)**, l'autre flop du 28, a obtenu son premier point du tournoi.",
+            "Mention à **Václav Nestrašil (CZE)**, deux buts et une passe contre la Suisse. Il aide Louis-Charles Gaudreau (1er, 59 points), Mathieu (dit l’oracle) Dumulon-Lauzière (6e à égalité, 54 points), JS (9e à égalité, 53 points) et Eli (20e, 43 points)."
+          ]
+        },
+        {
+          "icone": "⚑",
+          "titre": "La nation du jour",
+          "texte": [
+            "Le **Canada** bat la Norvège 7-1, avec 52 tirs contre 13. En trois matchs, il a marqué 22 buts et en a accordé 5. Sept buts, sept marqueurs différents.",
+            "La **Tchéquie** gagne 4-1 contre la Suisse et reste parfaite elle aussi. Résultat : 3 points d'équipe pour les 20 partisans du Canada, 3 points pour Frédéric Arsenault I (6e à égalité, 54 points), et personne n'a rien gagné sur personne. Tout ce beau monde se retrouve jeudi, quand la Tchéquie affrontera le Canada."
+          ]
+        },
+        {
+          "icone": "▲",
+          "titre": "La meilleure journée",
+          "texte": [
+            "Ils sont trois à **+16**. **Will Roy** passe du 9e au 2e rang avec 58 points. **Mathieu (dit l’oracle) Dumulon-Lauzière** monte du 11e au 6e rang, à égalité avec 54 points. Et **Noah**, 11e à égalité avec 52 points, choisit le lendemain de mon « je commence à regarder ailleurs » pour signer l'une des meilleures journées du pool. Message reçu.",
+            "En tête, **Louis-Charles Gaudreau** (+13) est seul au 1er rang avec 59 points. Mikka, qui partageait la place avec lui la veille, glisse au 4e rang avec 56 points."
+          ]
+        },
+        {
+          "icone": "▼",
+          "titre": "La pire journée",
+          "encadre": true,
+          "texte": [
+            "**Marc, +8**, tombe du 3e au 9e rang, à égalité avec 53 points. Il avait 12 joueurs en action, et ils lui ont donné 5 points en tout. La veille, je le prédisais médaillé de bronze. Désolé, Marc.",
+            "**Brisson** (+9) recule du 5e au 11e rang, à égalité avec 52 points, et **Frédéric Arsenault I** (+9), du 3e au 6e. Même **Louis Baillargeon** (21e, 35 points) a fait mieux qu'eux trois, avec +11. Il est toujours dernier, mais il a le droit de l'encadrer."
+          ]
+        },
+        {
+          "icone": "✕",
+          "titre": "Le flop",
+          "texte": [
+            "**Ethan Wyttenbach** et **Chase Reid (USA)** : aucun point dans la victoire de 2-1 en prolongation contre la Finlande. Onze participants ont le premier, dix ont le second. En face, **Matias Vanhanen (FIN)** est blanchi pour la première fois, mais reste le meilleur pointeur parmi les joueurs du pool, avec 8 points.",
+            "Bonne nouvelle pour Alex Charb, Hakim, Eli et Louis Baillargeon : **Axel Elofsson (SWE)** était enfin en uniforme. Treize minutes de jeu, aucun point. Il faut bien commencer quelque part."
+          ]
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "participant": "Louis-Charles Gaudreau",
+          "points": 59,
+          "gain": 13
+        },
+        {
+          "rang": 2,
+          "participant": "Will Roy",
+          "points": 58,
+          "gain": 16
+        },
+        {
+          "rang": 3,
+          "participant": "Valérie Morinzki",
+          "points": 57,
+          "gain": 14
+        },
+        {
+          "rang": 4,
+          "participant": "Mikka",
+          "points": 56,
+          "gain": 10
+        },
+        {
+          "rang": 5,
+          "participant": "Alex Gagnon",
+          "points": 55,
+          "gain": 12
+        },
+        {
+          "rang": 6,
+          "participant": "Frédéric Arsenault I",
+          "points": 54,
+          "gain": 9
+        },
+        {
+          "rang": 6,
+          "participant": "Mathieu (dit l’oracle) Dumulon-Lauzière",
+          "points": 54,
+          "gain": 16
+        },
+        {
+          "rang": 6,
+          "participant": "Ponik",
+          "points": 54,
+          "gain": 11
+        },
+        {
+          "rang": 9,
+          "participant": "JS qui connait fuckall joueurs!!!",
+          "points": 53,
+          "gain": 14
+        },
+        {
+          "rang": 9,
+          "participant": "Marc",
+          "points": 53,
+          "gain": 8
+        },
+        {
+          "rang": 11,
+          "participant": "Brisson",
+          "points": 52,
+          "gain": 9
+        },
+        {
+          "rang": 11,
+          "participant": "Chales-Olivier Deschênes",
+          "points": 52,
+          "gain": 15
+        },
+        {
+          "rang": 11,
+          "participant": "Noah",
+          "points": 52,
+          "gain": 16
+        },
+        {
+          "rang": 14,
+          "participant": "Alex Charb",
+          "points": 50,
+          "gain": 13
+        },
+        {
+          "rang": 15,
+          "participant": "Laurence Turbide-Paquet",
+          "points": 48,
+          "gain": 11
+        },
+        {
+          "rang": 16,
+          "participant": "Hakim",
+          "points": 47,
+          "gain": 12
+        },
+        {
+          "rang": 16,
+          "participant": "Paul-Raph",
+          "points": 47,
+          "gain": 11
+        },
+        {
+          "rang": 18,
+          "participant": "Charly Caz",
+          "points": 45,
+          "gain": 9
+        },
+        {
+          "rang": 19,
+          "participant": "Anthony Jennis",
+          "points": 44,
+          "gain": 14
+        },
+        {
+          "rang": 20,
+          "participant": "Eli",
+          "points": 43,
+          "gain": 12
+        },
+        {
+          "rang": 21,
+          "participant": "Louis Baillargeon",
+          "points": 35,
+          "gain": 11
+        }
+      ],
+      "classement_note": "Mercredi, deux matchs : **Norvège – Lettonie (14 h)** et **Allemagne – Slovaquie (17 h 30)**. Le Canada et la Tchéquie sont en congé, donc aucun point d'équipe à prendre. À surveiller : Tomáš Chrenko, choisi par 13 participants, et David Lewandowski, choisi par 9.",
+      "predictions": {
+        "or": "Louis-Charles Gaudreau",
+        "argent": "Will Roy",
+        "bronze": "Valérie Morinzki",
+        "bas_fonds": [
+          "Louis Baillargeon",
+          "Anthony Jennis"
+        ],
+        "texte": [
+          "**Louis-Charles Gaudreau** (1er, 59 points) reste mon champion : dix points de joueurs le 29, sans avoir Reschny. Derrière, je refais le podium. **Will Roy** (2e, 58 points) a huit joueurs en commun avec lui, et Reschny en plus : c'est la menace la plus sérieuse. C'était d'ailleurs mon choix pour l'argent avant le tournoi. Pour le bronze, je prends **Valérie Morinzki** (3e, 57 points) devant Mikka (4e, 56 points). Un seul point les sépare, mais Valérie a Reschny et Tynan Lawrence, deux Canadiens que Mikka n'a pas. Marc quitte mon podium après une seule journée.",
+          "Dans les bas-fonds, **Louis Baillargeon** (21e, 35 points) est maintenant à 8 points du 20e rang. Pour l'autre place, **Anthony Jennis** (19e, 44 points) a dépassé Eli (20e, 43 points), mais je n'y change rien : Eli a cinq Canadiens contre quatre pour Anthony, et le Canada marque sept ou huit buts par match. Si je me trompe encore, Anthony pourra m'envoyer la facture."
+        ]
+      }
     }
   ]
 }
