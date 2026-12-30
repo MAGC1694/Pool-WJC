@@ -1,7 +1,7 @@
 joueur,buts,passes,mj
 Vít Záhejský (CZE),2,4,3
 Matouš Jan Kucharčík (CZE),0,3,3
-Tinus Luc Koblar (NOR),1,0,2
+Tinus Luc Koblar (NOR),1,1,3
 Adam Benák (CZE),1,2,3
 Vladimír Dravecký (CZE),0,2,2
 Petr Tomek (CZE),1,1,3
@@ -10,14 +10,14 @@ Dominik Řípa (CZE),0,1,3
 Tomáš Poletín (CZE),1,1,3
 Vojtěch Čihař (CZE),2,4,3
 Tor Elis Hansson (NOR),3,0,2
-Alexander Moltu Kiønig (NOR),0,1,1
-Romeo Sørensen (NOR),0,1,2
+Alexander Moltu Kiønig (NOR),0,1,2
+Romeo Sørensen (NOR),1,1,3
 Adam Novotný (CZE),1,1,3
 Václav Nestrašil (CZE),4,1,3
 Lukáš Kachlíř (CZE),1,0,3
-Mikkel Eriksen (NOR),1,2,2
-Niklas Aaram-Olsen (NOR),0,2,2
-Fredrik Lunde (NOR),0,1,2
+Mikkel Eriksen (NOR),1,2,3
+Niklas Aaram-Olsen (NOR),0,3,3
+Fredrik Lunde (NOR),0,1,3
 Ondřej Ruml (CZE),0,0,3
 Radim Mrtka (CZE),0,1,2
 Oliver Suvanto (FIN),3,2,3
@@ -37,28 +37,28 @@ Milan Sundström (SWE),0,0,2
 Paavo Fugleberg (FIN),0,0,3
 Sascha Boumedienne (SWE),1,3,2
 Viktor Klingsell (SWE),0,1,2
-Braeden Cootes (CAN),3,0,2
-Landon DuPont (CAN),1,3,2
-Caleb Desnoyers (CAN),2,1,2
-Daxon Rudolph (CAN),0,2,2
-Cameron Reid (CAN),0,1,2
-Carson Carels (CAN),0,1,2
-Cole Reschny (CAN),0,1,2
+Braeden Cootes (CAN),4,2,3
+Landon DuPont (CAN),1,4,3
+Caleb Desnoyers (CAN),3,2,3
+Daxon Rudolph (CAN),0,3,3
+Cameron Reid (CAN),0,1,3
+Carson Carels (CAN),0,1,3
+Cole Reschny (CAN),1,4,3
 Anton Besanidis (SUI),1,0,3
 Jonah Neuenschwander (SUI),1,0,3
 Nik Lehmann (SUI),1,2,3
 Lars Steiner (SUI),0,1,3
-Maddox Dagenais (CAN),1,0,2
-Ryan Lin (CAN),0,1,2
-Keaton Verhoeff (CAN),1,1,2
-Caleb Malhotra (CAN),1,2,2
-Mathis Preston (CAN),0,1,2
+Maddox Dagenais (CAN),1,0,3
+Ryan Lin (CAN),0,1,3
+Keaton Verhoeff (CAN),1,2,3
+Caleb Malhotra (CAN),2,3,3
+Mathis Preston (CAN),0,1,3
 Maxime Sauthier (SUI),2,0,3
 Florian Schenk (SUI),0,1,3
-Brady Martin (CAN),0,1,2
-Dima Zhilkin (CAN),0,0,2
-Maddox Schultz (CAN),3,1,2
-Tynan Lawrence (CAN),0,5,2
+Brady Martin (CAN),1,1,3
+Dima Zhilkin (CAN),1,0,3
+Maddox Schultz (CAN),3,1,3
+Tynan Lawrence (CAN),0,6,3
 Cole McKinney (USA),1,0,3
 Sammy Nelson (USA),1,2,3
 Tommy Bleyl (USA),1,2,3
@@ -92,7 +92,7 @@ Timothy Kazda (SVK),1,0,2
 Tobias Tomík (SVK),0,1,2
 Dennis van Gessel (SUI),0,1,2
 Noah Franzina (SUI),0,1,2
-Linus Loob Trygg (NOR),0,1,1
+Linus Loob Trygg (NOR),0,1,2
 Cyrill Henry (SUI),0,1,2
 Elia Pedrotti (SUI),0,1,2
 Marc Bissig (SUI),1,0,1
@@ -103,8 +103,8 @@ Tobias Krestan (GER),1,0,1
 Adam Goljer (SVK),1,1,1
 Mason West (USA),0,1,2
 Henry Brzustewicz (USA),0,0,2
-Beckett Hamilton (CAN),2,4,1
-Jack Nesbitt (CAN),1,0,1
+Beckett Hamilton (CAN),3,4,2
+Jack Nesbitt (CAN),1,0,2
 Guus van der Kaaij (SUI),1,0,1
 Jere Somervuori (FIN),1,0,1
 Jesse Pärssinen (FIN),0,1,1
