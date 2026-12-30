@@ -5,20 +5,22 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-30T21:07:16+00:00",
+ "mis_a_jour": "2026-12-30T21:45:44+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 111,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "NOR-LAT"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-30T15:07:16.707970-06:00",
+   "donnees_du": "2026-12-30T15:45:44.365420-06:00",
    "corrections_manuelles": 3
   }
  },
@@ -5433,6 +5435,19 @@
    "statut": "actif"
   },
   {
+   "code": "LAT",
+   "nom": "Lettonie",
+   "mj": 3,
+   "W": 1,
+   "OTW": 0,
+   "OTL": 0,
+   "L": 2,
+   "bp": 5,
+   "bc": 14,
+   "points": 3,
+   "statut": "actif"
+  },
+  {
    "code": "SUI",
    "nom": "Suisse",
    "mj": 3,
@@ -5448,13 +5463,13 @@
   {
    "code": "NOR",
    "nom": "Norvège",
-   "mj": 3,
+   "mj": 4,
    "W": 0,
    "OTW": 0,
    "OTL": 1,
-   "L": 2,
-   "bp": 6,
-   "bc": 18,
+   "L": 3,
+   "bp": 8,
+   "bc": 21,
    "points": 1,
    "statut": "actif"
   },
@@ -5481,19 +5496,6 @@
    "L": 3,
    "bp": 6,
    "bc": 13,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
-   "code": "LAT",
-   "nom": "Lettonie",
-   "mj": 2,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 2,
-   "bp": 2,
-   "bc": 12,
    "points": 0,
    "statut": "actif"
   }
@@ -6600,7 +6602,7 @@
    ]
   }
  ],
- "matchs_joues": 14,
+ "matchs_joues": 15,
  "matchs_total": 20,
  "horaire": [
   {
@@ -8694,10 +8696,10 @@
    "equipe2": "LAT",
    "nom1": "Norvège",
    "nom2": "Lettonie",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 2,
+   "buts2": 3,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
