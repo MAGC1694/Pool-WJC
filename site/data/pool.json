@@ -5,20 +5,22 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-31T00:17:21+00:00",
+ "mis_a_jour": "2026-12-31T01:29:32+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 117,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "GER-SVK"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-30T18:17:21.390751-06:00",
+   "donnees_du": "2026-12-30T19:29:31.975560-06:00",
    "corrections_manuelles": 3
   }
  },
@@ -5446,6 +5448,19 @@
    "statut": "actif"
   },
   {
+   "code": "SVK",
+   "nom": "Slovaquie",
+   "mj": 3,
+   "W": 0,
+   "OTW": 1,
+   "OTL": 0,
+   "L": 2,
+   "bp": 8,
+   "bc": 11,
+   "points": 2,
+   "statut": "actif"
+  },
+  {
    "code": "SUI",
    "nom": "Suisse",
    "mj": 3,
@@ -5459,6 +5474,19 @@
    "statut": "actif"
   },
   {
+   "code": "GER",
+   "nom": "Allemagne",
+   "mj": 4,
+   "W": 0,
+   "OTW": 0,
+   "OTL": 1,
+   "L": 3,
+   "bp": 8,
+   "bc": 16,
+   "points": 1,
+   "statut": "actif"
+  },
+  {
    "code": "NOR",
    "nom": "Norvège",
    "mj": 4,
@@ -5469,32 +5497,6 @@
    "bp": 8,
    "bc": 21,
    "points": 1,
-   "statut": "actif"
-  },
-  {
-   "code": "SVK",
-   "nom": "Slovaquie",
-   "mj": 2,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 2,
-   "bp": 5,
-   "bc": 9,
-   "points": 0,
-   "statut": "actif"
-  },
-  {
-   "code": "GER",
-   "nom": "Allemagne",
-   "mj": 3,
-   "W": 0,
-   "OTW": 0,
-   "OTL": 0,
-   "L": 3,
-   "bp": 6,
-   "bc": 13,
-   "points": 0,
    "statut": "actif"
   }
  ],
@@ -6600,8 +6602,8 @@
    ]
   }
  ],
- "matchs_joues": 15,
- "matchs_total": 20,
+ "matchs_joues": 16,
+ "matchs_total": 21,
  "horaire": [
   {
    "ronde": "preliminaire",
@@ -8815,10 +8817,10 @@
    "equipe2": "SVK",
    "nom1": "Allemagne",
    "nom2": "Slovaquie",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 2,
+   "buts2": 3,
+   "decision": "OT",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
@@ -8875,6 +8877,21 @@
    "equipe2": "SWE",
    "nom1": "États-Unis",
    "nom2": "Suède",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false,
+   "numero": 1,
+   "sommaire": null
+  },
+  {
+   "ronde": "relegation",
+   "ronde_nom": "Relégation",
+   "debut": "2027-01-02T16:00+00:00",
+   "equipe1": "GER",
+   "equipe2": "NOR",
+   "nom1": "Allemagne",
+   "nom2": "Norvège",
    "buts1": null,
    "buts2": null,
    "decision": null,
