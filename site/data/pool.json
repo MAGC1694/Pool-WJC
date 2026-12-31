@@ -5,22 +5,23 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-31T22:39:40+00:00",
+ "mis_a_jour": "2026-12-31T23:17:59+00:00",
  "sources": {
   "joueurs": {
    "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 120,
-   "manquantes": 1,
+   "manquantes": 2,
    "matchs_manquants": [
-    "LAT-SUI"
+    "LAT-SUI",
+    "FIN-SVK"
    ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-31T16:39:40.708877-06:00",
+   "donnees_du": "2026-12-31T17:17:59.776914-06:00",
    "corrections_manuelles": 3
   }
  },
@@ -5370,6 +5371,19 @@
  ],
  "equipes": [
   {
+   "code": "FIN",
+   "nom": "Finlande",
+   "mj": 4,
+   "W": 3,
+   "OTW": 0,
+   "OTL": 1,
+   "L": 0,
+   "bp": 17,
+   "bc": 8,
+   "points": 10,
+   "statut": "actif"
+  },
+  {
    "code": "CAN",
    "nom": "Canada",
    "mj": 3,
@@ -5406,19 +5420,6 @@
    "bp": 12,
    "bc": 7,
    "points": 8,
-   "statut": "actif"
-  },
-  {
-   "code": "FIN",
-   "nom": "Finlande",
-   "mj": 3,
-   "W": 2,
-   "OTW": 0,
-   "OTL": 1,
-   "L": 0,
-   "bp": 11,
-   "bc": 6,
-   "points": 7,
    "statut": "actif"
   },
   {
@@ -5463,13 +5464,13 @@
   {
    "code": "SVK",
    "nom": "Slovaquie",
-   "mj": 3,
+   "mj": 4,
    "W": 0,
    "OTW": 1,
    "OTL": 0,
-   "L": 2,
-   "bp": 8,
-   "bc": 11,
+   "L": 3,
+   "bp": 10,
+   "bc": 17,
    "points": 2,
    "statut": "actif"
   },
@@ -6602,7 +6603,7 @@
    ]
   }
  ],
- "matchs_joues": 17,
+ "matchs_joues": 18,
  "matchs_total": 21,
  "horaire": [
   {
@@ -8947,10 +8948,10 @@
    "equipe2": "SVK",
    "nom1": "Finlande",
    "nom2": "Slovaquie",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 6,
+   "buts2": 2,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
