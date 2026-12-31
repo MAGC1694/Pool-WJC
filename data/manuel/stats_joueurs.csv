@@ -63,17 +63,17 @@ Cole McKinney (USA),1,0,3
 Sammy Nelson (USA),1,2,3
 Tommy Bleyl (USA),1,2,3
 Ethan Wyttenbach (USA),2,4,3
-David Lewandowski (GER),2,1,3
-Carlos Händel (GER),0,4,3
-Niclas Hempel (GER),0,1,3
+David Lewandowski (GER),2,2,4
+Carlos Händel (GER),0,5,4
+Niclas Hempel (GER),0,1,4
 Carter Sanderson (USA),1,1,3
 Chase Reid (USA),1,3,3
 Jacob Kvasnicka (USA),1,1,3
-Elias Schneider (GER),2,0,3
-Moritz Warnecke (GER),0,1,3
+Elias Schneider (GER),3,0,4
+Moritz Warnecke (GER),0,1,4
 Sean Barnhill (USA),1,1,3
 Mikey Berchild (USA),1,2,3
-Dustin Willhöft (GER),1,1,3
+Dustin Willhöft (GER),1,2,4
 Wyatt Cullen (USA),2,1,3
 Cullen Potter (USA),0,1,3
 Max Calce (GER),0,0,2
@@ -84,12 +84,12 @@ Daniels Reidzans (LAT),1,1,3
 Martins Klaucans (LAT),0,2,3
 Rūdolfs Bērzkalns (LAT),1,1,3
 Casper Juustovaara Karlsson (SWE),0,1,2
-Ivan Bercik (SVK),1,0,2
-Adam Nemec (SVK),1,0,2
-Tomáš Chrenko (SVK),1,1,2
-Luka Radivojevič (SVK),0,1,2
-Timothy Kazda (SVK),1,0,2
-Tobias Tomík (SVK),0,1,2
+Ivan Bercik (SVK),1,0,3
+Adam Nemec (SVK),1,2,3
+Tomáš Chrenko (SVK),1,2,3
+Luka Radivojevič (SVK),1,2,3
+Timothy Kazda (SVK),1,0,3
+Tobias Tomík (SVK),1,1,3
 Dennis van Gessel (SUI),0,1,2
 Noah Franzina (SUI),0,1,2
 Linus Loob Trygg (NOR),0,1,3
@@ -99,8 +99,8 @@ Marc Bissig (SUI),1,0,1
 Veeti Ruotsalainen (FIN),1,0,2
 Anttoni Uronen (FIN),2,0,2
 Rasmus Kämäräinen (FIN),0,2,2
-Tobias Krestan (GER),1,0,2
-Adam Goljer (SVK),1,1,1
+Tobias Krestan (GER),1,0,3
+Adam Goljer (SVK),1,1,2
 Mason West (USA),0,1,2
 Henry Brzustewicz (USA),0,0,2
 Beckett Hamilton (CAN),3,4,2
@@ -116,3 +116,6 @@ Daniels Serkins (LAT),1,1,1
 Roberts Naudiņš (LAT),0,1,1
 Nils Sunde (NOR),0,1,1
 Oskars Luks (LAT),0,1,1
+Michal Svrček (SVK),1,0,1
+Maxim Schäfer (GER),1,0,1
+Fabio Kose (GER),0,1,1
