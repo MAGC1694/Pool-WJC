@@ -5,20 +5,22 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2026-12-31T20:41:49+00:00",
+ "mis_a_jour": "2026-12-31T21:20:17+00:00",
  "sources": {
   "joueurs": {
-   "statut": "ok",
+   "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 120,
-   "manquantes": 0,
-   "matchs_manquants": []
+   "manquantes": 1,
+   "matchs_manquants": [
+    "LAT-SUI"
+   ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-31T14:41:49.827779-06:00",
+   "donnees_du": "2026-12-31T15:20:17.836142-06:00",
    "corrections_manuelles": 3
   }
  },
@@ -5433,15 +5435,28 @@
    "statut": "actif"
   },
   {
+   "code": "SUI",
+   "nom": "Suisse",
+   "mj": 4,
+   "W": 1,
+   "OTW": 1,
+   "OTL": 0,
+   "L": 2,
+   "bp": 14,
+   "bc": 16,
+   "points": 5,
+   "statut": "actif"
+  },
+  {
    "code": "LAT",
    "nom": "Lettonie",
-   "mj": 3,
+   "mj": 4,
    "W": 1,
    "OTW": 0,
    "OTL": 0,
-   "L": 2,
-   "bp": 5,
-   "bc": 14,
+   "L": 3,
+   "bp": 8,
+   "bc": 21,
    "points": 3,
    "statut": "actif"
   },
@@ -5455,19 +5470,6 @@
    "L": 2,
    "bp": 8,
    "bc": 11,
-   "points": 2,
-   "statut": "actif"
-  },
-  {
-   "code": "SUI",
-   "nom": "Suisse",
-   "mj": 3,
-   "W": 0,
-   "OTW": 1,
-   "OTL": 0,
-   "L": 2,
-   "bp": 7,
-   "bc": 13,
    "points": 2,
    "statut": "actif"
   },
@@ -6600,7 +6602,7 @@
    ]
   }
  ],
- "matchs_joues": 16,
+ "matchs_joues": 17,
  "matchs_total": 21,
  "horaire": [
   {
@@ -8930,10 +8932,10 @@
    "equipe2": "SUI",
    "nom1": "Lettonie",
    "nom2": "Suisse",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 3,
+   "buts2": 7,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
