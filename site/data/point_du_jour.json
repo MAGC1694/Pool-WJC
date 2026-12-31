@@ -911,6 +911,209 @@
           "Dans les bas-fonds, **Louis Baillargeon** (21e, 35 points) est maintenant à 8 points du 20e rang. Pour l'autre place, **Anthony Jennis** (19e, 44 points) a dépassé Eli (20e, 43 points), mais je n'y change rien : Eli a cinq Canadiens contre quatre pour Anthony, et le Canada marque sept ou huit buts par match. Si je me trompe encore, Anthony pourra m'envoyer la facture."
         ]
       }
+    },
+    {
+      "date": "2026-12-30",
+      "titre": "Trois meneurs à 62 points au soir du 30 : Louis-Charles Gaudreau, Valérie Morinzki et Will Roy",
+      "chapeau": "Deux petits matchs, 10 buts, le Canada et la Tchéquie en congé : on attendait une journée tranquille. Elle a quand même réussi à créer une égalité à trois en tête.",
+      "scores": [
+        [
+          "NOR",
+          2,
+          "LAT",
+          3
+        ],
+        [
+          "GER",
+          2,
+          "SVK",
+          3
+        ]
+      ],
+      "sections": [
+        {
+          "icone": "★",
+          "titre": "Le joueur du jour",
+          "texte": [
+            "**Luka Radivojevič (SVK)** : une passe sur le premier but slovaque, puis le but gagnant en prolongation contre l'Allemagne. Ses sept partisans sont tous dans les sept premiers rangs, dont les trois meneurs, Mikka (4e, 60 points) et Ponik (5e, 59 points). Ce n'est sûrement pas un hasard.",
+            "Son coéquipier **Adam Nemec** ajoute deux passes, au profit de six participants, dont Noah (12e, 54 points) et Louis Baillargeon (21e, 38 points). Et **Niklas Aaram-Olsen (NOR)** a marqué les deux buts de la Norvège pour son seul partisan, JS (7e à égalité, 56 points). Peut-être qu'il connaît un ou deux joueurs, finalement."
+          ]
+        },
+        {
+          "icone": "⚑",
+          "titre": "La nation du jour",
+          "texte": [
+            "La **Slovaquie** gagne son premier match du tournoi, 3-2 en prolongation, après avoir échappé une avance de 2-0 en fin de troisième période. La **Lettonie** aussi gagne son premier, 3-2 contre la Norvège, grâce à un but tardif de Rūdolfs Bērzkalns.",
+            "L'**Allemagne** et la **Norvège** terminent leur ronde préliminaire avec un seul point chacune. Elles se retrouveront samedi dans le match de relégation. Les huit autres pays sont en quarts de finale."
+          ]
+        },
+        {
+          "icone": "▲",
+          "titre": "La meilleure journée",
+          "texte": [
+            "**Valérie Morinzki** et **Ponik**, **+5** chacun. Valérie passe du 3e au 1er rang, à égalité avec 62 points. Elle doit une fière chandelle à Bērzkalns, un but et une passe, ses premiers points du tournoi. Ponik est maintenant seul au 5e rang avec 59 points.",
+            "**Will Roy** (+4) et **Louis-Charles Gaudreau** (+3) complètent le trio de tête. Les trois ont le même total partout : 53 points de joueurs, 9 points d'équipe. **Brisson** (+4) remonte du 11e au 7e rang, à égalité avec 56 points."
+          ]
+        },
+        {
+          "icone": "▼",
+          "titre": "La pire journée",
+          "encadre": true,
+          "texte": [
+            "**Alex Gagnon, +1**, glisse du 5e au 7e rang, à égalité avec 56 points. Il avait deux joueurs en action. Tomáš Chrenko lui donne une passe ; Timothy Kazda, qu'il est le seul à avoir choisi, ne lui donne rien.",
+            "Même récolte de +1 pour Chales-Olivier Deschênes (13e, 53 points), Hakim (17e à égalité, 48 points), Anthony Jennis (19e, 45 points) et Eli (20e, 44 points). À leur décharge, ils n'avaient qu'un seul joueur en action chacun."
+          ]
+        },
+        {
+          "icone": "✕",
+          "titre": "Le flop",
+          "texte": [
+            "**Max Calce (GER)** : laissé de côté pour un deuxième match de suite, et toujours aucun point. Frédéric Arsenault I, JS, Brisson (tous 7es à égalité, 56 points) et Laurence Turbide-Paquet (14e à égalité, 52 points) l'ont dans leur équipe. Il ne lui reste que le match de relégation pour se faire pardonner, s'il est en uniforme."
+          ]
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "participant": "Louis-Charles Gaudreau",
+          "points": 62,
+          "gain": 3
+        },
+        {
+          "rang": 1,
+          "participant": "Valérie Morinzki",
+          "points": 62,
+          "gain": 5
+        },
+        {
+          "rang": 1,
+          "participant": "Will Roy",
+          "points": 62,
+          "gain": 4
+        },
+        {
+          "rang": 4,
+          "participant": "Mikka",
+          "points": 60,
+          "gain": 4
+        },
+        {
+          "rang": 5,
+          "participant": "Ponik",
+          "points": 59,
+          "gain": 5
+        },
+        {
+          "rang": 6,
+          "participant": "Mathieu (dit l’oracle) Dumulon-Lauzière",
+          "points": 57,
+          "gain": 3
+        },
+        {
+          "rang": 7,
+          "participant": "Alex Gagnon",
+          "points": 56,
+          "gain": 1
+        },
+        {
+          "rang": 7,
+          "participant": "Brisson",
+          "points": 56,
+          "gain": 4
+        },
+        {
+          "rang": 7,
+          "participant": "Frédéric Arsenault I",
+          "points": 56,
+          "gain": 2
+        },
+        {
+          "rang": 7,
+          "participant": "JS qui connait fuckall joueurs!!!",
+          "points": 56,
+          "gain": 3
+        },
+        {
+          "rang": 7,
+          "participant": "Marc",
+          "points": 56,
+          "gain": 3
+        },
+        {
+          "rang": 12,
+          "participant": "Noah",
+          "points": 54,
+          "gain": 2
+        },
+        {
+          "rang": 13,
+          "participant": "Chales-Olivier Deschênes",
+          "points": 53,
+          "gain": 1
+        },
+        {
+          "rang": 14,
+          "participant": "Alex Charb",
+          "points": 52,
+          "gain": 2
+        },
+        {
+          "rang": 14,
+          "participant": "Laurence Turbide-Paquet",
+          "points": 52,
+          "gain": 4
+        },
+        {
+          "rang": 16,
+          "participant": "Paul-Raph",
+          "points": 50,
+          "gain": 3
+        },
+        {
+          "rang": 17,
+          "participant": "Charly Caz",
+          "points": 48,
+          "gain": 3
+        },
+        {
+          "rang": 17,
+          "participant": "Hakim",
+          "points": 48,
+          "gain": 1
+        },
+        {
+          "rang": 19,
+          "participant": "Anthony Jennis",
+          "points": 45,
+          "gain": 1
+        },
+        {
+          "rang": 20,
+          "participant": "Eli",
+          "points": 44,
+          "gain": 1
+        },
+        {
+          "rang": 21,
+          "participant": "Louis Baillargeon",
+          "points": 38,
+          "gain": 3
+        }
+      ],
+      "classement_note": "Jeudi, dernière journée de la ronde préliminaire : **Lettonie – Suisse (13 h)**, **Finlande – Slovaquie (15 h 30)**, **Tchéquie – Canada (18 h)** et **États-Unis – Suède (20 h 30)**. Le Canada et la Tchéquie ont chacun trois victoires en trois matchs : le gagnant termine premier du groupe B. C'est aussi Frédéric contre les 20 autres. Si la Tchéquie gagne en temps réglementaire, il reprend 3 points à tout le monde d'un coup.",
+      "predictions": {
+        "or": "Louis-Charles Gaudreau",
+        "argent": "Valérie Morinzki",
+        "bronze": "Will Roy",
+        "bas_fonds": [
+          "Louis Baillargeon",
+          "Anthony Jennis"
+        ],
+        "texte": [
+          "Mes trois médaillés sont à égalité au 1er rang avec 62 points : pour une fois, j'ai l'air de savoir ce que je fais. Il faut quand même les départager. **Louis-Charles Gaudreau** garde l'or : il est le seul des trois à avoir Vojtěch Čihař (6 points) et Václav Nestrašil (5 points). **Valérie Morinzki** passe devant **Will Roy** pour l'argent : ses 14 joueurs, comme ceux de Louis-Charles, viennent de pays qualifiés pour les quarts, alors que David Lewandowski, choisi par Will, n'a plus qu'un match à jouer. **Mikka** (4e, 60 points) a le même problème avec Lewandowski, mais n'est qu'à 2 points.",
+          "Dans les bas-fonds, **Louis Baillargeon** (21e, 38 points) réduit l'écart à 6 points avec le 20e rang. C'est un début. **Anthony Jennis** (19e, 45 points) et Eli (20e, 44 points) ont chacun ajouté un seul point : l'écart ne bouge pas, ma prédiction non plus."
+        ]
+      }
     }
   ]
 }
