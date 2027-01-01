@@ -5,7 +5,7 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2027-01-01T00:57:36+00:00",
+ "mis_a_jour": "2027-01-01T02:02:09+00:00",
  "sources": {
   "joueurs": {
    "statut": "attente",
@@ -21,7 +21,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-31T18:57:36.941065-06:00",
+   "donnees_du": "2026-12-31T20:02:09.167620-06:00",
    "corrections_manuelles": 3
   }
  },
@@ -6604,7 +6604,7 @@
   }
  ],
  "matchs_joues": 18,
- "matchs_total": 21,
+ "matchs_total": 22,
  "horaire": [
   {
    "ronde": "preliminaire",
@@ -8993,6 +8993,21 @@
    "equipe2": "NOR",
    "nom1": "Allemagne",
    "nom2": "Norvège",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false,
+   "numero": 1,
+   "sommaire": null
+  },
+  {
+   "ronde": "quart",
+   "ronde_nom": "Quart de finale",
+   "debut": "2027-01-03T01:30+00:00",
+   "equipe1": "CAN",
+   "equipe2": "SVK",
+   "nom1": "Canada",
+   "nom2": "Slovaquie",
    "buts1": null,
    "buts2": null,
    "decision": null,

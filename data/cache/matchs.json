@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-31T18:57:36.940785-06:00",
+ "recupere_le": "2026-12-31T20:02:09.167312-06:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -210,6 +210,16 @@
    "buts2": null,
    "decision": "REG",
    "debut": "2027-01-02T10:00",
+   "numero": 1
+  },
+  {
+   "ronde": "quart",
+   "equipe1": "CAN",
+   "equipe2": "SVK",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2027-01-02T19:30",
    "numero": 1
   }
  ]
