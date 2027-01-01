@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2026-12-31T22:57:34.420926-06:00",
+ "recupere_le": "2026-12-31T23:55:35.647194-06:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -214,12 +214,32 @@
   },
   {
    "ronde": "quart",
+   "equipe1": "FIN",
+   "equipe2": "SUI",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2027-01-02T12:00",
+   "numero": 1
+  },
+  {
+   "ronde": "quart",
    "equipe1": "CZE",
    "equipe2": "SWE",
    "buts1": null,
    "buts2": null,
    "decision": "REG",
    "debut": "2027-01-02T14:30",
+   "numero": 1
+  },
+  {
+   "ronde": "quart",
+   "equipe1": "USA",
+   "equipe2": "LAT",
+   "buts1": null,
+   "buts2": null,
+   "decision": "REG",
+   "debut": "2027-01-02T17:00",
    "numero": 1
   },
   {

@@ -5,7 +5,7 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2027-01-01T04:57:34+00:00",
+ "mis_a_jour": "2027-01-01T05:55:35+00:00",
  "sources": {
   "joueurs": {
    "statut": "attente",
@@ -23,7 +23,7 @@
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-31T22:57:34.421223-06:00",
+   "donnees_du": "2026-12-31T23:55:35.647710-06:00",
    "corrections_manuelles": 3
   }
  },
@@ -556,7 +556,7 @@
     "pays": "FIN",
     "points": 8
    },
-   "actifs": 15,
+   "actifs": 14,
    "choix": [
     {
      "ronde": 1,
@@ -745,7 +745,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -810,7 +810,7 @@
     "pays": "FIN",
     "points": 8
    },
-   "actifs": 15,
+   "actifs": 14,
    "choix": [
     {
      "ronde": 1,
@@ -999,7 +999,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -1064,7 +1064,7 @@
     "pays": "FIN",
     "points": 6
    },
-   "actifs": 15,
+   "actifs": 13,
    "choix": [
     {
      "ronde": 1,
@@ -1253,7 +1253,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -1269,7 +1269,7 @@
      "points": 3,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -1318,7 +1318,7 @@
     "pays": "CAN",
     "points": 5
    },
-   "actifs": 15,
+   "actifs": 13,
    "choix": [
     {
      "ronde": 1,
@@ -1507,7 +1507,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -1523,7 +1523,7 @@
      "points": 3,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -1826,7 +1826,7 @@
     "pays": "CZE",
     "points": 6
    },
-   "actifs": 15,
+   "actifs": 13,
    "choix": [
     {
      "ronde": 1,
@@ -2015,7 +2015,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -2031,7 +2031,7 @@
      "points": 0,
      "mj": 2,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -2080,7 +2080,7 @@
     "pays": "FIN",
     "points": 6
    },
-   "actifs": 15,
+   "actifs": 13,
    "choix": [
     {
      "ronde": 1,
@@ -2269,7 +2269,7 @@
      "points": 5,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -2285,7 +2285,7 @@
      "points": 0,
      "mj": 2,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -3096,7 +3096,7 @@
     "pays": "FIN",
     "points": 8
    },
-   "actifs": 15,
+   "actifs": 13,
    "choix": [
     {
      "ronde": 1,
@@ -3285,7 +3285,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -3301,7 +3301,7 @@
      "points": 0,
      "mj": 2,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -3604,7 +3604,7 @@
     "pays": "CAN",
     "points": 6
    },
-   "actifs": 15,
+   "actifs": 14,
    "choix": [
     {
      "ronde": 1,
@@ -3809,7 +3809,7 @@
      "points": 0,
      "mj": 2,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -3858,7 +3858,7 @@
     "pays": "CAN",
     "points": 6
    },
-   "actifs": 15,
+   "actifs": 14,
    "choix": [
     {
      "ronde": 1,
@@ -4047,7 +4047,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -4112,7 +4112,7 @@
     "pays": "CAN",
     "points": 5
    },
-   "actifs": 15,
+   "actifs": 14,
    "choix": [
     {
      "ronde": 1,
@@ -4301,7 +4301,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -5128,7 +5128,7 @@
     "pays": "CAN",
     "points": 5
    },
-   "actifs": 15,
+   "actifs": 14,
    "choix": [
     {
      "ronde": 1,
@@ -5317,7 +5317,7 @@
      "points": 4,
      "mj": 4,
      "trouve": true,
-     "statut": "actif",
+     "statut": "hors_course",
      "blesse": false,
      "note": "",
      "historique": []
@@ -5487,7 +5487,7 @@
    "bp": 8,
    "bc": 16,
    "points": 1,
-   "statut": "actif"
+   "statut": "hors_course"
   },
   {
    "code": "NOR",
@@ -5500,7 +5500,7 @@
    "bp": 8,
    "bc": 21,
    "points": 1,
-   "statut": "actif"
+   "statut": "hors_course"
   }
  ],
  "joueurs_repeches": [
@@ -5712,7 +5712,7 @@
    "buts": 2,
    "passes": 3,
    "points": 5,
-   "statut": "actif",
+   "statut": "hors_course",
    "blesse": false,
    "choisi_par": [
     "JS qui connait fuckall joueurs!!!"
@@ -5794,7 +5794,7 @@
    "buts": 2,
    "passes": 2,
    "points": 4,
-   "statut": "actif",
+   "statut": "hors_course",
    "blesse": false,
    "choisi_par": [
     "Frédéric Arsenault I",
@@ -6009,7 +6009,7 @@
    "buts": 1,
    "passes": 2,
    "points": 3,
-   "statut": "actif",
+   "statut": "hors_course",
    "blesse": false,
    "choisi_par": [
     "Ponik",
@@ -6545,7 +6545,7 @@
    "buts": 0,
    "passes": 0,
    "points": 0,
-   "statut": "actif",
+   "statut": "hors_course",
    "blesse": false,
    "choisi_par": [
     "Frédéric Arsenault I",
@@ -6606,7 +6606,7 @@
   }
  ],
  "matchs_joues": 20,
- "matchs_total": 23,
+ "matchs_total": 25,
  "horaire": [
   {
    "ronde": "preliminaire",
@@ -9005,11 +9005,41 @@
   {
    "ronde": "quart",
    "ronde_nom": "Quart de finale",
+   "debut": "2027-01-02T18:00+00:00",
+   "equipe1": "FIN",
+   "equipe2": "SUI",
+   "nom1": "Finlande",
+   "nom2": "Suisse",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false,
+   "numero": 1,
+   "sommaire": null
+  },
+  {
+   "ronde": "quart",
+   "ronde_nom": "Quart de finale",
    "debut": "2027-01-02T20:30+00:00",
    "equipe1": "CZE",
    "equipe2": "SWE",
    "nom1": "Tchéquie",
    "nom2": "Suède",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false,
+   "numero": 1,
+   "sommaire": null
+  },
+  {
+   "ronde": "quart",
+   "ronde_nom": "Quart de finale",
+   "debut": "2027-01-02T23:00+00:00",
+   "equipe1": "USA",
+   "equipe2": "LAT",
+   "nom1": "États-Unis",
+   "nom2": "Lettonie",
    "buts1": null,
    "buts2": null,
    "decision": null,
