@@ -1114,6 +1114,230 @@
           "Dans les bas-fonds, **Louis Baillargeon** (21e, 38 points) réduit l'écart à 6 points avec le 20e rang. C'est un début. **Anthony Jennis** (19e, 45 points) et Eli (20e, 44 points) ont chacun ajouté un seul point : l'écart ne bouge pas, ma prédiction non plus."
         ]
       }
+    },
+    {
+      "date": "2026-12-31",
+      "titre": "Louis-Charles Gaudreau finit l'année seul en tête, avec 4 points d'avance au soir du 31",
+      "chapeau": "Quatre matchs, 32 buts, et la ronde préliminaire est terminée. L'égalité à trois en tête n'a pas passé le réveillon : Louis-Charles s'est sauvé avec la meilleure journée du pool.",
+      "scores": [
+        [
+          "LAT",
+          3,
+          "SUI",
+          7
+        ],
+        [
+          "FIN",
+          6,
+          "SVK",
+          2
+        ],
+        [
+          "CZE",
+          1,
+          "CAN",
+          5
+        ],
+        [
+          "USA",
+          6,
+          "SWE",
+          2
+        ]
+      ],
+      "sections": [
+        {
+          "icone": "★",
+          "titre": "Le joueur du jour",
+          "texte": [
+            "**Jonah Neuenschwander (SUI)** : deux buts, dont un en désavantage numérique, et une passe contre la Lettonie. Il n'avait qu'un point en trois matchs. Huit participants l'ont choisi, dont cinq des six premiers au classement.",
+            "**Oscar Hemming (FIN)** fait aussi bien, avec un but et deux passes contre la Slovaquie, pour six participants. Il est maintenant le meilleur pointeur du tournoi avec 10 points. Le seul à avoir les deux : **Ponik** (2e, 76 points)."
+          ]
+        },
+        {
+          "icone": "⚑",
+          "titre": "La nation du jour",
+          "texte": [
+            "Le **Canada** règle la question du groupe B : 5-1 contre la Tchéquie, avec 53 tirs contre 23. Quatre matchs, quatre victoires, 27 buts marqués, 6 accordés. Ses 20 partisans ont maintenant 12 points d'équipe, le maximum possible. Mathis Preston et Keaton Verhoeff ont deux points chacun, Maddox Schultz a marqué deux fois.",
+            "La **Suisse** a attendu son dernier match pour gagner en temps réglementaire, mais elle n'a pas fait les choses à moitié : sept buts, de six marqueurs différents."
+          ]
+        },
+        {
+          "icone": "▲",
+          "titre": "La meilleure journée",
+          "texte": [
+            "**Louis-Charles Gaudreau, +18**, est seul au 1er rang avec 80 points. Dix de ses quatorze joueurs ont obtenu au moins un point, et ses deux Suisses, Neuenschwander et Lars Steiner, lui en donnent 5 à eux deux. Ponik est 2e avec 76 points, Will Roy 3e avec 75.",
+            "**Alex Gagnon, +17**, passe du 9e au 4e rang, à égalité avec 73 points. La veille, il était dans l'encadré de la pire journée, et je soulignais que Timothy Kazda ne lui donnait rien. Kazda a marqué. Ne me remerciez pas."
+          ]
+        },
+        {
+          "icone": "▼",
+          "titre": "La pire journée",
+          "encadre": true,
+          "texte": [
+            "**Frédéric Arsenault I, +7**, dégringole du 9e au 15e rang avec 63 points. C'était lui contre les 20 autres, et les 20 autres ont gagné 5-1. Il est le seul à n'avoir reçu aucun point d'équipe. Petite ironie : Mathis Preston, l'un de ses Canadiens, a contribué à la défaite de sa Tchéquie avec un but et une passe.",
+            "**Mathieu (dit l’oracle) Dumulon-Lauzière** (+9) tombe du 6e au 11e rang, à égalité avec 68 points. L'oracle ne l'avait pas vu venir."
+          ]
+        },
+        {
+          "icone": "✕",
+          "titre": "Le flop",
+          "texte": [
+            "**Milan Sundström (SWE)** : quatre matchs, zéro point. La ronde préliminaire est finie et ses sept partisans attendent toujours. Parmi eux, Marc (9e, 70 points), Alex Charb (10e, 69 points) et Hakim (18e, 59 points).",
+            "À surveiller : **Tomáš Chrenko (SVK)**, choisi par 13 participants, n'a joué que 6 min 37 s contre la Finlande, toutes en première période. La feuille de match ne dit pas pourquoi."
+          ]
+        },
+        {
+          "icone": "✎",
+          "titre": "Corrections officielles",
+          "texte": [
+            "L'IIHF a révisé quatre feuilles de match après coup, et le pool suit les chiffres officiels. Une passe de plus pour **Oscar Hemming**, **Ethan Wyttenbach**, **Eddie Genborg** et **Tinus Luc Koblar** ; une de moins pour **Matias Vanhanen**.",
+            "Au total : +3 pour Ponik, +2 pour JS, Alex Charb et Mathieu, +1 pour Brisson, Noah, Laurence Turbide-Paquet et Paul-Raph, et -1 pour Will Roy. Les autres ne bougent pas. Les gains ci-dessous ne comptent que les matchs du 31, et les rangs de la veille sont recalculés avec les bons chiffres : ils peuvent différer du rapport du 30."
+          ]
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "participant": "Louis-Charles Gaudreau",
+          "points": 80,
+          "gain": 18
+        },
+        {
+          "rang": 2,
+          "participant": "Ponik",
+          "points": 76,
+          "gain": 14
+        },
+        {
+          "rang": 3,
+          "participant": "Will Roy",
+          "points": 75,
+          "gain": 14
+        },
+        {
+          "rang": 4,
+          "participant": "Alex Gagnon",
+          "points": 73,
+          "gain": 17
+        },
+        {
+          "rang": 4,
+          "participant": "Mikka",
+          "points": 73,
+          "gain": 13
+        },
+        {
+          "rang": 4,
+          "participant": "Valérie Morinzki",
+          "points": 73,
+          "gain": 11
+        },
+        {
+          "rang": 7,
+          "participant": "Brisson",
+          "points": 72,
+          "gain": 15
+        },
+        {
+          "rang": 8,
+          "participant": "JS qui connait fuckall joueurs!!!",
+          "points": 71,
+          "gain": 13
+        },
+        {
+          "rang": 9,
+          "participant": "Marc",
+          "points": 70,
+          "gain": 14
+        },
+        {
+          "rang": 10,
+          "participant": "Alex Charb",
+          "points": 69,
+          "gain": 15
+        },
+        {
+          "rang": 11,
+          "participant": "Mathieu (dit l’oracle) Dumulon-Lauzière",
+          "points": 68,
+          "gain": 9
+        },
+        {
+          "rang": 11,
+          "participant": "Noah",
+          "points": 68,
+          "gain": 13
+        },
+        {
+          "rang": 13,
+          "participant": "Chales-Olivier Deschênes",
+          "points": 67,
+          "gain": 14
+        },
+        {
+          "rang": 14,
+          "participant": "Laurence Turbide-Paquet",
+          "points": 64,
+          "gain": 11
+        },
+        {
+          "rang": 15,
+          "participant": "Frédéric Arsenault I",
+          "points": 63,
+          "gain": 7
+        },
+        {
+          "rang": 16,
+          "participant": "Paul-Raph",
+          "points": 61,
+          "gain": 10
+        },
+        {
+          "rang": 17,
+          "participant": "Charly Caz",
+          "points": 60,
+          "gain": 12
+        },
+        {
+          "rang": 18,
+          "participant": "Hakim",
+          "points": 59,
+          "gain": 11
+        },
+        {
+          "rang": 19,
+          "participant": "Eli",
+          "points": 58,
+          "gain": 14
+        },
+        {
+          "rang": 20,
+          "participant": "Anthony Jennis",
+          "points": 56,
+          "gain": 11
+        },
+        {
+          "rang": 21,
+          "participant": "Louis Baillargeon",
+          "points": 48,
+          "gain": 10
+        }
+      ],
+      "classement_note": "Congé vendredi. Samedi, cinq matchs : la relégation **Allemagne – Norvège (11 h)**, puis les quarts de finale **Finlande – Suisse (13 h)**, **Tchéquie – Suède (15 h 30)**, **États-Unis – Lettonie (18 h)** et **Canada – Slovaquie (20 h 30)**. À partir de maintenant, chaque pays éliminé emporte avec lui les joueurs de quelqu'un.",
+      "predictions": {
+        "or": "Louis-Charles Gaudreau",
+        "argent": "Ponik",
+        "bronze": "Will Roy",
+        "bas_fonds": [
+          "Louis Baillargeon",
+          "Anthony Jennis"
+        ],
+        "texte": [
+          "**Louis-Charles Gaudreau** (1er, 80 points) est mon champion depuis plusieurs jours, et il commence à me donner raison. Pour l'argent, **Ponik** (2e, 76 points) fait son entrée : il a Hemming et Wyttenbach, les deux premiers pointeurs du tournoi, et personne d'autre dans le top 7 n'a les deux. **Will Roy** (3e, 75 points) prend le bronze, avec 2 points d'avance sur Alex Gagnon, Mikka et Valérie Morinzki (4es à égalité, 73 points). Méfiez-vous de Valérie, que je sors du podium à regret : neuf de ses joueurs viennent du Canada, des États-Unis ou de la Finlande, contre sept pour Will et six pour Ponik.",
+          "Dans les bas-fonds, **Louis Baillargeon** (21e, 48 points) est à 8 points du 20e rang. **Anthony Jennis** (20e, 56 points) s'est fait dépasser par Eli (19e, 58 points), comme prévu. Je ne m'en réjouis pas. Un peu, peut-être."
+        ]
+      }
     }
   ]
 }
