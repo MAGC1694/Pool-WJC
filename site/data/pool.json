@@ -5,24 +5,25 @@
   "date_debut": "2026-12-26",
   "date_fin": "2027-01-05"
  },
- "mis_a_jour": "2027-01-01T03:53:43+00:00",
+ "mis_a_jour": "2027-01-01T04:57:34+00:00",
  "sources": {
   "joueurs": {
    "statut": "attente",
    "source": "Feuilles de match",
    "donnees_du": null,
    "corrections_manuelles": 120,
-   "manquantes": 3,
+   "manquantes": 4,
    "matchs_manquants": [
     "LAT-SUI",
     "FIN-SVK",
-    "CZE-CAN"
+    "CZE-CAN",
+    "USA-SWE"
    ]
   },
   "matchs": {
    "statut": "ok",
    "source": "Wikipedia",
-   "donnees_du": "2026-12-31T21:53:43.036670-06:00",
+   "donnees_du": "2026-12-31T22:57:34.421223-06:00",
    "corrections_manuelles": 3
   }
  },
@@ -5385,6 +5386,19 @@
    "statut": "actif"
   },
   {
+   "code": "USA",
+   "nom": "États-Unis",
+   "mj": 4,
+   "W": 3,
+   "OTW": 1,
+   "OTL": 0,
+   "L": 0,
+   "bp": 18,
+   "bc": 9,
+   "points": 11,
+   "statut": "actif"
+  },
+  {
    "code": "FIN",
    "nom": "Finlande",
    "mj": 4,
@@ -5411,28 +5425,15 @@
    "statut": "actif"
   },
   {
-   "code": "USA",
-   "nom": "États-Unis",
-   "mj": 3,
-   "W": 2,
-   "OTW": 1,
-   "OTL": 0,
-   "L": 0,
-   "bp": 12,
-   "bc": 7,
-   "points": 8,
-   "statut": "actif"
-  },
-  {
    "code": "SWE",
    "nom": "Suède",
-   "mj": 3,
+   "mj": 4,
    "W": 2,
    "OTW": 0,
    "OTL": 0,
-   "L": 1,
-   "bp": 9,
-   "bc": 8,
+   "L": 2,
+   "bp": 11,
+   "bc": 14,
    "points": 6,
    "statut": "actif"
   },
@@ -6604,8 +6605,8 @@
    ]
   }
  ],
- "matchs_joues": 19,
- "matchs_total": 22,
+ "matchs_joues": 20,
+ "matchs_total": 23,
  "horaire": [
   {
    "ronde": "preliminaire",
@@ -8979,10 +8980,10 @@
    "equipe2": "SWE",
    "nom1": "États-Unis",
    "nom2": "Suède",
-   "buts1": null,
-   "buts2": null,
-   "decision": null,
-   "joue": false,
+   "buts1": 6,
+   "buts2": 2,
+   "decision": "REG",
+   "joue": true,
    "numero": 1,
    "sommaire": null
   },
@@ -8994,6 +8995,21 @@
    "equipe2": "NOR",
    "nom1": "Allemagne",
    "nom2": "Norvège",
+   "buts1": null,
+   "buts2": null,
+   "decision": null,
+   "joue": false,
+   "numero": 1,
+   "sommaire": null
+  },
+  {
+   "ronde": "quart",
+   "ronde_nom": "Quart de finale",
+   "debut": "2027-01-02T20:30+00:00",
+   "equipe1": "CZE",
+   "equipe2": "SWE",
+   "nom1": "Tchéquie",
+   "nom2": "Suède",
    "buts1": null,
    "buts2": null,
    "decision": null,
