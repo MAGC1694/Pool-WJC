@@ -1,6 +1,6 @@
 {
  "source": "Wikipedia",
- "recupere_le": "2027-01-02T12:12:25.371295-06:00",
+ "recupere_le": "2027-01-02T13:09:05.491402-06:00",
  "elements": [
   {
    "ronde": "preliminaire",
@@ -206,8 +206,8 @@
    "ronde": "relegation",
    "equipe1": "GER",
    "equipe2": "NOR",
-   "buts1": null,
-   "buts2": null,
+   "buts1": 5,
+   "buts2": 3,
    "decision": "REG",
    "debut": "2027-01-02T10:00",
    "numero": 1
